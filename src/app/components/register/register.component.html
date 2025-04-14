@@ -1,0 +1,128 @@
+<header class="flex items-center justify-between bg-[#ede6ce] px-10 py-6">
+  <nav class="flex items-center justify-center space-x-12 font-semibold text-[#771020]">
+    <a href="#">Logo</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div>
+    <a href="#" class="font-semibold text-[#771020]">Login</a>
+  </div>
+</header>
+
+<section class="min-h-screen bg-[#ede6ce] flex items-center justify-center px-4 py-12">
+  <div class="bg-white shadow-lg rounded-lg p-10 w-full max-w-4xl border border-[#771020]">
+    <h1 class="text-3xl font-bold text-[#771020] mb-6 text-center">Inscription</h1>
+
+
+    <mat-horizontal-stepper [linear]="true" #stepper>
+      <!-- Étape 1 : Informations de base -->
+      <mat-step [stepControl]="firstFormGroup">
+        <form [formGroup]="firstFormGroup">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <mat-form-field appearance="fill">
+              <mat-label>Nom</mat-label>
+              <input matInput formControlName="nom_client" placeholder="Cornet">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Prénom</mat-label>
+              <input matInput formControlName="prenom_client" placeholder="Benjamin">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Téléphone</mat-label>
+              <input matInput formControlName="tel_client" placeholder="+33...">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Code postal</mat-label>
+              <input matInput formControlName="code_postal_client" placeholder="62300">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Ville</mat-label>
+              <input matInput formControlName="ville_client" placeholder="Lens">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Pays</mat-label>
+              <input matInput formControlName="pays_client" placeholder="France">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Numéro de rue</mat-label>
+              <input matInput formControlName="num_rue_client" placeholder="12">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Nom de rue</mat-label>
+              <input matInput formControlName="nom_rue_client" placeholder="rue de la location">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="md:col-span-2">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email_client" placeholder="exemple@mail.com">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Mot de passe</mat-label>
+              <input matInput type="password" formControlName="password">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Confirmation</mat-label>
+              <input matInput type="password" formControlName="confirmMdp">
+            </mat-form-field>
+          </div>
+          <div class="mt-6 flex justify-end">
+            <button mat-raised-button color="primary" [disabled]="!firstFormGroup.valid" (click)="stepper.next()">Suivant</button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- Étape 2 : Profil -->
+      <mat-step [stepControl]="secondFormGroup">
+        <form [formGroup]="secondFormGroup">
+          <div class="space-y-5">
+            <mat-form-field appearance="fill" class="w-full">
+              <mat-label>Date de naissance</mat-label>
+              <input matInput type="date" formControlName="date_naissance">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="w-full">
+              <mat-label>Numéro de permis</mat-label>
+              <input matInput formControlName="permis">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="w-full">
+              <mat-label>Date d'obtention du permis</mat-label>
+              <input matInput type="date" formControlName="date_permis">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="w-full">
+              <mat-label>Pays de délivrance</mat-label>
+              <input matInput formControlName="pays_permis">
+            </mat-form-field>
+          </div>
+          <div class="mt-6 flex justify-between">
+            <button mat-stroked-button color="warn" (click)="stepper.previous()">Retour</button>
+            <button mat-raised-button color="primary" [disabled]="!secondFormGroup.valid" (click)="register()">Enregistrer</button>
+          </div>
+        </form>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+</section>
+
+<footer class="bg-[#771020] px-10 py-8 text-[#ede6ce]">
+  <!-- même footer que précédemment -->
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 text-center md:grid-cols-3 md:text-left">
+    <div>
+      <h2 class="mb-2 text-2xl font-bold">MaskCar</h2>
+      <p class="text-sm">Louez votre voiture en toute simplicité, partout, à tout moment.</p>
+    </div>
+    <div>
+      <h3 class="mb-2 text-lg font-semibold">Navigation</h3>
+      <ul class="space-y-1 text-sm">
+        <li><a href="#" class="hover:underline">Accueil</a></li>
+        <li><a href="#" class="hover:underline">Nos voitures</a></li>
+        <li><a href="#" class="hover:underline">Réservations</a></li>
+        <li><a href="#" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mb-2 text-lg font-semibold">Contact</h3>
+      <p class="text-sm">contact&#64;maskcar.fr</p>
+      <p class="text-sm">+33 1 23 45 67 89</p>
+      <p class="text-sm">123 rue de la location, Lens</p>
+    </div>
+  </div>
+  <div class="mt-8 border-t border-[#ede6ce]/30 pt-4 text-center text-sm">&copy; 2025 Maskcar. Tous droits réservés.</div>
+</footer>
