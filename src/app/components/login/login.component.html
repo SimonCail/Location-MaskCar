@@ -1,0 +1,55 @@
+<header class="flex items-center justify-between bg-[#ede6ce] px-10 py-6">
+    <nav class="flex items-center justify-center space-x-12 font-semibold text-[#771020]">
+        <a href="#">Logo</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <div>
+        <a href="#" class="font-semibold text-[#771020]">Login</a>
+    </div>
+</header>
+
+<section class="min-h-screen bg-[#ede6ce] flex items-center justify-center px-4 py-12">
+    <div class="bg-white shadow-lg rounded-lg p-10 w-full max-w-md border border-[#771020]">
+        <h1 class="text-3xl font-bold text-[#771020] mb-6 text-center">Se connecter</h1>
+        <form [formGroup]="form" (ngSubmit)="login()" class="space-y-5">
+            <div>
+                <label class="block mb-1 font-medium text-[#771020]">Adresse e-mail</label>
+                <input type="email" formControlName="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="ex: nom@exemple.com" />
+            </div>
+            <div>
+                <label class="block mb-1 font-medium text-[#771020]">Mot de passe</label>
+                <input type="password" formControlName="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="w-full bg-[#f1b939] text-[#771020] font-bold py-2 rounded-md hover:bg-yellow-400 transition">
+                Connexion
+            </button>
+        </form>
+        <p *ngIf="message" class="text-center text-sm text-green-600 mt-4">{{ message }}</p>
+    </div>
+</section>
+
+<footer class="bg-[#771020] px-10 py-8 text-[#ede6ce]">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 text-center md:grid-cols-3 md:text-left">
+        <div>
+            <h2 class="mb-2 text-2xl font-bold">MaskCar</h2>
+            <p class="text-sm">Louez votre voiture en toute simplicité, partout, à tout moment.</p>
+        </div>
+        <div>
+            <h3 class="mb-2 text-lg font-semibold">Navigation</h3>
+            <ul class="space-y-1 text-sm">
+                <li><a href="#" class="hover:underline">Accueil</a></li>
+                <li><a href="#" class="hover:underline">Nos voitures</a></li>
+                <li><a href="#" class="hover:underline">Réservations</a></li>
+                <li><a href="#" class="hover:underline">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="mb-2 text-lg font-semibold">Contact</h3>
+            <p class="text-sm">contact&#64;maskcar.fr</p>
+            <p class="text-sm">+33 1 23 45 67 89</p>
+            <p class="text-sm">123 rue de la location, Lens</p>
+        </div>
+    </div>
+    <div class="mt-8 border-t border-[#ede6ce]/30 pt-4 text-center text-sm">&copy; 2025 Maskcar. Tous droits réservés.</div>
+</footer>
