@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService, Identite } from '../../services/auth.service';
 import {NgIf} from "@angular/common";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {HeaderComponent} from "../header/header.component";
+import {FooterComponent} from "../footer/footer.component";
 
 
 @Component({
@@ -14,6 +16,8 @@ import {MatSnackBar} from "@angular/material/snack-bar";
     RouterLink,
     ReactiveFormsModule,
     NgIf,
+    HeaderComponent,
+    FooterComponent,
   ],
   styleUrls: ['./login.component.css']
 })

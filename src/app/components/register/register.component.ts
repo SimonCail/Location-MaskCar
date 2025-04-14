@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { AuthService, RegisterRequest } from '../../services/auth.service';
-import {MatStep, MatStepper} from '@angular/material/stepper';
+import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {MatFormField, MatInput} from '@angular/material/input';
 import {MatLabel} from '@angular/material/form-field';
 import {MatButton} from '@angular/material/button';
@@ -17,11 +17,10 @@ import {MatButton} from '@angular/material/button';
     MatStep,
     ReactiveFormsModule,
     MatFormField,
-    MatLabel,
-    MatFormField,
-    MatInput,
-    MatFormField,
     MatButton,
+    RouterLink,
+    MatStepperPrevious,
+    MatStepperNext,
 
   ],
   styleUrls: ['./register.component.css']
