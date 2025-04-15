@@ -33,12 +33,13 @@ export class RegisterComponent {
     nom_client: new FormControl('', [Validators.required]),
     prenom_client: new FormControl('', [Validators.required]),
     tel_client: new FormControl('', [Validators.required]),
+    email_client: new FormControl('', [Validators.required, Validators.email]),
     code_postal_client: new FormControl('', [Validators.required]),
     ville_client: new FormControl('', [Validators.required]),
     pays_client: new FormControl('', [Validators.required]),
     nom_rue_client: new FormControl('', [Validators.required]),
     num_rue_client: new FormControl('', [Validators.required]),
-    email_client: new FormControl('', [Validators.required, Validators.email]),
+    date_naissance_client: new FormControl('', [Validators.required]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 
