@@ -21,7 +21,6 @@ import {MatButton} from '@angular/material/button';
     RouterLink,
     MatStepperPrevious,
     MatStepperNext,
-
   ],
   styleUrls: ['./register.component.css']
 })

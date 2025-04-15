@@ -8,4 +8,5 @@ export const routes: Routes = [
   {path: 'accueil', component: AccueilComponent},
   {path: 'login',component: LoginComponent},
   { path: 'register', component: RegisterComponent },
+  {path: 'logout' , component: AccueilComponent},
 ];
