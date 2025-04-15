@@ -19,3 +19,11 @@ export type Reservation = {
   created_at?: string;
   updated_at?: string;
 }
+
+export type GetResponseReservation = {
+  success: boolean;
+  data: {
+    reservations: Reservation[];
+  };
+  message: string;
+}
