@@ -1,4 +1,5 @@
 import {Agence} from './Agence';
+import {Categorie} from './Categorie';
 
 export type Voiture = {
   id: number;
