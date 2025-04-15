@@ -1,0 +1,15 @@
+<header class="flex items-center justify-between bg-[#ede6ce] px-10 py-0">
+  <nav class="flex items-center">
+    <a href="/" class="flex items-center">
+      <img src="assets/images/logo.png" class="w-25 h-auto" alt="Logo" />
+    </a>
+  </nav>
+  <div class="flex items-center space-x-4">
+    @if(!authService.isLoggedIn()){
+      <a [routerLink]="'/login'" class="font-semibold text-[#771020]">Login</a>
+      <a [routerLink]="'/register'" class="font-semibold text-[#771020]">Register</a>
+    } @else {
+      <button (click)="logout()" class="font-semibold text-[#771020] cursor-pointer">Logout</button>
+    }
+  </div>
+</header>
