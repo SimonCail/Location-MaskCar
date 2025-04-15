@@ -1,1 +1,28 @@
-<p>liste-clients works!</p>
+<table>
+  <thead>
+  <tr>
+    <th>Nom</th>
+    <th>Prénom</th>
+    <th>Email</th>
+    <th>Téléphone</th>
+    <th>Adresse</th>
+    <th>Ville</th>
+    <th>Code postal</th>
+    <th>Pays</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (client of clients(); track client.id){
+      <tr>
+        <td>{{ client.nom_client }}</td>
+        <td>{{ client.prenom_client }}</td>
+        <td>{{ client.email_client }}</td>
+        <td>{{ client.tel_client }}</td>
+        <td>{{ client.nom_rue_client }}</td>
+        <td>{{ client.num_rue_client }}</td>
+        <td>{{ client.code_postal_client }}</td>
+        <td>{{ client.pays_client }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

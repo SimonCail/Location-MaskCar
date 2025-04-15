@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {Client, GetResponseClient} from '../../models/Client';
 import {ClientService} from '../../services/client.service';
 
@@ -11,7 +11,7 @@ import {ClientService} from '../../services/client.service';
 })
 export class ListeClientsComponent implements OnInit {
 
-  clients: Client[] = [];
+  clients = signal<Client[]>([]);
   private clientService: ClientService = inject(ClientService);
 
   filters = {
@@ -29,14 +29,12 @@ export class ListeClientsComponent implements OnInit {
     this.loadClients();
   }
 
-  loadClients(): void {
-    this.clientService.getClients(this.filters).subscribe({
-      next: (res: GetResponseClient) => {
-        this.clients = res.data.clients;
-      },
-      error: (err) => {
-        console.error('Erreur lors du chargement des clients', err);
-      },
-    });
+  async loadClients(): Promise<void> {
+    try {
+      const response = await this.clientService.getClients(this.filters);
+      this.clients.set(response.data.clients);
+    } catch (error) {
+      console.error('Erreur lors du chargement des clients :', error);
+    }
   }
 }

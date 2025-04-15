@@ -32,6 +32,18 @@ export class ClientService {
       this.httpOptions.params = this.httpOptions.params.append('email', filters.email);
     }
 
+    if (filters.telephone) {
+      this.httpOptions.params = this.httpOptions.params.append('telephone', filters.telephone);
+    }
+
+    if (filters.sort) {
+      this.httpOptions.params = this.httpOptions.params.append('sort', filters.sort);
+    }
+
+    if (filters.order) {
+      this.httpOptions.params = this.httpOptions.params.append('order', filters.order);
+    }
+
     const clients$ = this.httpClient.get<GetResponseClient>(this.url, this.httpOptions);
 
     const response = await firstValueFrom(clients$);
