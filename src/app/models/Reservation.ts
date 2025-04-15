@@ -1,5 +1,7 @@
 import {Client} from './Client';
 import {Voiture} from './Voiture';
+import {Retrait} from './Retrait';
+import {Garantie} from './Garantie';
 
 export type Reservation = {
   id: number;
