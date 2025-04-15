@@ -1,7 +1,7 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {Observable} from 'rxjs';
 import {GetResponseClient} from '../models/Client';
+import {firstValueFrom} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -17,16 +17,26 @@ export class ClientService {
 
   constructor() { }
 
-  getClients(filters: any = {}): Observable<GetResponseClient> {
-    let params = new HttpParams();
+  async getClients(filters: any = {}): Promise<GetResponseClient> {
+    this.httpOptions.params = new HttpParams();
 
-    for (const key in filters) {
-      if (filters[key]) {
-        params = params.set(key, filters[key]);
-      }
+    if (filters.nom) {
+      this.httpOptions.params = this.httpOptions.params.append('nom', filters.nom);
     }
 
-    return this.httpClient.get<GetResponseClient>(this.url, this.httpOptions);
+    if (filters.prenom) {
+      this.httpOptions.params = this.httpOptions.params.append('prenom', filters.prenom);
+    }
+
+    if (filters.email) {
+      this.httpOptions.params = this.httpOptions.params.append('email', filters.email);
+    }
+
+    const clients$ = this.httpClient.get<GetResponseClient>(this.url, this.httpOptions);
+
+    const response = await firstValueFrom(clients$);
+    console.log(response);
+    return response;
   }
 
 
