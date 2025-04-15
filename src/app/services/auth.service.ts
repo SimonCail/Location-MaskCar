@@ -126,8 +126,9 @@ export class AuthService {
   }
 
   async me(): Promise<User> {
-    const response$ = this.http.get<User>(`${this.url}/me`, this.httpOptions);
-    const user = await firstValueFrom(response$);
+    const response$ = this.http.get<{ data: { user: User } }>(`${this.url}/me`, this.httpOptions);
+    const response = await firstValueFrom(response$);
+    const user = { ...response.data.user };
     this.#userSignal.set(user);
     return user;
   }
