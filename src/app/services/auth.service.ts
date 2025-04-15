@@ -5,6 +5,7 @@ import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, User} from '../models/User';
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 
 export type getResponseLogin = {
@@ -89,7 +90,7 @@ export class AuthService {
   user = this.#userSignal.asReadonly();
   isLoggedIn = computed(() => this.user().id !== 0);
 
-  constructor() {}
+  constructor(private snackBar:MatSnackBar) {}
 
   async login(credential: Identite): Promise<User> {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
@@ -108,10 +109,17 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
-    const response$ = this.http.post<any>(`${this.url}/logout`, {}, this.httpOptions);
-    await firstValueFrom(response$);
-    this.#userSignal.set(ANONYMOUS_USER);
-    await this.router.navigateByUrl('/');
+    try {
+      this.#userSignal.set(ANONYMOUS_USER);
+      await this.router.navigate(['/']);
+      this.snackBar.open('Vous avez été déconnecté.', 'Fermer', {
+        duration: 2000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+    } catch (error) {
+      console.error('Erreur lors de la déconnexion :', error);
+    }
   }
 
   async me(): Promise<User> {

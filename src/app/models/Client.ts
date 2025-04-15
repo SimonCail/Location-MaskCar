@@ -11,6 +11,7 @@ export type Client = {
   ville_client: string;
   code_postal_client: string;
   pays_client: string;
+  date_naissance_client: string;
   user: User;
   created_at?: string;
   updated_at?: string;
