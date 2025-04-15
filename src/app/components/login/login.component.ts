@@ -49,6 +49,7 @@ export class LoginComponent {
     try {
       await this.authService.login(credentials);
       await this.router.navigate(['/']);
+      console.log(`User connected`, this.authService.user());
       this.snackBar.open(`Bienvenue, ${this.authService.user().name}`, 'Close', {
         duration: 2000, horizontalPosition: 'left', verticalPosition: 'top'
       })

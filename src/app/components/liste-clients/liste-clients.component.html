@@ -1,0 +1,37 @@
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center ">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Liste des clients</h1>
+    <p class="text-lg text-[#771020]">Voici les informations des clients enregistrés sur la plateforme MaskCar.</p>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl bg-white shadow-md border border-[#771020]">
+    <table class="min-w-full divide-y divide-[#771020]">
+      <thead class="bg-[#f1b939] text-[#771020]">
+      <tr>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Nom</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Prénom</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Email</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Téléphone</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Adresse</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Ville</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Code postal</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Pays</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
+        @for (client of clients(); track client.id){
+          <tr class="hover:bg-[#fff0c2] transition">
+            <td class="px-6 py-4">{{ client.nom_client }}</td>
+            <td class="px-6 py-4">{{ client.prenom_client }}</td>
+            <td class="px-6 py-4">{{ client.email_client }}</td>
+            <td class="px-6 py-4">{{ client.tel_client }}</td>
+            <td class="px-6 py-4">{{ client.nom_rue_client }}</td>
+            <td class="px-6 py-4">{{ client.num_rue_client }}</td>
+            <td class="px-6 py-4">{{ client.code_postal_client }}</td>
+            <td class="px-6 py-4">{{ client.pays_client }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
