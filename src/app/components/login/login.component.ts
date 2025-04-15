@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService, Identite } from '../../services/auth.service';
+import { AuthService} from '../../services/auth.service';
 import {NgIf} from "@angular/common";
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {HeaderComponent} from "../header/header.component";
 import {FooterComponent} from "../footer/footer.component";
+import {Identite} from '../../models/User';
 
 
 @Component({
@@ -50,7 +51,7 @@ export class LoginComponent {
       await this.authService.login(credentials);
       await this.router.navigate(['/']);
       console.log(`User connected`, this.authService.user());
-      this.snackBar.open(`Bienvenue, ${this.authService.user().name}`, 'Close', {
+      this.snackBar.open(`Bienvenue, ${this.authService.user().nom} ${this.authService.user().prenom}`, 'Close', {
         duration: 2000, horizontalPosition: 'left', verticalPosition: 'top'
       })
     } catch (error) {
