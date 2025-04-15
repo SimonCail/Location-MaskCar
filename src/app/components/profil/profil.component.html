@@ -1,0 +1,76 @@
+<div class="p-6 bg-white rounded-lg shadow-md w-full max-w-2xl mx-auto mt-8 mb-20">
+  @if (isClient) {
+    <h2 class="text-2xl font-semibold mb-6">Profil Client</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block font-medium mb-1">Prénom :</label>
+        <input type="text" [(ngModel)]="me.prenom" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Nom :</label>
+        <input type="text" [(ngModel)]="me.nom" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Adresse :</label>
+        <input type="text" [(ngModel)]="me.adresse" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Code Postal :</label>
+        <input type="text" [(ngModel)]="me.code_postal" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Ville :</label>
+        <input type="text" [(ngModel)]="me.ville" class="w-full border rounded px-3 py-2" />
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">Téléphone :</label>
+        <input type="text" [(ngModel)]="me.telephone" class="w-full border rounded px-3 py-2" />
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <label class="block font-medium mb-1">Utilisateur (non modifiable) :</label>
+      <p>Nom : <span class="font-semibold">{{ me.user.name }}</span></p>
+      <p>Email : <span class="font-semibold">{{ me.user.email }}</span></p>
+    </div>
+
+    <!-- TODO: Ajouter la section pour afficher les réservations -->
+
+    <div class="mt-6">
+      <label class="block font-medium mb-1">Conducteur :</label>
+      <p class="italic">{{ me.conducteur }}</p>
+    </div>
+
+    <div class="mt-6">
+      <label class="block font-medium mb-1">Facturation :</label>
+      <p class="italic">{{ me.facturation }}</p>
+    </div>
+
+    <button (click)="saveClientDetails(me)" class="mt-6 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+      Enregistrer
+    </button>
+  } @else {
+    <h2 class="text-2xl font-semibold mb-6 text-[#771020] text-center">Profil Utilisateur</h2>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1 text-[#f1b939]">Nom :</label>
+      <p class="font-semibold">{{ me?.nom }}</p>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1 text-[#f1b939]">Prenom :</label>
+      <p class="font-semibold">{{ me?.prenom }}</p>
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-1 text-[#f1b939]">Email :</label>
+      <p class="font-semibold">{{ me?.email }}</p>
+    </div>
+  }
+</div>
