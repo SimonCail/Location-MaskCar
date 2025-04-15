@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
+import {ANONYMOUS_USER, User} from '../models/User';
 
 
 export type getResponseLogin = {
@@ -11,9 +12,10 @@ export type getResponseLogin = {
   data: {
     user: {
       id: number;
-      name: string;
+      nom: string;
+      prenom: string;
       email: string;
-      admin: boolean;
+      role: string;
     };
     token: string;
     token_type: string;
@@ -21,13 +23,6 @@ export type getResponseLogin = {
   message: string;
 };
 
-export type User = {
-  id: number;
-  name: string;
-  email: string;
-  admin: boolean;
-  token: string;
-};
 
 export type Identite = {
   email: string;
@@ -67,22 +62,15 @@ export type GetResponseRegister = {
       date_naissance_client: string;
       user: {
         id: number;
-        name: string;
+        nom: string;
+        prenom: string;
         email: string;
-        admin: boolean;
+        role: string;
       }
     }
   },
   message: string;
 }
-
-export const ANONYMOUS_USER: User = <User>{
-  id: 0,
-  name: '',
-  email: '',
-  admin: false,
-  token: '',
-};
 
 @Injectable({
   providedIn: 'root',

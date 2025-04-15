@@ -1,5 +1,5 @@
 import {HttpHandlerFn, HttpRequest} from "@angular/common/http";
-import {AuthService, User} from "./auth.service";
+import {AuthService} from "./auth.service";
 import {inject} from "@angular/core";
 import {environment} from "../../environments/environment";
 
