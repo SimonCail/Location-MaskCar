@@ -1,3 +1,5 @@
+import {Agence} from './Agence';
+
 export type Voiture = {
   id: number;
   immatriculation: string;
