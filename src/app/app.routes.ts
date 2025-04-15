@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {LoginComponent} from './components/login/login.component';
 import {RegisterComponent} from './components/register/register.component';
 import {AccueilComponent} from './components/accueil/accueil.component';
+import {ListeClientsComponent} from './components/liste-clients/liste-clients.component';
 import {ProfilComponent} from './components/profil/profil.component';
 
 export const routes: Routes = [
@@ -11,4 +12,5 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   {path: 'logout' , component: AccueilComponent},
   {path: 'profil' , component: ProfilComponent},
+  {path: 'listeClient', component: ListeClientsComponent},
 ];
