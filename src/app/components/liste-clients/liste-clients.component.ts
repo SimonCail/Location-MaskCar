@@ -1,10 +1,13 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {Client, GetResponseClient} from '../../models/Client';
 import {ClientService} from '../../services/client.service';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-liste-clients',
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './liste-clients.component.html',
   standalone: true,
   styleUrl: './liste-clients.component.css'
