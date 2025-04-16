@@ -13,6 +13,7 @@
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date fin</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Etat</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Prix</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détail</th>
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
@@ -23,6 +24,10 @@
             <td class="px-6 py-4">{{ reservation.fin_location | date:'dd-MM-yyyy' }}</td>
             <td class="px-6 py-4">{{ reservation.etat_location }}</td>
             <td class="px-6 py-4">{{ reservation.prix_location }}</td>
+            <td class="px-6 py-4">
+              <button [routerLink]="['/listeReservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
+                Détails
+              </button>
           </tr>
         }
       </tbody>
