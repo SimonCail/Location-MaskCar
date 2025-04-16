@@ -31,7 +31,10 @@
             <td class="px-6 py-4">{{ client.code_postal_client }}</td>
             <td class="px-6 py-4">{{ client.pays_client }}</td>
             <td class="px-6 py-4">
-              <a [routerLink]="['/update-client', client.id]" class="text-blue-600 hover:underline">Modifier</a>
+              <div class="flex space-x-2">
+                <a [routerLink]="['/update-client', client.id]" class="text-blue-600 hover:underline">Modifier</a>
+                <a [routerLink]="['/detail-client', client.id]" class="px-3 py-1 bg-[#f1b939] text-[#771020] rounded-md hover:bg-[#771020] hover:text-[#f1b939] transition-colors duration-300 font-medium shadow-sm">Détails</a>
+              </div>
             </td>
           </tr>
         }
