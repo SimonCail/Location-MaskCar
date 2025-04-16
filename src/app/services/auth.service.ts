@@ -40,6 +40,7 @@ export type RegisterRequest = {
   nom_rue_client: string;
   num_rue_client: string;
   email_client: string;
+  date_naissance_client: string;
   password: string;
 
 };

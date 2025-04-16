@@ -11,9 +11,8 @@ import {
 import {Router, RouterLink} from '@angular/router';
 import { AuthService, RegisterRequest } from '../../services/auth.service';
 import {MatStep, MatStepper, MatStepperModule, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
-import {MatFormField, MatInput} from '@angular/material/input';
+import { MatInput} from '@angular/material/input';
 import {MatLabel} from '@angular/material/form-field';
-import {MatButton} from '@angular/material/button';
 import {MatIcon} from "@angular/material/icon";
 
 @Component({
@@ -21,13 +20,10 @@ import {MatIcon} from "@angular/material/icon";
   selector: 'app-register',
   templateUrl: './register.component.html',
   imports: [
-    MatButton,
     MatStepperModule,
     MatStepper,
     MatStep,
     ReactiveFormsModule,
-    MatFormField,
-    MatButton,
     RouterLink,
     MatStepperPrevious,
     MatStepperNext,
@@ -44,8 +40,8 @@ export class RegisterComponent {
   firstFormGroup: FormGroup = this.fb.group({
     nom_client: new FormControl('', [Validators.required]),
     prenom_client: new FormControl('', [Validators.required]),
-    tel_client: new FormControl('', [Validators.required]),
-    email_client: new FormControl('', [Validators.required, Validators.email]),
+    tel_client: new FormControl('', [Validators.required,Validators.pattern(/^\d{10}$/)]),
+    email_client: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
     code_postal_client: new FormControl('', [Validators.required]),
     ville_client: new FormControl('', [Validators.required]),
     pays_client: new FormControl('', [Validators.required]),
@@ -73,7 +69,7 @@ export class RegisterComponent {
       try {
         await this.authService.register(request);
         this.message = 'Inscription réussie. Redirection...';
-        await this.router.navigate(['/']);
+        await this.router.navigate(['/accueil']);
       } catch (error) {
         console.error('Erreur lors de l\'inscription', error);
         this.message = 'Erreur lors de l\'inscription. Veuillez réessayer.';
@@ -100,5 +96,19 @@ export class RegisterComponent {
       return { insecurePassword: true };
     }
     return null;
+  }
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
+    }
   }
 }
