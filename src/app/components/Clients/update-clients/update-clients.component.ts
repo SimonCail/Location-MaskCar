@@ -33,7 +33,7 @@ export class UpdateClientsComponent implements OnInit {
     const currentUserId = this.authService.getCurrentUserId();
 
     // Règle d'accès
-    if (!roles.includes('Agent') && !roles.includes('Admin') && currentUserId !== this.clientId) {
+    if (!roles.includes('agent') && !roles.includes('admin') && currentUserId !== this.clientId) {
       this.router.navigate(['/unauthorized']);
       return;
     }

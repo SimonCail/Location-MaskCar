@@ -27,13 +27,13 @@ export class DetailClientsComponent implements OnInit{
 
   private async loadClientDetails() {
     const roles = this.authService.getCurrentUserRoles();
+    const currentUserId = this.authService.getCurrentUserId();
+    this.clientId = Number(this.route.snapshot.paramMap.get('id'));
 
-    if (!roles.includes('Admin') && !roles.includes('Agent')) {
+    if (!roles.includes('admin') && currentUserId !== this.clientId) {
       this.router.navigate(['/unauthorized']);
       return;
     }
-
-    this.clientId = Number(this.route.snapshot.paramMap.get('id'));
 
     try {
       const res = await this.clientService.getClientById(this.clientId);
