@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {Client, GetResponseClient} from '../models/Client';
+import {Client, GetResponseClient, GetResponseClientById} from '../models/Client';
 import {firstValueFrom} from 'rxjs';
 
 @Injectable({
@@ -51,13 +51,13 @@ export class ClientService {
     return response;
   }
 
-  async getClientById(id: number): Promise<Client> {
+  async getClientById(id: number): Promise<GetResponseClientById> {
     const url = `${this.url}/${id}`;
-    const response$ = this.httpClient.get<Client>(url, this.httpOptions);
+    const response$ = this.httpClient.get<GetResponseClientById>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
-  async updateClient(id: number, clientData: Partial<Client>): Promise<void> {
+  async updateClient(id: number, clientData: Partial<GetResponseClientById>): Promise<void> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<void>(url, clientData, this.httpOptions);
     return await firstValueFrom(response$);

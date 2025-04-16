@@ -39,7 +39,7 @@ export class UpdateClientsComponent implements OnInit {
     }
 
     try {
-      this.clientData = await this.clientService.getClientById(this.clientId);
+      this.clientData = (await this.clientService.getClientById(this.clientId)).data.client;
       console.log("Client recuperer" ,this.clientData);
       this.form = this.fb.group({
         nom_client: [this.clientData.nom_client, Validators.required],
@@ -51,6 +51,8 @@ export class UpdateClientsComponent implements OnInit {
         code_postal_client: [this.clientData.code_postal_client],
         pays_client: [this.clientData.pays_client],
       });
+      console.log("Form initialisé avec :", this.form.value);
+
     } catch (error) {
       console.error('Erreur lors du chargement du client', error);
     }
