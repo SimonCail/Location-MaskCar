@@ -1,6 +1,6 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {Client, GetResponseClient} from '../../models/Client';
-import {ClientService} from '../../services/client.service';
+import {Client, GetResponseClient} from '../../../models/Client';
+import {ClientService} from '../../../services/client.service';
 import {RouterLink} from '@angular/router';
 
 @Component({

@@ -1,9 +1,9 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {ClientService} from '../../services/client.service';
+import {ClientService} from '../../../services/client.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {AuthService} from '../../services/auth.service';
-import {Client} from '../../models/Client';
+import {AuthService} from '../../../services/auth.service';
+import {Client} from '../../../models/Client';
 
 @Component({
   selector: 'app-update-clients',
@@ -33,7 +33,7 @@ export class UpdateClientsComponent implements OnInit {
     const currentUserId = this.authService.getCurrentUserId();
 
     // Règle d'accès
-    if (!roles.includes('Agent') && !roles.includes('Admin') && currentUserId !== this.clientId) {
+    if (!roles.includes('agent') && !roles.includes('admin') && currentUserId !== this.clientId) {
       this.router.navigate(['/unauthorized']);
       return;
     }
