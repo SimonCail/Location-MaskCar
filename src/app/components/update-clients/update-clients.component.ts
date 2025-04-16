@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {ClientService} from '../../services/client.service';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -14,7 +14,7 @@ import {Client} from '../../models/Client';
   standalone: true,
   styleUrl: './update-clients.component.css'
 })
-export class UpdateClientsComponent {
+export class UpdateClientsComponent implements OnInit {
   private clientService = inject(ClientService);
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
@@ -26,6 +26,7 @@ export class UpdateClientsComponent {
   clientData!: Client;
 
   async ngOnInit() {
+    console.log("onInit");
     this.clientId = Number(this.route.snapshot.paramMap.get('id'));
 
     const roles = this.authService.getCurrentUserRoles();
@@ -39,6 +40,7 @@ export class UpdateClientsComponent {
 
     try {
       this.clientData = await this.clientService.getClientById(this.clientId);
+      console.log("Client recuperer" ,this.clientData);
       this.form = this.fb.group({
         nom_client: [this.clientData.nom_client, Validators.required],
         prenom_client: [this.clientData.prenom_client, Validators.required],
