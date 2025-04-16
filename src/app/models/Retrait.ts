@@ -14,3 +14,19 @@ export type Retrait = {
   created_at?: string;
   updated_at?: string;
 }
+
+export type GetResponseRetrait = {
+  success: boolean;
+  data: {
+    retraits: Retrait[];
+  };
+  message: string;
+}
+
+export type GetResponseRetraitById = {
+  success: boolean;
+  data: {
+    retrait: Retrait;
+  };
+  message: string;
+}

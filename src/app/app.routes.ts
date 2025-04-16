@@ -9,6 +9,7 @@ import {UpdateClientsComponent} from './components/Clients/update-clients/update
 import {UnauthorizedComponent} from './components/unauthorized/unauthorized.component';
 import {DetailClientsComponent} from './components/Clients/detail-clients/detail-clients.component';
 import {DetailReservationComponent} from './components/reservation/detail-reservation/detail-reservation.component';
+import {RetraitVoitureComponent} from './components/Retraits/retrait-voiture/retrait-voiture.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -22,6 +23,7 @@ export const routes: Routes = [
   {path: 'listeReservation/:id', component: DetailReservationComponent},
   {path: 'update-client/:id', component: UpdateClientsComponent},
   {path: 'detail-client/:id', component: DetailClientsComponent},
+  {path: 'retrait-voiture/:id', component: RetraitVoitureComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];
