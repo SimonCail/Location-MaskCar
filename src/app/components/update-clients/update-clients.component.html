@@ -1,17 +1,21 @@
-<section class="p-8 max-w-3xl mx-auto bg-white shadow-md rounded">
-  <h2 class="text-2xl mb-6 font-bold text-[#771020]">Modifier les informations du client</h2>
-  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-4">
-    <input formControlName="nom_client" placeholder="Nom" class="input" />
-    <input formControlName="prenom_client" placeholder="Prénom" class="input" />
-    <input formControlName="email_client" placeholder="Email" type="email" class="input" />
-    <input formControlName="tel_client" placeholder="Téléphone" class="input" />
-    <input formControlName="nom_rue_client" placeholder="Rue" class="input" />
-    <input formControlName="num_rue_client" placeholder="N° Rue" class="input" />
-    <input formControlName="code_postal_client" placeholder="Code postal" class="input" />
-    <input formControlName="pays_client" placeholder="Pays" class="input" />
+@if (form) {
+  <section class="p-8 max-w-3xl mx-auto bg-white shadow-md rounded mb-20">
+    <h2 class="text-2xl mb-6 font-bold text-[#771020]">Modifier les informations du client</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-4">
+      <input formControlName="nom_client" placeholder="Nom" class="input" />
+      <input formControlName="prenom_client" placeholder="Prénom" class="input" />
+      <input formControlName="email_client" placeholder="Email" type="email" class="input" />
+      <input formControlName="tel_client" placeholder="Téléphone" class="input" />
+      <input formControlName="nom_rue_client" placeholder="Rue" class="input" />
+      <input formControlName="num_rue_client" placeholder="N° Rue" class="input" />
+      <input formControlName="code_postal_client" placeholder="Code postal" class="input" />
+      <input formControlName="pays_client" placeholder="Pays" class="input" />
 
-    <button type="submit" class="col-span-2 bg-[#771020] text-white px-4 py-2 rounded hover:bg-[#550f1a]">
-      Enregistrer
-    </button>
-  </form>
-</section>
+      <button type="submit" class="col-span-2 bg-[#771020] text-white px-4 py-2 rounded hover:bg-[#550f1a]">
+        Enregistrer
+      </button>
+    </form>
+  </section>
+} @else {
+  <p class="text-center text-gray-500">Chargement du formulaire...</p>
+}
