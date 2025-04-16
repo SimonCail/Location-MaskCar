@@ -2,10 +2,10 @@ import { Routes } from '@angular/router';
 import {LoginComponent} from './components/login/login.component';
 import {RegisterComponent} from './components/register/register.component';
 import {AccueilComponent} from './components/accueil/accueil.component';
-import {ListeClientsComponent} from './components/liste-clients/liste-clients.component';
+import {ListeClientsComponent} from './components/Clients/liste-clients/liste-clients.component';
 import {ProfilComponent} from './components/profil/profil.component';
 import {ListeReservationsComponent} from './components/reservation/liste-reservations/liste-reservations.component';
-import {UpdateClientsComponent} from './components/update-clients/update-clients.component';
+import {UpdateClientsComponent} from './components/Clients/update-clients/update-clients.component';
 import {UnauthorizedComponent} from './components/unauthorized/unauthorized.component';
 
 export const routes: Routes = [
