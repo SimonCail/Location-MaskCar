@@ -1,0 +1,32 @@
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Détail de la réservation</h1>
+    <p class="text-lg text-[#771020]">Voici les informations détaillées de la réservation sélectionnée.</p>
+  </div>
+
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6">
+    <h2 class="text-2xl font-bold text-[#771020] mb-4">Informations générales</h2>
+    <p class="text-[#771020]"><strong>Client :</strong> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
+    <p class="text-[#771020]"><strong>Voiture :</strong> {{ reservation.voiture.marque }} {{ reservation.voiture.modele }}</p>
+    <p class="text-[#771020]"><strong>Date début :</strong> {{ reservation.debut_location | date:'dd-MM-yyyy' }}</p>
+    <p class="text-[#771020]"><strong>Date fin :</strong> {{ reservation.fin_location | date:'dd-MM-yyyy' }}</p>
+    <p class="text-[#771020]"><strong>Statut :</strong> {{ reservation.etat_location }}</p>
+    <p class="text-[#771020]"><strong>Prix total :</strong> {{ reservation.prix_location | currency:'EUR' }}</p>
+  </div>
+
+  <div class="mt-8 rounded-xl bg-white shadow-md border border-[#771020] p-6">
+    <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
+    <ul *ngIf="reservation?.liste_location?.length">
+      <li *ngFor="let location of reservation.liste_location">
+        {{ location.designation }} – {{ location.montant }}
+      </li>
+    </ul>
+
+  </div>
+
+  <div class="mt-8 text-center">
+    <button [routerLink]="'/listeReservations'" class="px-6 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
+      Retour à la liste des réservations
+    </button>
+  </div>
+</section>
