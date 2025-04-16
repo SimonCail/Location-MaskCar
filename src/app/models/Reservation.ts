@@ -27,3 +27,11 @@ export type GetResponseReservation = {
   };
   message: string;
 }
+
+export type GetResponseReservationById = {
+  success: boolean;
+  data: {
+    reservation: Reservation;
+  };
+  message: string;
+}

@@ -2,11 +2,13 @@ import {Component, inject, OnInit, signal} from '@angular/core';
 import {Reservation} from '../../../models/Reservation';
 import {ReservationService} from '../../../services/reservation.service';
 import {DatePipe} from '@angular/common';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-liste-reservations',
   imports: [
-    DatePipe
+    DatePipe,
+    RouterLink
   ],
   templateUrl: './liste-reservations.component.html',
   styleUrl: './liste-reservations.component.css'
