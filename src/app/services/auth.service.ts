@@ -26,6 +26,7 @@ export type User = {
   name: string;
   email: string;
   admin: boolean;
+  role: 'admin' | 'client' | 'agent';
   token: string;
 };
 
@@ -138,5 +139,14 @@ export class AuthService {
     const response = await firstValueFrom(response$);
     const user = { ...this.user(), token: response.token } as User;
     this.#userSignal.set(user);
+  }
+
+  getCurrentUserId(): number {
+    return this.#userSignal().id;
+  }
+
+  getCurrentUserRoles(): string[] {
+    const user = this.#userSignal();
+    return [user.role];
   }
 }
