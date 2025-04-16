@@ -53,7 +53,7 @@ export class RetraitVoitureComponent implements OnInit{
   retraitForm!: FormGroup;
 
   ngOnInit() {
-    const id = this.route.snapshot.params['id']; // récupère l'id dans l'URL
+    const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
       this.reservation = res;
 
@@ -62,7 +62,8 @@ export class RetraitVoitureComponent implements OnInit{
         niveau_essence: [''],
         etat_interieur: [''],
         etat_exterieur: [''],
-        commentaire: ['']
+        commentaire: [''],
+        date_retrait: [new Date().toISOString().split('T')[0]]
       });
     });
   }
