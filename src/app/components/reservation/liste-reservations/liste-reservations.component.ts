@@ -3,6 +3,7 @@ import {Reservation} from '../../../models/Reservation';
 import {ReservationService} from '../../../services/reservation.service';
 import {DatePipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
+import {AuthService} from '../../../services/auth.service';
 
 @Component({
   selector: 'app-liste-reservations',
@@ -11,9 +12,13 @@ import {RouterLink} from '@angular/router';
     RouterLink
   ],
   templateUrl: './liste-reservations.component.html',
+  standalone: true,
   styleUrl: './liste-reservations.component.css'
 })
 export class ListeReservationsComponent implements OnInit{
+
+  protected authService = inject(AuthService);
+
 
   reservations = signal<Reservation[]>([]);
   private reservationService: ReservationService = inject(ReservationService);
