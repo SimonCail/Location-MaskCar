@@ -16,6 +16,7 @@ import {ClientService} from '../../../services/client.service';
     CommonModule
   ],
   templateUrl: './detail-reservation.component.html',
+  standalone: true,
   styleUrl: './detail-reservation.component.css'
 })
 export class DetailReservationComponent implements OnInit{
@@ -42,19 +43,15 @@ export class DetailReservationComponent implements OnInit{
     // Règle d'accès (à ajouter)
 
     this.loadReservation();
-    console.log("redeqdzdzqdzq", this.reservation);
   }
 
   async loadReservation(): Promise<void> {
     try {
-      const response = await this.reservationService.getReservationById(this.reservationId);
-      this.reservation = response.data.reservation;
-      this.client = this.reservation.client.id ? await this.clientService.getClientById(this.reservation.client.id) : null;
-      console.log("teeeeeeeest", response);
-      console.log("Reservation loaded:", this.reservation);
-      console.log("client", this.client);
-    } catch (error) {
-      console.error('Erreur lors du chargement de la réservation :', error);
+      const res$ = await this.reservationService.getReservationById(this.reservationId);
+      this.reservation = res$.data.reservation;
+      console.log("reservation", this.reservation);
+    }catch (error) {
+      console.error('Erreur lors de la récupération des détails de la réservation', error);
     }
   }
 

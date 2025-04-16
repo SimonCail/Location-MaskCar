@@ -6,7 +6,7 @@ import {Avenant} from './Avenant';
 
 export type Reservation = {
   id: number;
-  liste_location: Array<string>;
+  liste_location: Array<OptionReservation>;
   debut_location: Date;
   fin_location: Date;
   etat_location: string;
@@ -18,6 +18,12 @@ export type Reservation = {
   avenant: Avenant | null;
   created_at?: string;
   updated_at?: string;
+}
+
+export type OptionReservation = {
+  id: number;
+  designation: string;
+  montant: number;
 }
 
 export type GetResponseReservation = {
