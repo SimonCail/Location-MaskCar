@@ -4,6 +4,7 @@ import {RegisterComponent} from './components/register/register.component';
 import {AccueilComponent} from './components/accueil/accueil.component';
 import {ListeClientsComponent} from './components/liste-clients/liste-clients.component';
 import {ProfilComponent} from './components/profil/profil.component';
+import {ListeReservationsComponent} from './components/reservation/liste-reservations/liste-reservations.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -13,4 +14,5 @@ export const routes: Routes = [
   {path: 'logout' , component: AccueilComponent},
   {path: 'profil' , component: ProfilComponent},
   {path: 'listeClient', component: ListeClientsComponent},
+  {path: 'listeReservation', component: ListeReservationsComponent},
 ];
