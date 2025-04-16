@@ -65,8 +65,7 @@ export class LoginComponent {
       await this.router.navigate(['/']);
       console.log(`User connected`, this.authService.user());
       this.snackBar.open(`Bienvenue, ${this.authService.user().nom} ${this.authService.user().prenom}`, 'Fermer', {
-        duration: 2000, horizontalPosition: 'left', verticalPosition: 'top',panelClass: ['bg-yellow-400', 'text-red-700', 'font-bold', 'rounded-lg', 'shadow-md', 'px-4', 'py-2']
-      });
+        duration: 2000, horizontalPosition: 'left', verticalPosition: 'top'});
     } catch (error) {
       console.error(`Error while logging in`, error);
       this.snackBar.open('Connexion invalide', 'Fermer', {

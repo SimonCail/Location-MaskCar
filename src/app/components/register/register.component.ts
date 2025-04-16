@@ -73,9 +73,7 @@ export class RegisterComponent {
       try {
         await this.authService.register(request);
         this.message = 'Inscription réussie. Redirection...';
-        setTimeout(() => {
-          this.router.navigate(['/login']);
-        }, 2000);
+        await this.router.navigate(['/']);
       } catch (error) {
         console.error('Erreur lors de l\'inscription', error);
         this.message = 'Erreur lors de l\'inscription. Veuillez réessayer.';

@@ -41,6 +41,7 @@ export type RegisterRequest = {
   num_rue_client: string;
   email_client: string;
   password: string;
+
 };
 
 
