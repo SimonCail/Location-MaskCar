@@ -1,7 +1,8 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {GetResponseReservation} from '../models/Reservation';
+import {GetResponseReservation, Reservation} from '../models/Reservation';
 import {firstValueFrom} from 'rxjs';
+import {Retrait} from '../models/Retrait';
 
 @Injectable({
   providedIn: 'root'
@@ -38,5 +39,21 @@ export class ReservationService {
       const response = await firstValueFrom(reservations$);
       console.log(response);
       return response;
+  }
+
+  getByNomPrenom(nom: string, prenom: string): Promise<Reservation> {
+    return firstValueFrom(this.httpClient.get<Reservation>(`/api/reservation?nom=${nom}&prenom=${prenom}`));
+  }
+
+  getByNumero(numero: string): Promise<Reservation> {
+    return firstValueFrom(this.httpClient.get<Reservation>(`/api/reservation/${numero}`));
+  }
+
+  retirerVoiture(id: number, retrait: Retrait): Promise<void> {
+    return firstValueFrom(this.httpClient.post<void>(`/api/reservation/${id}/retrait`, retrait));
+  }
+
+  changerStatutVoiture(voitureId: number, statut: string): Promise<void> {
+    return firstValueFrom(this.httpClient.post<void>(`/api/voitures/${voitureId}/statut`, { statut }));
   }
 }

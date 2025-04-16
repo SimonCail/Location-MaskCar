@@ -8,6 +8,7 @@ import {ListeReservationsComponent} from './components/reservation/liste-reserva
 import {UpdateClientsComponent} from './components/Clients/update-clients/update-clients.component';
 import {UnauthorizedComponent} from './components/unauthorized/unauthorized.component';
 import {DetailClientsComponent} from './components/Clients/detail-clients/detail-clients.component';
+import {RetraitComponent} from './components/retrait/retrait.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -20,6 +21,7 @@ export const routes: Routes = [
   {path: 'listeReservation', component: ListeReservationsComponent},
   {path: 'update-client/:id', component: UpdateClientsComponent},
   {path: 'detail-client/:id', component: DetailClientsComponent},
+  {path: 'retrait' , component: RetraitComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];

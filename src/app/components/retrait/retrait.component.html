@@ -1,0 +1,30 @@
+<div class="p-6 bg-gray-100 rounded-lg shadow-md">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4">Recherche de réservation</h2>
+  <form [formGroup]="searchForm" (ngSubmit)="rechercherReservation()" class="space-y-4">
+    <div class="flex flex-col">
+      <label for="nom" class="text-sm font-medium text-gray-700">Nom :</label>
+      <input id="nom" formControlName="nom" type="text" class="mt-1 p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+    <div class="flex flex-col">
+      <label for="prenom" class="text-sm font-medium text-gray-700">Prénom :</label>
+      <input id="prenom" formControlName="prenom" type="text" class="mt-1 p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+    <div class="flex flex-col">
+      <label for="id" class="text-sm font-medium text-gray-700">Numéro de réservation :</label>
+      <input id="id" formControlName="id" type="text" class="mt-1 p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+      Rechercher
+    </button>
+  </form>
+
+  <p *ngIf="message !== ''" class="mt-4 text-red-600 font-medium">{{ message }}</p>
+
+  <div *ngIf="reservation" class="mt-6 bg-white p-6 rounded-lg shadow-md">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">Détails de la réservation</h3>
+    <p class="text-gray-700"><strong>Client :</strong> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
+    <p class="text-gray-700"><strong>Numéro :</strong> {{ reservation.id }}</p>
+    <p class="text-gray-700"><strong>Dates :</strong> {{ reservation.debut_location | date }} - {{ reservation.fin_location | date }}</p>
+    <p class="text-gray-700"><strong>Véhicule :</strong> {{ reservation.voiture.marque }} {{ reservation.voiture.modele }}</p>
+  </div>
+</div>
