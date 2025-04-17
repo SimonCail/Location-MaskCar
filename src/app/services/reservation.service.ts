@@ -46,4 +46,10 @@ export class ReservationService {
     console.log("reservation", response$);
     return await firstValueFrom(response$);
   }
+
+  async updateReservation(id: number, data: Reservation): Promise<GetResponseReservationById> {
+    const url = `${this.url}/${id}`;
+    const response$ = this.httpClient.put<GetResponseReservationById>(url, data, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
 }
