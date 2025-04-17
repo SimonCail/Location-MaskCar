@@ -7,6 +7,7 @@ import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
+import {Facture, GetResponseFacture} from '../models/Facture';
 
 
 export type getResponseLogin = {
@@ -151,4 +152,5 @@ export class AuthService {
     const response = await firstValueFrom(response$);
     return response;
   }
+
 }

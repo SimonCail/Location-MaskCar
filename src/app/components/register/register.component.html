@@ -162,12 +162,67 @@
             <button matStepperPrevious class="bg-[#f1b939] text-[#771020] font-bold py-2 px-4 rounded-md hover:bg-yellow-400 transition cursor-pointer">
               Retour
             </button>
-            <button type="submit" (click)="onNextStep(secondFormGroup)" (click)="register()" class="bg-[#f1b939] text-[#771020] font-bold py-2 px-4 rounded-md hover:bg-yellow-400 transition cursor-pointer">
+            <button matStepperNext (click)="onNextStep(secondFormGroup)" class="bg-[#f1b939] text-[#771020] font-bold py-2 px-4 rounded-md hover:bg-yellow-400 transition cursor-pointer">
+              Suivant
+            </button>
+          </div>
+        </form>
+      </mat-step>
+
+      <!-- Étape 3 : Formulaire de Facturation -->
+      <mat-step [stepControl]="thirdFormGroup">
+        <form [formGroup]="thirdFormGroup">
+          <div>
+            <label class="block mb-1 font-medium text-[#771020]">Nom de rue (facturation)</label>
+            <input type="text" formControlName="nom_rue_facture" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="Nom de la rue" />
+            <p [hidden]="!thirdFormGroup.get('nom_rue_facture')?.errors?.['required'] || !thirdFormGroup.get('nom_rue_facture')?.touched" class="text-sm text-red-600 mt-1">
+              Le nom de la rue est requis.
+            </p>
+          </div>
+          <div>
+            <label class="block mb-1 font-medium text-[#771020]">Numéro de rue (facturation)</label>
+            <input type="text" formControlName="num_rue_facture" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="Numéro de rue" />
+            <p [hidden]="!thirdFormGroup.get('num_rue_facture')?.errors?.['required'] || !thirdFormGroup.get('num_rue_facture')?.touched" class="text-sm text-red-600 mt-1">
+              Le numéro de rue est requis.
+            </p>
+          </div>
+          <div>
+            <label class="block mb-1 font-medium text-[#771020]">Code postal (facturation)</label>
+            <input type="text" formControlName="code_postal_facture" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="Code postal" />
+            <p [hidden]="!thirdFormGroup.get('code_postal_facture')?.errors?.['required'] || !thirdFormGroup.get('code_postal_facture')?.touched" class="text-sm text-red-600 mt-1">
+              Le code postal est requis.
+            </p>
+          </div>
+          <div>
+            <label class="block mb-1 font-medium text-[#771020]">Ville (facturation)</label>
+            <input type="text" formControlName="ville_facture" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="Ville" />
+            <p [hidden]="!thirdFormGroup.get('ville_facture')?.errors?.['required'] || !thirdFormGroup.get('ville_facture')?.touched" class="text-sm text-red-600 mt-1">
+              La ville est requise.
+            </p>
+          </div>
+          <div>
+            <label class="block mb-1 font-medium text-[#771020]">Pays (facturation)</label>
+            <input type="text" list="paysFactureList" formControlName="pays_facture" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" placeholder="Pays" />
+            <datalist id="paysFactureList" #paysFactureList></datalist>
+            <p [hidden]="!thirdFormGroup.get('pays_facture')?.errors?.['required'] || !thirdFormGroup.get('pays_facture')?.touched" class="text-sm text-red-600 mt-1">
+              Le pays est requis.
+            </p>
+            <p [hidden]="!thirdFormGroup.get('pays_facture')?.errors?.['invalidCountry'] || !thirdFormGroup.get('pays_facture')?.touched" class="text-sm text-red-600 mt-1">
+              Le pays que vous avez entré est invalide. Veuillez en choisir un dans la liste.
+            </p>
+          </div>
+
+          <div class="mt-4 flex justify-between">
+            <button matStepperPrevious class="bg-[#f1b939] text-[#771020] font-bold py-2 px-4 rounded-md hover:bg-yellow-400 transition cursor-pointer">
+              Retour
+            </button>
+            <button type="submit" (click)="onNextStep(thirdFormGroup)" (click)="register()" class="bg-[#f1b939] text-[#771020] font-bold py-2 px-4 rounded-md hover:bg-yellow-400 transition cursor-pointer">
               S'inscrire
             </button>
           </div>
         </form>
       </mat-step>
+
     </mat-horizontal-stepper>
   </div>
 </section>

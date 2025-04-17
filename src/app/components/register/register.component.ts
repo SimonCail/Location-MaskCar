@@ -16,6 +16,8 @@ import {MatLabel} from '@angular/material/form-field';
 import {MatIcon} from "@angular/material/icon";
 import * as countries from 'i18n-iso-countries';
 import * as frLocale from 'i18n-iso-countries/langs/fr.json';
+import {FactureService} from '../../services/facture.service';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   standalone: true,
@@ -38,8 +40,11 @@ export class RegisterComponent implements OnInit {
   authService = inject(AuthService);
   router = inject(Router);
   isPasswordVisible: boolean = false;
+  factureService = inject(FactureService);
+  snackBar = inject(MatSnackBar);
   @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
   @ViewChild('paysPermisList', { static: true }) paysPermisListRef!: ElementRef<HTMLDataListElement>;
+  @ViewChild('paysFactureList', { static: true }) paysFactureListRef!: ElementRef<HTMLDataListElement>;
 
   ngOnInit(): void {
     countries.registerLocale(frLocale);
@@ -57,6 +62,11 @@ export class RegisterComponent implements OnInit {
       const option = document.createElement('option');
       option.value = name;
       this.paysPermisListRef.nativeElement.appendChild(option);
+    }
+    for (const name of Object.values(countryNamesFr)) {
+      const option = document.createElement('option');
+      option.value = name;
+      this.paysFactureListRef.nativeElement.appendChild(option);
     }
   }
   validCountry(control: AbstractControl): ValidationErrors | null {
@@ -89,10 +99,18 @@ export class RegisterComponent implements OnInit {
     pays_permis_client: new FormControl('', [Validators.required, this.validCountry]),
   });
 
+  thirdFormGroup: FormGroup = this.fb.group({
+    nom_rue_facture: new FormControl('', [Validators.required]),
+    num_rue_facture: new FormControl('', [Validators.required]),
+    code_postal_facture: new FormControl('', [Validators.required]),
+    ville_facture: new FormControl('', [Validators.required]),
+    pays_facture: new FormControl('', [Validators.required, this.validCountry]),
+  });
+
   message: string = '';
 
   async register() {
-    if (this.firstFormGroup.valid && this.secondFormGroup.valid) {
+    if (this.firstFormGroup.valid && this.secondFormGroup.valid && this.thirdFormGroup.valid) {
       try {
         const userRequest: RegisterRequest = {
           ...this.firstFormGroup.value
@@ -101,7 +119,7 @@ export class RegisterComponent implements OnInit {
         console.log('userRequest', userRequest);
 
         const userResponse = await this.authService.register(userRequest);
-
+        console.log('User Response:', userResponse);
 
         const licenseRequest = {
           id_client: userResponse.clientId,
@@ -112,17 +130,30 @@ export class RegisterComponent implements OnInit {
         console.log('licenseRequest', licenseRequest);
 
         await this.authService.createPermisClient(licenseRequest.id_client, licenseRequest);
+        console.log('License created successfully');
+
+        const factureRequest = {
+          ...this.thirdFormGroup.value,
+          client_id: userResponse.clientId
+        };
+        console.log('clientId:', userResponse.clientId);
+        console.log('Facture Request:', factureRequest);
+        await this.factureService.createFacture(userResponse.clientId, factureRequest);
+        console.log('Facture created successfully');
 
         this.message = 'Inscription réussie. Redirection...';
         await this.router.navigate(['/accueil']);
       } catch (error) {
         console.error('Erreur lors de l\'inscription', error);
         this.message = 'Erreur lors de l\'inscription. Veuillez réessayer.';
+        this.snackBar.open(this.message, 'Fermer', { duration: 3000 });
       }
     } else {
       this.markFormGroupTouched(this.firstFormGroup);
       this.markFormGroupTouched(this.secondFormGroup);
+      this.markFormGroupTouched(this.thirdFormGroup);
       this.message = 'Veuillez remplir tous les champs requis.';
+      this.snackBar.open(this.message, 'Fermer', { duration: 3000 });
     }
   }
 
