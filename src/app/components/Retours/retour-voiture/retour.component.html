@@ -1,0 +1,69 @@
+<mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
+  <mat-step label="Informations de la réservation">
+    @if (reservation) {
+      <div class="bg-white rounded-lg shadow-md p-6 space-y-4 text-[#771020]">
+        <p><strong>Client :</strong> {{ reservation.data.reservation.client.nom_client }} {{ reservation.data.reservation.client.prenom_client }}</p>
+        <p><strong>Numéro de réservation :</strong> {{ reservation.data.reservation.id }}</p>
+        <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location }} → {{ reservation.data.reservation.fin_location }}</p>
+        <p><strong>Véhicule :</strong> {{ reservation.data.reservation.voiture.marque }} {{ reservation.data.reservation.voiture.modele }}</p>
+        <strong>Options :</strong>
+        <ul class="list-disc list-inside ml-4 text-[#771020]">
+          @for (option of reservation.data.reservation.liste_location; track option) {
+            <li>{{ option.designation }}</li>
+          }
+        </ul>
+        <p><strong>Garantie :</strong> {{ reservation.data.reservation.garantie.montant_garantie }}</p>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">
+          Suivant
+        </button>
+      </div>
+    }
+  </mat-step>
+  <mat-step [stepControl]="retourForm" label="Saisie du retour">
+    <form [formGroup]="retourForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Kilométrage</mat-label>
+          <input matInput formControlName="kilometrage" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Niveau d'essence</mat-label>
+          <input matInput formControlName="niveau_essence" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>État intérieur</mat-label>
+          <input matInput formControlName="etat_interieur" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>État extérieur</mat-label>
+          <input matInput formControlName="etat_exterieur" />
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Commentaire</mat-label>
+        <textarea matInput formControlName="commentaire" rows="3"></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Date du retour</mat-label>
+        <input matInput type="date" formControlName="date_retour" />
+      </mat-form-field>
+
+      <div class="flex justify-between pt-4">
+        <button mat-stroked-button class="border-[#f1b939] text-[#771020] hover:bg-[#f1b939]/20" matStepperPrevious>
+          Précédent
+        </button>
+        <button mat-raised-button class="bg-[#771020] text-white hover:bg-[#5e0e1a]" (click)="soumettreRetour()">
+          Valider le retour
+        </button>
+      </div>
+    </form>
+  </mat-step>
+</mat-horizontal-stepper>

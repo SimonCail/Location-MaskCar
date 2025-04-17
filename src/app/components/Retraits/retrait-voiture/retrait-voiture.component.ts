@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {GetResponseReservationById} from '../../../models/Reservation';
 import {ReservationService} from '../../../services/reservation.service';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {RetraitService} from '../../../services/retrait.service';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
@@ -46,6 +46,7 @@ export class RetraitVoitureComponent implements OnInit{
   private reservationService = inject(ReservationService);
   private fb = inject(FormBuilder);
   private retraitService = inject(RetraitService);
+  private router = inject(Router);
 
 
 
@@ -73,5 +74,6 @@ export class RetraitVoitureComponent implements OnInit{
 
     await this.retraitService.createRetrait(this.reservation.data.reservation.id, data);
     alert("Retrait enregistré !");
+    this.router.navigate(['/listeReservation']);
   }
 }

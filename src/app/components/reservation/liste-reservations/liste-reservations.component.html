@@ -14,6 +14,8 @@
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Etat</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Prix</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détail</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retrait</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retour</th>
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
@@ -25,17 +27,23 @@
             <td class="px-6 py-4">{{ reservation.etat_location }}</td>
             <td class="px-6 py-4">{{ reservation.prix_location }}</td>
             <td class="px-6 py-4">
-              <button [routerLink]="['/listeReservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
+              <button [routerLink]="['/listeReservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
                 Détails
               </button>
             </td>
             <td>
               @if(reservation.etat_location == 'Payée' && authService.getCurrentUserId() == reservation.client.user.id){
-                <button [routerLink]="['/retrait-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
+                <button [routerLink]="['/retrait-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
                   Retrait
                 </button>
               }
-
+            </td>
+            <td>
+              @if(reservation.etat_location == 'En cours' && authService.getCurrentUserId() == reservation.client.user.id){
+                <button [routerLink]="['/retour-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                  Retour
+                </button>
+              }
             </td>
           </tr>
         }
