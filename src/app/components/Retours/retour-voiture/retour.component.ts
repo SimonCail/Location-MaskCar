@@ -35,37 +35,25 @@ import {MatButton} from '@angular/material/button';
 })
 export class RetourComponent implements OnInit {
 
-  private readonly niveau_essence_values = [
-    { value: 'vide', viewValue: 'Vide' },
-    { value: 'quart', viewValue: '1/4 plein' },
-    { value: 'moitie', viewValue: '1/2 plein' },
-    { value: 'trois-quarts', viewValue: '3/4 plein' },
-    { value: 'plein', viewValue: 'Plein' }
+  protected readonly niveau_essence_values = [
+    { value: 'Vide', viewValue: 'Vide' },
+    { value: '1/4 plein', viewValue: '1/4 plein' },
+    { value: '1/2 plein', viewValue: '1/2 plein' },
+    { value: '3/4 plein', viewValue: '3/4 plein' },
+    { value: 'Plein', viewValue: 'Plein' }
   ];
 
-  private readonly etat_interieur_values = [
-    { value: 'propre', viewValue: 'Propre' },
-    { value: 'sale', viewValue: 'Sale' },
-    { value: 'abime', viewValue: 'Abimé' }
+  protected readonly etat_interieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
   ];
 
-  private readonly etat_exterieur_values = [
-    { value: 'propre', viewValue: 'Propre' },
-    { value: 'sale', viewValue: 'Sale' },
-    { value: 'abime', viewValue: 'Abimé' }
+  protected readonly etat_exterieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
   ];
-
-
-  constructor() {
-    this.retourForm = this.fb.group({
-      kilometrage: ['', Validators.required],
-      niveau_essence: ['', Validators.required],
-      etat_interieur: ['', Validators.required],
-      etat_exterieur: ['', Validators.required],
-      commentaire: [''],
-      date_retour: [new Date().toISOString().split('T')[0], Validators.required]
-    });
-  }
 
   // services
   private route = inject(ActivatedRoute);
