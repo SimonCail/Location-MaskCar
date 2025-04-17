@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import {Component, ElementRef, inject, ViewChild} from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -14,6 +14,8 @@ import {MatStep, MatStepper, MatStepperModule, MatStepperNext, MatStepperPreviou
 import { MatInput} from '@angular/material/input';
 import {MatLabel} from '@angular/material/form-field';
 import {MatIcon} from "@angular/material/icon";
+import * as countries from 'i18n-iso-countries';
+import * as frLocale from 'i18n-iso-countries/langs/fr.json';
 
 @Component({
   standalone: true,
@@ -36,6 +38,36 @@ export class RegisterComponent {
   authService = inject(AuthService);
   router = inject(Router);
   isPasswordVisible: boolean = false;
+  @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
+  @ViewChild('paysPermisList', { static: true }) paysPermisListRef!: ElementRef<HTMLDataListElement>;
+
+  ngOnInit(): void {
+    countries.registerLocale(frLocale);
+  }
+
+  ngAfterViewInit(): void {
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+
+    for (const name of Object.values(countryNamesFr)) {
+      const option = document.createElement('option');
+      option.value = name;
+      this.paysListRef.nativeElement.appendChild(option);
+    }
+    for (const name of Object.values(countryNamesFr)) {
+      const option = document.createElement('option');
+      option.value = name;
+      this.paysPermisListRef.nativeElement.appendChild(option);
+    }
+  }
+  validCountry(control: AbstractControl): ValidationErrors | null {
+    const selectedCountry = control.value;
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+    if (selectedCountry && !Object.values(countryNamesFr).includes(selectedCountry)) {
+      return { invalidCountry: true };
+    }
+    return null;
+  }
+
 
   firstFormGroup: FormGroup = this.fb.group({
     nom_client: new FormControl('', [Validators.required]),
@@ -44,7 +76,7 @@ export class RegisterComponent {
     email_client: new FormControl('', [Validators.required, Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
     code_postal_client: new FormControl('', [Validators.required]),
     ville_client: new FormControl('', [Validators.required]),
-    pays_client: new FormControl('', [Validators.required]),
+    pays_client: new FormControl('', [Validators.required, this.validCountry]),
     nom_rue_client: new FormControl('', [Validators.required]),
     num_rue_client: new FormControl('', [Validators.required]),
     date_naissance_client: new FormControl('', [Validators.required]),
@@ -52,10 +84,9 @@ export class RegisterComponent {
   });
 
   secondFormGroup: FormGroup = this.fb.group({
-    date_naissance: new FormControl('', [Validators.required]),
     permis: new FormControl('',[ Validators.required]),
     date_permis: new FormControl('', [Validators.required]),
-    pays_permis: new FormControl('', [Validators.required]),
+    pays_permis: new FormControl('', [Validators.required, this.validCountry]),
   });
 
   message: string = '';
