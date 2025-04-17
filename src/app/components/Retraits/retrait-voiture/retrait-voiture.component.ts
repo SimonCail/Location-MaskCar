@@ -10,6 +10,8 @@ import {MatFormField, MatInput} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {MatLabel} from '@angular/material/form-field';
 import {NgIf} from '@angular/common';
+import {MatOption} from '@angular/material/core';
+import {MatSelect} from '@angular/material/select';
 
 @Component({
   selector: 'app-retrait-voiture',
@@ -33,13 +35,36 @@ import {NgIf} from '@angular/common';
     MatButton,
     MatButton,
     MatButton,
-    NgIf
+    NgIf,
+    MatSelect,
+    MatOption,
+    MatOption
   ],
   templateUrl: './retrait-voiture.component.html',
   standalone: true,
   styleUrl: './retrait-voiture.component.css'
 })
 export class RetraitVoitureComponent implements OnInit{
+
+  protected readonly niveau_essence_values = [
+    { value: 'Vide', viewValue: 'Vide' },
+    { value: '1/4 plein', viewValue: '1/4 plein' },
+    { value: '1/2 plein', viewValue: '1/2 plein' },
+    { value: '3/4 plein', viewValue: '3/4 plein' },
+    { value: 'Plein', viewValue: 'Plein' }
+  ];
+
+  protected readonly etat_interieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
+  ];
+
+  protected readonly etat_exterieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
+  ];
 
   constructor() {
     this.retraitForm = this.fb.group({

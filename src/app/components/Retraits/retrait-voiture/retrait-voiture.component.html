@@ -22,25 +22,43 @@
   <mat-step [stepControl]="retraitForm" label="Saisie du retrait">
     <form [formGroup]="retraitForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <mat-form-field appearance="fill" class="w-full">
-          <mat-label>Kilométrage</mat-label>
-          <input matInput formControlName="kilometrage" />
-        </mat-form-field>
+          <mat-form-field>
+              <mat-label>Kilométrage</mat-label>
+              <input matInput formControlName="kilometrage" required>
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
-          <mat-label>Niveau d'essence</mat-label>
-          <input matInput formControlName="niveau_essence" />
-        </mat-form-field>
+          <mat-form-field>
+              <mat-label>Niveau d'essence</mat-label>
+              <mat-select formControlName="niveau_essence" required>
+                  @for (option of niveau_essence_values; track option) {
+                      <mat-option [value]="option.value">
+                          {{option.viewValue}}
+                      </mat-option>
+                  }
+              </mat-select>
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
-          <mat-label>État intérieur</mat-label>
-          <input matInput formControlName="etat_interieur" />
-        </mat-form-field>
+          <mat-form-field>
+              <mat-label>État intérieur</mat-label>
+              <mat-select formControlName="etat_interieur" required>
+                  @for(option of etat_interieur_values; track option) {
+                      <mat-option [value]="option.value">
+                          {{option.viewValue}}
+                      </mat-option>
+                  }
+              </mat-select>
+          </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
-          <mat-label>État extérieur</mat-label>
-          <input matInput formControlName="etat_exterieur" />
-        </mat-form-field>
+          <mat-form-field>
+              <mat-label>État extérieur</mat-label>
+              <mat-select formControlName="etat_exterieur" required>
+                  @for(option of etat_exterieur_values; track option) {
+                      <mat-option [value]="option.value">
+                          {{option.viewValue}}
+                      </mat-option>
+                  }
+              </mat-select>
+          </mat-form-field>
       </div>
 
       <mat-form-field appearance="fill" class="full-width">

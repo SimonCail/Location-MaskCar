@@ -30,19 +30,37 @@
           <input matInput formControlName="kilometrage" />
         </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
+        <mat-form-field>
           <mat-label>Niveau d'essence</mat-label>
-          <input matInput formControlName="niveau_essence" />
+          <mat-select formControlName="niveau_essence" required>
+            @for (option of niveau_essence_values; track option) {
+              <mat-option [value]="option.value">
+                {{option.viewValue}}
+              </mat-option>
+            }
+          </mat-select>
         </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
+        <mat-form-field>
           <mat-label>État intérieur</mat-label>
-          <input matInput formControlName="etat_interieur" />
+          <mat-select formControlName="etat_interieur" required>
+            @for(option of etat_interieur_values; track option) {
+              <mat-option [value]="option.value">
+                {{option.viewValue}}
+              </mat-option>
+            }
+          </mat-select>
         </mat-form-field>
 
-        <mat-form-field appearance="fill" class="w-full">
+        <mat-form-field>
           <mat-label>État extérieur</mat-label>
-          <input matInput formControlName="etat_exterieur" />
+          <mat-select formControlName="etat_exterieur" required>
+            @for(option of etat_exterieur_values; track option) {
+              <mat-option [value]="option.value">
+                {{option.viewValue}}
+              </mat-option>
+            }
+          </mat-select>
         </mat-form-field>
       </div>
 

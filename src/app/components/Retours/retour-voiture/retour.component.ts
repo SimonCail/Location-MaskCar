@@ -7,6 +7,8 @@ import {GetResponseReservationById} from '../../../models/Reservation';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
+import {MatSelect} from "@angular/material/select";
+import {MatOption} from "@angular/material/core";
 
 @Component({
   selector: 'app-retour-voiture',
@@ -27,7 +29,9 @@ import {MatButton} from '@angular/material/button';
     MatButton,
     MatButton,
     MatButton,
-    MatButton
+    MatButton,
+    MatOption,
+    MatSelect,
   ],
   templateUrl: './retour.component.html',
   standalone: true,
@@ -35,16 +39,25 @@ import {MatButton} from '@angular/material/button';
 })
 export class RetourComponent implements OnInit {
 
-  constructor() {
-    this.retourForm = this.fb.group({
-      kilometrage: ['', Validators.required],
-      niveau_essence: ['', Validators.required],
-      etat_interieur: ['', Validators.required],
-      etat_exterieur: ['', Validators.required],
-      commentaire: [''],
-      date_retour: [new Date().toISOString().split('T')[0], Validators.required]
-    });
-  }
+  protected readonly niveau_essence_values = [
+    { value: 'Vide', viewValue: 'Vide' },
+    { value: '1/4 plein', viewValue: '1/4 plein' },
+    { value: '1/2 plein', viewValue: '1/2 plein' },
+    { value: '3/4 plein', viewValue: '3/4 plein' },
+    { value: 'Plein', viewValue: 'Plein' }
+  ];
+
+  protected readonly etat_interieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
+  ];
+
+  protected readonly etat_exterieur_values = [
+    { value: 'Propre', viewValue: 'Propre' },
+    { value: 'Sale', viewValue: 'Sale' },
+    { value: 'Abimé', viewValue: 'Abimé' }
+  ];
 
   // services
   private route = inject(ActivatedRoute);
