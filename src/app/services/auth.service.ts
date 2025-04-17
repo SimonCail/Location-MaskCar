@@ -51,7 +51,7 @@ export type GetResponseRegister = {
   data: {
     token: string;
     token_type: string;
-    clients: {
+    client: {
       id: number;
       nom_client: string;
       prenom_client: string;
@@ -105,7 +105,7 @@ export class AuthService {
   async register(request: RegisterRequest): Promise<User> {
     const response$ = this.http.post<GetResponseRegister>(`${this.url}/register`, request, this.httpOptions);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.clients.user, token: response.data.token } as User;
+    const user = { ...response.data.client.user, token: response.data.token } as User;
     this.#userSignal.set(user);
     return user;
   }
