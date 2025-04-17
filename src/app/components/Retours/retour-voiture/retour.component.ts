@@ -7,6 +7,8 @@ import {GetResponseReservationById} from '../../../models/Reservation';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
+import {MatSelect} from "@angular/material/select";
+import {MatOption} from "@angular/material/core";
 
 @Component({
   selector: 'app-retour-voiture',
@@ -27,7 +29,9 @@ import {MatButton} from '@angular/material/button';
     MatButton,
     MatButton,
     MatButton,
-    MatButton
+    MatButton,
+    MatOption,
+    MatSelect,
   ],
   templateUrl: './retour.component.html',
   standalone: true,
