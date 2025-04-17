@@ -41,6 +41,26 @@ import {NgIf} from '@angular/common';
 })
 export class RetraitVoitureComponent implements OnInit{
 
+  private readonly niveau_essence_values = [
+    { value: 'vide', viewValue: 'Vide' },
+    { value: 'quart', viewValue: '1/4 plein' },
+    { value: 'moitie', viewValue: '1/2 plein' },
+    { value: 'trois-quarts', viewValue: '3/4 plein' },
+    { value: 'plein', viewValue: 'Plein' }
+  ];
+
+  private readonly etat_interieur_values = [
+    { value: 'propre', viewValue: 'Propre' },
+    { value: 'sale', viewValue: 'Sale' },
+    { value: 'abime', viewValue: 'Abimé' }
+  ];
+
+  private readonly etat_exterieur_values = [
+    { value: 'propre', viewValue: 'Propre' },
+    { value: 'sale', viewValue: 'Sale' },
+    { value: 'abime', viewValue: 'Abimé' }
+  ];
+
   constructor() {
     this.retraitForm = this.fb.group({
       kilometrage: ['', Validators.required],
