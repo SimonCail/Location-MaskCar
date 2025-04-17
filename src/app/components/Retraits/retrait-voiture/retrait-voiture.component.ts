@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {GetResponseReservationById} from '../../../models/Reservation';
 import {ReservationService} from '../../../services/reservation.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RetraitService} from '../../../services/retrait.service';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {join} from '@angular/compiler-cli';
@@ -40,6 +40,17 @@ import {NgIf} from '@angular/common';
   styleUrl: './retrait-voiture.component.css'
 })
 export class RetraitVoitureComponent implements OnInit{
+
+  constructor() {
+    this.retraitForm = this.fb.group({
+      kilometrage: ['', Validators.required],
+      niveau_essence: ['', Validators.required],
+      etat_interieur: ['', Validators.required],
+      etat_exterieur: ['', Validators.required],
+      commentaire: [''],
+      date_retrait: [new Date().toISOString().split('T')[0], Validators.required]
+    });
+  }
 
   // services
   private route = inject(ActivatedRoute);

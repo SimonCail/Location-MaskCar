@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ReservationService} from '../../../services/reservation.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RetourService} from '../../../services/retour.service';
 import {GetResponseReservationById} from '../../../models/Reservation';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
@@ -34,6 +34,18 @@ import {MatButton} from '@angular/material/button';
   styleUrl: './retour.component.css'
 })
 export class RetourComponent implements OnInit {
+
+  constructor() {
+    this.retourForm = this.fb.group({
+      kilometrage: ['', Validators.required],
+      niveau_essence: ['', Validators.required],
+      etat_interieur: ['', Validators.required],
+      etat_exterieur: ['', Validators.required],
+      commentaire: [''],
+      date_retour: [new Date().toISOString().split('T')[0], Validators.required]
+    });
+  }
+
   // services
   private route = inject(ActivatedRoute);
   private reservationService = inject(ReservationService);
