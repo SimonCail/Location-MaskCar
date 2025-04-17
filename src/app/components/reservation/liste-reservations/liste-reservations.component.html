@@ -30,7 +30,7 @@
               </button>
             </td>
             <td>
-              @if(reservation.etat_location == 'En cours' && authService.getCurrentUserId() == reservation.client.user.id){
+              @if(reservation.etat_location == 'Payée' && authService.getCurrentUserId() == reservation.client.user.id){
                 <button [routerLink]="['/retrait-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
                   Retrait
                 </button>
