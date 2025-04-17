@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {GetResponsePermis} from '../models/Permis';
 
 
 export type getResponseLogin = {
@@ -102,12 +103,17 @@ export class AuthService {
     return user;
   }
 
-  async register(request: RegisterRequest): Promise<User> {
+  async register(request: RegisterRequest): Promise<{ user: User, clientId: number }> {
+    console.log('register', request);
     const response$ = this.http.post<GetResponseRegister>(`${this.url}/register`, request, this.httpOptions);
+    console.log('response$', response$);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.client.user, token: response.data.token } as User;
+    console.log(response);
+    console.log(response.data.client.user);
+    console.log(response.data.client);
+    const user = { ...response.data.client.user, token: response.data.token} as User;
     this.#userSignal.set(user);
-    return user;
+    return {user, clientId: response.data.client.id};
   }
 
   async logout(): Promise<void> {
@@ -137,5 +143,12 @@ export class AuthService {
     const response = await firstValueFrom(response$);
     const user = { ...this.user(), token: response.token } as User;
     this.#userSignal.set(user);
+  }
+
+  async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
+    console.log('createPermisClient', idClient, permisData);
+    const response$ = this.http.post<GetResponsePermis>(`${this.url}/clients/${idClient}/conducteur`, permisData, this.httpOptions);
+    const response = await firstValueFrom(response$);
+    return response;
   }
 }

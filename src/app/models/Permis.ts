@@ -9,3 +9,19 @@ export type Permis = {
   created_at?: string;
   updated_at?: string;
 }
+
+export type GetResponsesPermis = {
+  success: boolean;
+  data: {
+    permis: Permis[];
+  };
+  message: string;
+}
+
+export type GetResponsePermis = {
+  success: boolean;
+  data: {
+    permis: Permis;
+  };
+  message: string;
+}

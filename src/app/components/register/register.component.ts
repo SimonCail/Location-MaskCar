@@ -1,4 +1,4 @@
-import {Component, ElementRef, inject, ViewChild} from '@angular/core';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -33,7 +33,7 @@ import * as frLocale from 'i18n-iso-countries/langs/fr.json';
   ],
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   fb = inject(FormBuilder);
   authService = inject(AuthService);
   router = inject(Router);
@@ -84,21 +84,35 @@ export class RegisterComponent {
   });
 
   secondFormGroup: FormGroup = this.fb.group({
-    permis: new FormControl('',[ Validators.required]),
-    date_permis: new FormControl('', [Validators.required]),
-    pays_permis: new FormControl('', [Validators.required, this.validCountry]),
+    num_permis_client: new FormControl('',[ Validators.required]),
+    date_permis_client: new FormControl('', [Validators.required]),
+    pays_permis_client: new FormControl('', [Validators.required, this.validCountry]),
   });
 
   message: string = '';
 
   async register() {
     if (this.firstFormGroup.valid && this.secondFormGroup.valid) {
-      const request: RegisterRequest = {
-        ...this.firstFormGroup.value,
-        ...this.secondFormGroup.value,
-      };
       try {
-        await this.authService.register(request);
+        const userRequest: RegisterRequest = {
+          ...this.firstFormGroup.value
+        };
+
+        console.log('userRequest', userRequest);
+
+        const userResponse = await this.authService.register(userRequest);
+
+
+        const licenseRequest = {
+          id_client: userResponse.clientId,
+          date_naissance_client: this.firstFormGroup.value.date_naissance_client,
+          ...this.secondFormGroup.value
+        };
+
+        console.log('licenseRequest', licenseRequest);
+
+        await this.authService.createPermisClient(licenseRequest.id_client, licenseRequest);
+
         this.message = 'Inscription réussie. Redirection...';
         await this.router.navigate(['/accueil']);
       } catch (error) {
@@ -106,12 +120,21 @@ export class RegisterComponent {
         this.message = 'Erreur lors de l\'inscription. Veuillez réessayer.';
       }
     } else {
+      this.markFormGroupTouched(this.firstFormGroup);
+      this.markFormGroupTouched(this.secondFormGroup);
       this.message = 'Veuillez remplir tous les champs requis.';
     }
   }
+
+
+
+
   togglePasswordVisibility(): void {
     this.isPasswordVisible = !this.isPasswordVisible;
   }
+
+
+
   securePasswordValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.value;
     if (!password) {
