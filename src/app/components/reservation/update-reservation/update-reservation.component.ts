@@ -14,6 +14,18 @@ import {Reservation} from '../../../models/Reservation';
   styleUrl: './update-reservation.component.css'
 })
 export class UpdateReservationComponent implements OnInit {
+
+  constructor() {
+    this.form = this.fb.group({
+      debut_location: ['', Validators.required],
+      fin_location: ['', Validators.required],
+      voiture: ['', Validators.required],
+      options: [[], Validators.required],
+      garantie: ['', Validators.required],
+      client: ['', Validators.required],
+    });
+  }
+
   private reservationService = inject(ReservationService);
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
