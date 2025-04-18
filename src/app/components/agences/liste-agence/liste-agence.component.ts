@@ -1,10 +1,13 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {Agence} from '../../../models/Agence';
 import {AgenceService} from '../../../services/agence.service';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-liste-agence',
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './liste-agence.component.html',
   standalone: true,
   styleUrl: './liste-agence.component.css'
