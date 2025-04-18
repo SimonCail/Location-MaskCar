@@ -26,14 +26,6 @@ export type getResponseLogin = {
   message: string;
 };
 
-export type User = {
-  id: number;
-  name: string;
-  email: string;
-  admin: boolean;
-  role: 'admin' | 'client' | 'agent';
-  token: string;
-};
 
 export type Identite = {
   email: string;
