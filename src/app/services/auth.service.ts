@@ -4,6 +4,10 @@ import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
+import {ANONYMOUS_USER, User} from '../models/User';
+import {MatSnackBar} from "@angular/material/snack-bar";
+import {GetResponsePermis} from '../models/Permis';
+import {Facturation, GetResponseFacture} from '../models/Facturation';
 
 
 export type getResponseLogin = {
@@ -11,9 +15,10 @@ export type getResponseLogin = {
   data: {
     user: {
       id: number;
-      name: string;
+      nom: string;
+      prenom: string;
       email: string;
-      admin: boolean;
+      role: string;
     };
     token: string;
     token_type: string;
@@ -21,14 +26,6 @@ export type getResponseLogin = {
   message: string;
 };
 
-export type User = {
-  id: number;
-  name: string;
-  email: string;
-  admin: boolean;
-  role: 'admin' | 'client' | 'agent';
-  token: string;
-};
 
 export type Identite = {
   email: string;
@@ -45,7 +42,9 @@ export type RegisterRequest = {
   nom_rue_client: string;
   num_rue_client: string;
   email_client: string;
+  date_naissance_client: string;
   password: string;
+
 };
 
 
@@ -54,7 +53,7 @@ export type GetResponseRegister = {
   data: {
     token: string;
     token_type: string;
-    clients: {
+    client: {
       id: number;
       nom_client: string;
       prenom_client: string;
@@ -68,22 +67,16 @@ export type GetResponseRegister = {
       date_naissance_client: string;
       user: {
         id: number;
-        name: string;
+        nom: string;
+        prenom: string;
         email: string;
-        admin: boolean;
+        role: string;
       }
     }
   },
   message: string;
 }
 
-export const ANONYMOUS_USER: User = <User>{
-  id: 0,
-  name: '',
-  email: '',
-  admin: false,
-  token: '',
-};
 
 @Injectable({
   providedIn: 'root',
@@ -94,52 +87,110 @@ export class AuthService {
   readonly url = `${environment.apiUrl}`;
 
   private httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
+    headers: new HttpHeaders({ 'Content-Type': 'application/json', Accept: 'application/json'}),
   };
 
   readonly #userSignal = signal(ANONYMOUS_USER);
   user = this.#userSignal.asReadonly();
   isLoggedIn = computed(() => this.user().id !== 0);
 
-  constructor() {}
+  constructor(private snackBar: MatSnackBar) {
+    const token = localStorage.getItem('token');
+    const userRaw = localStorage.getItem('user');
+    if (token && userRaw) {
+      const parsedUser = JSON.parse(userRaw);
+      const user = { ...parsedUser, token } as User;
+      this.#userSignal.set(user);
+    }
+  }
 
   async login(credential: Identite): Promise<User> {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
     const response = await firstValueFrom(response$);
     const user = <User>{ ...response.data.user, token: response.data.token };
+    localStorage.setItem('token', user.token);
     this.#userSignal.set(user);
     return user;
   }
 
-  async register(request: RegisterRequest): Promise<User> {
+  async register(request: RegisterRequest): Promise<{ user: User, clientId: number }> {
+    console.log('register', request);
     const response$ = this.http.post<GetResponseRegister>(`${this.url}/register`, request, this.httpOptions);
+    console.log('response$', response$);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.clients.user, token: response.data.token } as User;
+    console.log(response);
+    console.log(response.data.client.user);
+    console.log(response.data.client);
+    const user = { ...response.data.client.user, token: response.data.token} as User;
     this.#userSignal.set(user);
-    return user;
+    return {user, clientId: response.data.client.id};
   }
 
   async logout(): Promise<void> {
-    const response$ = this.http.post<any>(`${this.url}/logout`, {}, this.httpOptions);
-    await firstValueFrom(response$);
-    this.#userSignal.set(ANONYMOUS_USER);
-    await this.router.navigateByUrl('/');
+    try {
+      this.#userSignal.set(ANONYMOUS_USER);
+      localStorage.removeItem('token');
+      await this.router.navigate(['/']);
+      this.snackBar.open('Vous avez été déconnecté.', 'Fermer', {
+        duration: 2000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+    } catch (error) {
+      console.error('Erreur lors de la déconnexion :', error);
+    }
   }
 
+
   async me(): Promise<User> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      throw new Error('Token manquant pour /me');
+    }
+
     const response$ = this.http.get<{ data: { user: User } }>(`${this.url}/me`, this.httpOptions);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.user };
+    const user = { ...response.data.user, token };
     this.#userSignal.set(user);
     return user;
   }
 
-  async refresh(): Promise<void> {
-    const response$ = this.http.post<any>(`${this.url}/refresh`, {}, this.httpOptions);
-    const response = await firstValueFrom(response$);
-    const user = { ...this.user(), token: response.token } as User;
-    this.#userSignal.set(user);
+
+  async refresh(): Promise<User> {
+    try {
+      const oldToken = this.user()?.token;
+      if (!oldToken) {
+        throw new Error('Token manquant pour le rafraîchissement');
+      }
+      const response$ = this.http.post<any>(
+        `${this.url}/refresh`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${oldToken}`,
+          }
+        }
+      );
+      const response = await firstValueFrom(response$);
+      console.log('Réponse de rafraîchissement', response);
+      const user = { ...this.user(), token: response.token } as User;
+      this.#userSignal.set(user);
+      localStorage.setItem('token', user.token);
+      return user;
+    } catch (error) {
+      console.error('Erreur lors du rafraîchissement du token:', error);
+      throw error;
+    }
   }
+
+
+  async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
+    console.log('createPermisClient', idClient, permisData);
+    const response$ = this.http.post<GetResponsePermis>(`${this.url}/clients/${idClient}/conducteur`, permisData, this.httpOptions);
+    const response = await firstValueFrom(response$);
+    return response;
+  }
+
 
   getCurrentUserId(): number {
     return this.#userSignal().id;
