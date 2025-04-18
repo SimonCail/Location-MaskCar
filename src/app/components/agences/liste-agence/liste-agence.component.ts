@@ -1,0 +1,36 @@
+import {Component, inject, OnInit, signal} from '@angular/core';
+import {Agence} from '../../../models/Agence';
+import {AgenceService} from '../../../services/agence.service';
+
+@Component({
+  selector: 'app-liste-agence',
+  imports: [],
+  templateUrl: './liste-agence.component.html',
+  standalone: true,
+  styleUrl: './liste-agence.component.css'
+})
+export class ListeAgenceComponent implements OnInit {
+  agences = signal<Agence[]>([]);
+  private agenceService = inject(AgenceService);
+
+  filters = {
+    nom_agence: '',
+    ville_agence: '',
+    code_postal_agence: '',
+  };
+
+  ngOnInit(): void {
+    this.loadAgences();
+  }
+
+  async loadAgences(): Promise<void> {
+    try {
+      const response = await this.agenceService.getAgences(this.filters);
+      console.log('Données récupérées :', response);
+      this.agences.set(response);
+    } catch (error) {
+      console.error('Erreur lors du chargement des agences :', error);
+    }
+  }
+
+}

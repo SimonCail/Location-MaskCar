@@ -5,7 +5,7 @@ export type Agence = {
   nom_rue_agence: string;
   num_rue_agence: string;
   ville_agence: string;
-  note_agence: number;
+  note: number;
   created_at?: string;
   updated_at?: string;
 }

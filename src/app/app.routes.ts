@@ -12,6 +12,7 @@ import {DetailReservationComponent} from './components/reservation/detail-reserv
 import {RetraitVoitureComponent} from './components/Retraits/retrait-voiture/retrait-voiture.component';
 import {RetourComponent} from './components/Retours/retour-voiture/retour.component';
 import {UpdateReservationComponent} from './components/reservation/update-reservation/update-reservation.component';
+import {ListeAgenceComponent} from './components/agences/liste-agence/liste-agence.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -28,6 +29,7 @@ export const routes: Routes = [
   {path: 'retrait-voiture/:id', component: RetraitVoitureComponent},
   {path: 'retour-voiture/:id', component: RetourComponent},
   {path: 'update-reservation/:id', component: UpdateReservationComponent},
+  {path: 'listeAgence' , component: ListeAgenceComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];
