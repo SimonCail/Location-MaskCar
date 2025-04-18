@@ -13,6 +13,7 @@
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Ville</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Code Postal</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Note</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Voir les voitures de l'agence</th>
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
@@ -23,6 +24,10 @@
             <td class="px-6 py-4">{{ agence.ville_agence }}</td>
             <td class="px-6 py-4">{{ agence.code_postal_agence }}</td>
             <td class="px-6 py-4">{{ agence.note }}</td>
+            <td class="px-6 py-4">
+              <button [routerLink]="['/listeVoituresAgence', agence.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                Voitures
+              </button>
           </tr>
         }
       </tbody>
