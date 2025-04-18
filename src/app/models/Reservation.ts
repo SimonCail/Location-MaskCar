@@ -1,0 +1,43 @@
+import {Client} from './Client';
+import {Voiture} from './Voiture';
+import {Retrait} from './Retrait';
+import {Garantie} from './Garantie';
+import {Avenant} from './Avenant';
+
+export type Reservation = {
+  id: number;
+  liste_location: Array<OptionReservation>;
+  debut_location: Date;
+  fin_location: Date;
+  etat_location: string;
+  prix_location: number;
+  client: Client;
+  voiture: Voiture;
+  retrait: Retrait;
+  garantie: Garantie;
+  avenant: Avenant | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export type OptionReservation = {
+  id: number;
+  designation: string;
+  montant: number;
+}
+
+export type GetResponseReservation = {
+  success: boolean;
+  data: {
+    reservations: Reservation[];
+  };
+  message: string;
+}
+
+export type GetResponseReservationById = {
+  success: boolean;
+  data: {
+    reservation: Reservation;
+  };
+  message: string;
+}

@@ -1,0 +1,18 @@
+@if(clientData){
+<section class="p-8 max-w-xl mx-auto bg-white shadow-md rounded">
+  <h2 class="text-2xl font-bold text-[#771020] mb-6">Détails du client</h2>
+  <p><strong>Nom :</strong> {{ clientData.nom_client }}</p>
+  <p><strong>Prénom :</strong> {{ clientData.prenom_client }}</p>
+  <p><strong>Email :</strong> {{ clientData.email_client }}</p>
+  <p><strong>Téléphone :</strong> {{ clientData.tel_client }}</p>
+  <p><strong>Adresse :</strong> {{ clientData.num_rue_client }} {{ clientData.nom_rue_client }}</p>
+  <p><strong>Code postal :</strong> {{ clientData.code_postal_client }}</p>
+  <p><strong>Pays :</strong> {{ clientData.pays_client }}</p>
+</section>
+}
+@else{
+  <ng-template>
+    <p class="text-center text-gray-500">Chargement des informations...</p>
+  </ng-template>
+}
+

@@ -26,6 +26,14 @@ export type getResponseLogin = {
   message: string;
 };
 
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  admin: boolean;
+  role: 'admin' | 'client' | 'agent';
+  token: string;
+};
 
 export type Identite = {
   email: string;
@@ -191,4 +199,13 @@ export class AuthService {
     return response;
   }
 
+
+  getCurrentUserId(): number {
+    return this.#userSignal().id;
+  }
+
+  getCurrentUserRoles(): string[] {
+    const user = this.#userSignal();
+    return [user.role];
+  }
 }
