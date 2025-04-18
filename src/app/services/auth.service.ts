@@ -7,7 +7,7 @@ import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
-import {Facture, GetResponseFacture} from '../models/Facture';
+import {Facturation, GetResponseFacture} from '../models/Facturation';
 
 
 export type getResponseLogin = {

@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
-import { Facture, GetResponseFacture } from '../models/Facture';
+import { Facturation, GetResponseFacture } from '../models/Facturation';
 import {Router} from '@angular/router';
 
 @Injectable({
