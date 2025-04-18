@@ -100,11 +100,11 @@ export class RegisterComponent implements OnInit {
   });
 
   thirdFormGroup: FormGroup = this.fb.group({
-    nom_rue_facture: new FormControl('', [Validators.required]),
-    num_rue_facture: new FormControl('', [Validators.required]),
-    code_postal_facture: new FormControl('', [Validators.required]),
-    ville_facture: new FormControl('', [Validators.required]),
-    pays_facture: new FormControl('', [Validators.required, this.validCountry]),
+    nom_rue_client: new FormControl('', [Validators.required]),
+    num_rue_client: new FormControl('', [Validators.required]),
+    code_postal_client: new FormControl('', [Validators.required]),
+    ville_client: new FormControl('', [Validators.required]),
+    pays_client: new FormControl('', [Validators.required, this.validCountry]),
   });
 
   message: string = '';
