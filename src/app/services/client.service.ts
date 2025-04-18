@@ -2,6 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {GetResponseClient} from '../models/Client';
 import {firstValueFrom} from 'rxjs';
+import {AuthService} from './auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,6 +11,7 @@ export class ClientService {
 
   private url = 'http://localhost:8000/api/clients';
   private httpClient = inject(HttpClient);
+  private authService = inject(AuthService);
   private httpOptions = {
     headers: new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'}),
     params: new HttpParams()
@@ -42,6 +44,11 @@ export class ClientService {
 
     if (filters.order) {
       this.httpOptions.params = this.httpOptions.params.append('order', filters.order);
+    }
+
+    const token = localStorage.getItem('token');
+    if (token) {
+      this.httpOptions.headers = this.httpOptions.headers.set('Authorization', `Bearer ${token}`);
     }
 
     const clients$ = this.httpClient.get<GetResponseClient>(this.url, this.httpOptions);

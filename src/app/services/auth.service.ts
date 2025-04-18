@@ -87,19 +87,28 @@ export class AuthService {
   readonly url = `${environment.apiUrl}`;
 
   private httpOptions = {
-    headers: new HttpHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
+    headers: new HttpHeaders({ 'Content-Type': 'application/json', Accept: 'application/json'}),
   };
 
   readonly #userSignal = signal(ANONYMOUS_USER);
   user = this.#userSignal.asReadonly();
   isLoggedIn = computed(() => this.user().id !== 0);
 
-  constructor(private snackBar:MatSnackBar) {}
+  constructor(private snackBar: MatSnackBar) {
+    const token = localStorage.getItem('token');
+    const userRaw = localStorage.getItem('user');
+    if (token && userRaw) {
+      const parsedUser = JSON.parse(userRaw);
+      const user = { ...parsedUser, token } as User;
+      this.#userSignal.set(user);
+    }
+  }
 
   async login(credential: Identite): Promise<User> {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
     const response = await firstValueFrom(response$);
     const user = <User>{ ...response.data.user, token: response.data.token };
+    localStorage.setItem('token', user.token);
     this.#userSignal.set(user);
     return user;
   }
@@ -120,6 +129,7 @@ export class AuthService {
   async logout(): Promise<void> {
     try {
       this.#userSignal.set(ANONYMOUS_USER);
+      localStorage.removeItem('token');
       await this.router.navigate(['/']);
       this.snackBar.open('Vous avez été déconnecté.', 'Fermer', {
         duration: 2000,
@@ -131,20 +141,48 @@ export class AuthService {
     }
   }
 
+
   async me(): Promise<User> {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      throw new Error('Token manquant pour /me');
+    }
+
     const response$ = this.http.get<{ data: { user: User } }>(`${this.url}/me`, this.httpOptions);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.user };
+    const user = { ...response.data.user, token };
     this.#userSignal.set(user);
     return user;
   }
 
-  async refresh(): Promise<void> {
-    const response$ = this.http.post<any>(`${this.url}/refresh`, {}, this.httpOptions);
-    const response = await firstValueFrom(response$);
-    const user = { ...this.user(), token: response.token } as User;
-    this.#userSignal.set(user);
+
+  async refresh(): Promise<User> {
+    try {
+      const oldToken = this.user()?.token;
+      if (!oldToken) {
+        throw new Error('Token manquant pour le rafraîchissement');
+      }
+      const response$ = this.http.post<any>(
+        `${this.url}/refresh`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${oldToken}`,
+          }
+        }
+      );
+      const response = await firstValueFrom(response$);
+      console.log('Réponse de rafraîchissement', response);
+      const user = { ...this.user(), token: response.token } as User;
+      this.#userSignal.set(user);
+      localStorage.setItem('token', user.token);
+      return user;
+    } catch (error) {
+      console.error('Erreur lors du rafraîchissement du token:', error);
+      throw error;
+    }
   }
+
 
   async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
     console.log('createPermisClient', idClient, permisData);
