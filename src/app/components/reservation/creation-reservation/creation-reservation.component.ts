@@ -8,7 +8,13 @@ import {MatFormField, MatInput} from '@angular/material/input';
 import {AgenceService} from '../../../services/agence.service';
 import {Agence, GetResponseAgence} from '../../../models/Agence';
 import {MatButton} from '@angular/material/button';
-import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
+import {
+  MatDatepicker,
+  MatDatepickerInput,
+  MatDatepickerToggle, MatDateRangeInput,
+  MatDateRangePicker, MatEndDate,
+  MatStartDate
+} from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -28,6 +34,10 @@ import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/m
     MatInput,
     MatStepperPrevious,
     MatHint,
+    MatDateRangePicker,
+    MatStartDate,
+    MatEndDate,
+    MatDateRangeInput,
   ],
   providers: [
     provideNativeDateAdapter()
@@ -43,6 +53,7 @@ export class CreationReservationComponent implements OnInit {
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
+  categorieForm!: FormGroup;
 
   agence = signal<Agence[]>([]);
 
@@ -57,6 +68,11 @@ export class CreationReservationComponent implements OnInit {
       date_debut: [null],
       date_fin: [null],
     });
+
+    this.categorieForm = this.fb.group({
+      categorie: [null],
+    });
+
 
 
   }
