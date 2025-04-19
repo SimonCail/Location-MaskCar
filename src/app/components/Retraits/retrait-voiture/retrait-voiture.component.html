@@ -1,24 +1,39 @@
 <mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
 
-    <mat-step label="Choix du véhicule">
-        <div class="bg-white p-6 rounded-lg shadow-md space-y-4 text-[#771020]">
-            <mat-form-field appearance="fill" class="w-full">
-                <mat-label>Véhicule</mat-label>
-                <mat-select [(ngModel)]="voitureSelectionnee" required>
-                    @for (voiture of voituresDisponibles; track voiture.id) {
-                        <mat-option [value]="voiture">
-                            {{ voiture.marque }} {{ voiture.modele }} - {{ voiture.immatriculation }}
-                        </mat-option>
-                    }
-                </mat-select>
-            </mat-form-field>
-        </div>
-        <div class="flex justify-end mt-4">
-            <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">Suivant</button>
-        </div>
+    <mat-step [stepControl]="selectionForm" label="Choix du véhicule">
+        @if(selectionForm){
+            <form [formGroup]="selectionForm">
+                <mat-form-field class="w-full">
+                    <mat-label>Choisissez un véhicule</mat-label>
+                    <mat-select formControlName="voiture" required (selectionChange)="selectionnerVoiture($event.value)">
+                        <mat-option *ngIf="!voituresDisponibles?.data?.length" disabled>Chargement des véhicules...</mat-option>
+                        @for (voiture of voituresDisponibles?.data; track voiture) {
+                            <mat-option [value]="voiture">
+                                {{ voiture.marque }} {{ voiture.modele }} - {{ voiture.immatriculation }}
+                            </mat-option>
+                        }
+                    </mat-select>
+                    <mat-hint *ngIf="voitureSelectionnee">
+                        Kilométrage: {{ voitureSelectionnee.kilometrage }} km | État: {{ voitureSelectionnee.etat }}
+                    </mat-hint>
+                </mat-form-field>
+
+                <div class="mt-6 flex justify-end">
+                    <button
+                            mat-button
+                            matStepperNext
+                            [disabled]="!selectionForm.valid"
+                            color="primary"
+                            class="bg-[#771020] text-white hover:bg-[#5e0e1a]">
+                        Suivant
+                    </button>
+                </div>
+            </form>
+        }
     </mat-step>
 
-      <mat-step [stepControl]="retraitForm" label="Saisie du retrait">
+
+    <mat-step [stepControl]="retraitForm" label="Saisie du retrait">
         <form [formGroup]="retraitForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <mat-form-field>
@@ -72,8 +87,8 @@
 
 
           <div class="flex justify-between pt-4">
-            <button mat-button matStepperPrevious>Précédent</button>
-            <button mat-raised-button class="bg-[#771020] text-white hover:bg-[#5e0e1a]" (click)="soumettreRetrait()">Valider le retrait</button>
+              <button mat-button matStepperPrevious>Précédent</button>
+              <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">Suivant</button>
           </div>
         </form>
       </mat-step>
@@ -84,7 +99,7 @@
                 <p><strong>Client :</strong> {{ reservation.data.reservation.client.nom_client }} {{ reservation.data.reservation.client.prenom_client }}</p>
                 <p><strong>Numéro de réservation :</strong> {{ reservation.data.reservation.id }}</p>
                 <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location }} → {{ reservation.data.reservation.fin_location }}</p>
-                <p><strong>Véhicule :</strong> {{ reservation.data.reservation.voiture.marque }} {{ reservation.data.reservation.voiture.modele }}</p>
+                <p><strong>Véhicule :</strong> {{ voitureSelectionnee ? (voitureSelectionnee.modele + ' ' + voitureSelectionnee.marque) : 'Pas encore sélectionné' }}</p>
                 <strong>Options :</strong>
                 <ul class="list-disc list-inside ml-4 text-[#771020]">
                     @for (option of reservation.data.reservation.liste_location; track option) {
@@ -93,7 +108,7 @@
                 </ul>
             </div>
             <div class="flex justify-end mt-4">
-                <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">Suivant</button>
+                <button mat-raised-button class="bg-[#771020] text-white hover:bg-[#5e0e1a]" (click)="soumettreRetrait()">Valider le retrait</button>
             </div>
         }
     </mat-step>

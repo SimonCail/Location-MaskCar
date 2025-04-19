@@ -18,9 +18,7 @@ export type Voiture = {
 
 export type GetResponseVoiture = {
   success: boolean;
-  data: {
-    voitures: Voiture[];
-  };
+  data: Voiture[];
   message: string;
 }
 
