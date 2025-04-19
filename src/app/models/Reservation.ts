@@ -3,6 +3,8 @@ import {Voiture} from './Voiture';
 import {Retrait} from './Retrait';
 import {Garantie} from './Garantie';
 import {Avenant} from './Avenant';
+import {Categorie} from "./Categorie";
+import {Agence} from "./Agence";
 
 export type Reservation = {
   id: number;
@@ -12,10 +14,12 @@ export type Reservation = {
   etat_location: string;
   prix_location: number;
   client: Client;
-  voiture: Voiture;
+  voiture: Voiture | null;
   retrait: Retrait;
   garantie: Garantie;
   avenant: Avenant | null;
+  categorie: Categorie;
+  agence: Agence;
   created_at?: string;
   updated_at?: string;
 }

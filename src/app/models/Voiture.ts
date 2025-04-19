@@ -9,8 +9,25 @@ export type Voiture = {
   kilometrage: number;
   etat: string;
   image: string;
+  prix_jour: number;
   agence: Agence;
   categorie: Categorie;
   created_at?: string;
   updated_at?: string;
+}
+
+export type GetResponseVoiture = {
+  success: boolean;
+  data: {
+    voitures: Voiture[];
+  };
+  message: string;
+}
+
+export type GetResponseVoitureById = {
+  success: boolean;
+  data: {
+    voiture: Voiture;
+  };
+  message: string;
 }

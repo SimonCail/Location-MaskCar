@@ -4,15 +4,21 @@
     <p class="text-lg text-[#771020]">Voici les informations détaillées de la réservation sélectionnée.</p>
   </div>
 
-  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6">
-    <h2 class="text-2xl font-bold text-[#771020] mb-4">Informations générales</h2>
-    <p class="text-[#771020]"><strong>Client :</strong> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
-    <p class="text-[#771020]"><strong>Voiture :</strong> {{ reservation.voiture ? (reservation.voiture.marque + ' ' + reservation.voiture.modele) : 'Aucun véhicule attribué' }}</p>
-    <p class="text-[#771020]"><strong>Date début :</strong> {{ reservation.debut_location | date:'dd-MM-yyyy' }}</p>
-    <p class="text-[#771020]"><strong>Date fin :</strong> {{ reservation.fin_location | date:'dd-MM-yyyy' }}</p>
-    <p class="text-[#771020]"><strong>Statut :</strong> {{ reservation.etat_location }}</p>
-    <p class="text-[#771020]"><strong>Prix total :</strong> {{ reservation.prix_location ? (reservation.prix_location | currency:'EUR') : 'Prix indéterminé' }}</p>
-  </div>
+  @if(reservation){
+    <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6">
+      <h2 class="text-2xl font-bold text-[#771020] mb-4">Informations générales</h2>
+      <p class="text-[#771020]"><strong>Client :</strong> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
+      <p class="text-[#771020]"><strong>Voiture :</strong> {{ reservation.voiture ? (reservation.voiture.marque + ' ' + reservation.voiture.modele) : 'Aucun véhicule attribué' }}</p>
+      <p class="text-[#771020]"><strong>Date début :</strong> {{ reservation.debut_location | date:'dd-MM-yyyy' }}</p>
+      <p class="text-[#771020]"><strong>Date fin :</strong> {{ reservation.fin_location | date:'dd-MM-yyyy' }}</p>
+      <p class="text-[#771020]"><strong>Statut :</strong> {{ reservation.etat_location }}</p>
+      <p class="text-[#771020]"><strong>Prix total :</strong> {{ reservation.prix_location ? (reservation.prix_location | currency:'EUR') : 'Prix indéterminé' }}</p>
+    </div>
+  }
+  @else{
+    <p class="text-center text-gray-500">Chargement des informations...</p>
+  }
+
 
   <div class="mt-8 rounded-xl bg-white shadow-md border border-[#771020] p-6">
     <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>

@@ -50,7 +50,7 @@ export class UpdateReservationComponent implements OnInit {
       this.form = this.fb.group({
         debut_location: [formatDate(this.reservationData.debut_location), Validators.required],
         fin_location: [formatDate(this.reservationData.fin_location), Validators.required],
-        voiture: [this.reservationData.voiture.marque, Validators.required],
+        voiture: [this.reservationData.voiture?.marque, Validators.required],
         options: [this.reservationData.liste_location.map(options => options.designation), Validators.required],
         garantie: [this.reservationData.garantie?.montant_garantie, Validators.required],
         client: [this.reservationData.client.prenom_client, Validators.required],

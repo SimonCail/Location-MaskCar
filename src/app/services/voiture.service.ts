@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Voiture} from '../models/Voiture';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {GetResponseVoiture, Voiture} from '../models/Voiture';
 import {firstValueFrom} from 'rxjs';
 
 @Injectable({
@@ -10,11 +10,22 @@ export class VoitureService {
 
   private httpClient = inject(HttpClient);
   private baseUrl = 'http://localhost:8000/api';
+  private httpOptions = {
+    headers: new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'})
+  };
+
 
   async getVoituresByAgenceId(agenceId: number): Promise<Voiture[]> {
     const url = `${this.baseUrl}/voitures/agence/${agenceId}`;
     const response = await firstValueFrom(this.httpClient.get<{ data: Voiture[] }>(url));
     return response.data;
+  }
+
+  async loadVoituresByAgence(agenceId: number): Promise<GetResponseVoiture> {
+    const requete$ = this.httpClient.get<GetResponseVoiture>(`${this.baseUrl}/voitures/agence/${agenceId}`, this.httpOptions);
+    const response = await firstValueFrom(requete$);
+    console.log(response);
+    return response;
   }
 
 }
