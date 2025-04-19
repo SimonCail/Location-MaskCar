@@ -1,1 +1,35 @@
-<p>creation-reservation works!</p>
+<mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
+
+  <!-- Agence -->
+  <mat-step [stepControl]="agenceForm" label="Choix de l'agence">
+    <form [formGroup]="agenceForm">
+      <mat-form-field class="w-full">
+        <mat-label>Choisissez une agence</mat-label>
+        <mat-select formControlName="agence" required>
+          @if(!agence()?.length) {
+            <mat-option disabled>Chargement des agences...</mat-option>
+          } @else {
+            @for(ag of agence(); track ag.id) {
+              <mat-option [value]="ag">
+                {{ ag.nom_rue_agence }} ({{ ag.code_postal_agence }})
+              </mat-option>
+            }
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          mat-button
+          matStepperNext
+          [disabled]="!agenceForm.valid"
+          color="primary"
+          class="bg-[#771020] text-white hover:bg-[#5e0e1a]"
+        >
+          Suivant
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+</mat-horizontal-stepper>
