@@ -4,14 +4,18 @@ import {ReservationService} from '../../../services/reservation.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RetraitService} from '../../../services/retrait.service';
-import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
+import {MatStep, MatStepper, MatStepperModule, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {join} from '@angular/compiler-cli';
-import {MatFormField, MatInput} from '@angular/material/input';
-import {MatButton} from '@angular/material/button';
-import {MatLabel} from '@angular/material/form-field';
-import {NgIf} from '@angular/common';
+import {MatFormField, MatInput, MatInputModule} from '@angular/material/input';
+import {MatButton, MatButtonModule} from '@angular/material/button';
+import {MatFormFieldModule, MatLabel} from '@angular/material/form-field';
+import {CommonModule, NgClass, NgIf} from '@angular/common';
 import {MatOption} from '@angular/material/core';
-import {MatSelect} from '@angular/material/select';
+import {MatSelect, MatSelectModule} from '@angular/material/select';
+import {VoitureService} from "../../../services/voiture.service";
+import {GetResponseVoiture, Voiture} from "../../../models/Voiture";
+import {MatCard, MatCardContent, MatCardHeader, MatCardModule} from "@angular/material/card";
+import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/progress-spinner";
 
 @Component({
   selector: 'app-retrait-voiture',
@@ -38,7 +42,23 @@ import {MatSelect} from '@angular/material/select';
     NgIf,
     MatSelect,
     MatOption,
-    MatOption
+    MatOption,
+    NgClass,
+    MatCard,
+    MatCardHeader,
+    MatCardContent,
+    MatProgressSpinner,
+    MatCard,
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepperModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule,
+    MatCardModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './retrait-voiture.component.html',
   standalone: true,
@@ -66,6 +86,7 @@ export class RetraitVoitureComponent implements OnInit{
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
 
+
   constructor() {
     this.retraitForm = this.fb.group({
       kilometrage: ['', Validators.required],
@@ -83,33 +104,65 @@ export class RetraitVoitureComponent implements OnInit{
   private fb = inject(FormBuilder);
   private retraitService = inject(RetraitService);
   private router = inject(Router);
+  private voitureService = inject(VoitureService);
 
 
 
   reservation!: GetResponseReservationById;
   retraitForm!: FormGroup;
+  selectionForm!: FormGroup;
+  voituresDisponibles!: GetResponseVoiture;
+  voitureSelectionnee?: Voiture;
+
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
+      console.log('Réservation récupérée :', res);
       this.reservation = res;
 
+      const agenceId = this.reservation.data.reservation.agence.id;
+
+      if (!agenceId) {
+        console.error("Aucune agence trouvée dans la réservation");
+        return;
+      }
+
+      this.voitureService.loadVoituresByAgence(agenceId).then(voitures => {
+        console.log('Voitures disponibles :', voitures);
+        this.voituresDisponibles = voitures;
+
+        this.selectionForm = this.fb.group({
+          voiture: [null, Validators.required]
+        });
+      });
+
+
+
       this.retraitForm = this.fb.group({
-        kilometrage: [''],
-        niveau_essence: [''],
-        etat_interieur: [''],
-        etat_exterieur: [''],
+        kilometrage: ['', Validators.required],
+        niveau_essence: ['', Validators.required],
+        etat_interieur: ['', Validators.required],
+        etat_exterieur: ['', Validators.required],
         commentaire: [''],
-        date_retrait: [new Date().toISOString().split('T')[0]]
+        date_retrait: [new Date().toISOString().split('T')[0], Validators.required]
       });
     });
   }
 
+
   async soumettreRetrait() {
     const data = this.retraitForm.value;
+    data.voiture_id = this.voitureSelectionnee?.id;
+
 
     await this.retraitService.createRetrait(this.reservation.data.reservation.id, data);
     alert("Retrait enregistré !");
     this.router.navigate(['/listeReservation']);
+  }
+
+  selectionnerVoiture(voiture: Voiture) {
+    this.voitureSelectionnee = voiture;
+    console.log("Voiture sélectionnée :", this.voitureSelectionnee);
   }
 }

@@ -29,25 +29,26 @@
     <table class="min-w-full divide-y divide-[#771020]">
       <thead class="bg-[#f1b939] text-[#771020]">
       <tr>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">ID</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date début</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date fin</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Etat</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Prix</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détail</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modification</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retrait</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retour</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date début</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date fin</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Etat</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détail</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Facture</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Document Retrait</th>
+          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Document Retour</th>
+          @if(authService.getConnectUserRole() == 'admin' || authService.getConnectUserRole() == 'agent'){
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modification</th>
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retrait</th>
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retour</th>
+          }
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
         @for (reservation of filteredReservations(); track reservation.id){
           <tr class="hover:bg-[#fff0c2] transition">
-            <td class="px-6 py-4">{{ reservation.id }} </td>
             <td class="px-6 py-4">{{ reservation.debut_location | date:'dd-MM-yyyy' }}</td>
             <td class="px-6 py-4">{{ reservation.fin_location | date:'dd-MM-yyyy' }}</td>
             <td class="px-6 py-4">{{ reservation.etat_location }}</td>
-            <td class="px-6 py-4">{{ reservation.prix_location }}</td>
             <td class="px-6 py-4">
               <button [routerLink]="['/listeReservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
                 Détails
