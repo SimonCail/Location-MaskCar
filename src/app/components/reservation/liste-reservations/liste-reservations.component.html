@@ -33,12 +33,14 @@
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Date fin</th>
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Etat</th>
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détail</th>
-          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modification</th>
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Facture</th>
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Document Retrait</th>
           <th class="px-6 py-4 text-left text-sm font-bold uppercase">Document Retour</th>
-          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retrait</th>
-          <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retour</th>
+          @if(authService.getConnectUserRole() == 'admin' || authService.getConnectUserRole() == 'agent'){
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modification</th>
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retrait</th>
+              <th class="px-6 py-4 text-left text-sm font-bold uppercase">Retour</th>
+          }
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
