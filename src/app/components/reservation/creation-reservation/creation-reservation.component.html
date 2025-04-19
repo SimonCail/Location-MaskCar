@@ -65,5 +65,28 @@
   </mat-step>
 
   <!-- Categorie -->
+  <mat-step [stepControl]="categorieForm" label="Catégorie de voiture">
+    <form [formGroup]="categorieForm">
+      <mat-form-field class="w-full">
+        <mat-label>Choisissez une catégorie</mat-label>
+        <mat-select formControlName="categorie" required>
+          <mat-option value="citadine">Citadine</mat-option>
+          <mat-option value="berline">Berline</mat-option>
+          <mat-option value="suv">Suv</mat-option>
+          <mat-option value="utilitaire">Utilitaire</mat-option>
+          <mat-option value="coupé">Coupé</mat-option>
+          <mat-option value="cabriolet">Cabriolet</mat-option>
+          <mat-option value="break">Break</mat-option>
+          <mat-option value="pick-up">Pick-up</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="mt-6 flex justify-between">
+        <button mat-button matStepperPrevious>Retour</button>
+        <button mat-button matStepperNext [disabled]="!categorieForm.valid">Suivant</button>
+      </div>
+    </form>
+  </mat-step>
+
 
 </mat-horizontal-stepper>
