@@ -200,4 +200,11 @@ export class AuthService {
     const user = this.#userSignal();
     return [user.role];
   }
+
+  getConnectUserRole() : string {
+    const user = this.#userSignal();
+    return user.role;
+  }
+
+
 }
