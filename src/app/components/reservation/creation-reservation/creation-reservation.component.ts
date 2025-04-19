@@ -1,13 +1,14 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {MatStep, MatStepper, MatStepperNext} from '@angular/material/stepper';
+import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {MatOption} from '@angular/material/core';
-import {MatLabel} from '@angular/material/form-field';
+import {MatOption, provideNativeDateAdapter} from '@angular/material/core';
+import {MatHint, MatLabel} from '@angular/material/form-field';
 import {MatSelect} from '@angular/material/select';
-import {MatFormField} from '@angular/material/input';
+import {MatFormField, MatInput} from '@angular/material/input';
 import {AgenceService} from '../../../services/agence.service';
 import {Agence, GetResponseAgence} from '../../../models/Agence';
 import {MatButton} from '@angular/material/button';
+import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -20,7 +21,16 @@ import {MatButton} from '@angular/material/button';
     MatLabel,
     MatOption,
     MatStepperNext,
-    MatButton
+    MatButton,
+    MatDatepickerToggle,
+    MatDatepicker,
+    MatDatepickerInput,
+    MatInput,
+    MatStepperPrevious,
+    MatHint,
+  ],
+  providers: [
+    provideNativeDateAdapter()
   ],
   templateUrl: './creation-reservation.component.html',
   standalone: true,
@@ -32,15 +42,20 @@ export class CreationReservationComponent implements OnInit {
   private agenceService = inject(AgenceService);
 
   agenceForm!: FormGroup;
+  datesForm!: FormGroup;
+
   agence = signal<Agence[]>([]);
 
   ngOnInit(): void {
     this.loadAgence();
 
-
-
     this.agenceForm = this.fb.group({
       agence: [null],
+    });
+
+    this.datesForm = this.fb.group({
+      date_debut: [null],
+      date_fin: [null],
     });
 
 

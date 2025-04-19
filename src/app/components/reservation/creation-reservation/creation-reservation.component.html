@@ -32,4 +32,29 @@
     </form>
   </mat-step>
 
+  <!-- Dates -->
+  <mat-step [stepControl]="datesForm" label="Dates de location">
+    <form [formGroup]="datesForm">
+      <mat-form-field class="w-full">
+        <input matInput [matDatepicker]="debutPicker" placeholder="Date de début" formControlName="date_debut">
+        <mat-hint>Format: YYYY-MM-DD</mat-hint>
+        <mat-datepicker-toggle matSuffix [for]="debutPicker"></mat-datepicker-toggle>
+        <mat-datepicker #debutPicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field class="w-full">
+        <input matInput [matDatepicker]="finPicker" placeholder="Date de fin" formControlName="date_fin">
+        <mat-hint>Format: YYYY-MM-DD</mat-hint>
+        <mat-datepicker-toggle matSuffix [for]="finPicker"></mat-datepicker-toggle>
+        <mat-datepicker #finPicker></mat-datepicker>
+      </mat-form-field>
+
+      <div class="mt-6 flex justify-between">
+        <button mat-button matStepperPrevious color="basic">Retour</button>
+        <button mat-button matStepperNext color="primary" [disabled]="!datesForm.valid">Suivant</button>
+      </div>
+    </form>
+  </mat-step>
+
+
 </mat-horizontal-stepper>
