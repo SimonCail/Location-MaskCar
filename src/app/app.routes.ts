@@ -14,6 +14,7 @@ import {RetourComponent} from './components/Retours/retour-voiture/retour.compon
 import {UpdateReservationComponent} from './components/reservation/update-reservation/update-reservation.component';
 import {ListeAgenceComponent} from './components/agences/liste-agence/liste-agence.component';
 import {ListeVoituresComponent} from './components/voitures/liste-voitures/liste-voitures.component';
+import {ContactComponent} from './components/contact/contact.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -33,5 +34,6 @@ export const routes: Routes = [
   {path: 'listeAgence' , component: ListeAgenceComponent},
   {path: 'listeVoituresAgence/:id', component: ListeVoituresComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
+  {path: 'contact', component: ContactComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];
