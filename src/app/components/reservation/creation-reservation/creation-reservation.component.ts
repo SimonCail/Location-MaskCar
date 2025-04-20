@@ -1,6 +1,6 @@
 import {Component, inject, OnInit, signal, ViewChild} from '@angular/core';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
-import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatOption, provideNativeDateAdapter} from '@angular/material/core';
 import {MatHint, MatLabel} from '@angular/material/form-field';
 import {MatSelect} from '@angular/material/select';
@@ -22,6 +22,7 @@ import {OptionService} from '../../../services/option.service';
 import {AuthService} from '../../../services/auth.service';
 import {ReservationService} from '../../../services/reservation.service';
 import {OptionReservation} from '../../../models/Reservation';
+import {of} from 'rxjs';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -71,6 +72,7 @@ export class CreationReservationComponent implements OnInit {
   optionsForm!: FormGroup;
   identificationForm!: FormGroup;
   facturationForm!: FormGroup;
+  countries = ['France', 'Belgique', 'Suisse', 'Canada', 'Espagne' , 'Allemagne', 'Italie', 'Portugal', 'Royaume-Uni' , 'Autriche', 'Pays-Bas', 'Danemark', 'Suède', 'Norvège', 'Finlande', 'Irlande', 'Grèce', 'Pologne', 'République tchèque', 'Hongrie', 'Roumanie', 'Bulgarie', 'Slovénie', 'Slovaquie', 'Croatie', 'Estonie', 'Lettonie', 'Lituanie'];
 
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
@@ -103,6 +105,15 @@ export class CreationReservationComponent implements OnInit {
     });
 
     this.identificationForm = this.fb.group({
+      nom: [null],
+      prenom: [null],
+      telephone: [null],
+      code_postal: [null],
+      ville: [null],
+      pays: [null],
+      nom_rue: [null],
+      numero_rue: [null],
+      date_naissance: [null],
       email: [null],
       password: [null],
     });
@@ -116,9 +127,6 @@ export class CreationReservationComponent implements OnInit {
       ville: [null],
       pays: [null],
     });
-
-
-
   }
 
   async loadAgence(){
@@ -234,4 +242,5 @@ export class CreationReservationComponent implements OnInit {
   }
 
 
+  protected readonly of = of;
 }

@@ -196,6 +196,11 @@ export class AuthService {
     return this.#userSignal().id;
   }
 
+  getCurrentUserNameAndFirstName() : string {
+    const user = this.#userSignal();
+    return `${user.prenom} ${user.nom}`;
+  }
+
   getCurrentUserRoles(): string[] {
     const user = this.#userSignal();
     return [user.role];
