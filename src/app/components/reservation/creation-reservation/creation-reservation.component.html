@@ -113,6 +113,32 @@
     </form>
   </mat-step>
 
+  <!-- Options -->
+  <mat-step [stepControl]="optionsForm" label="Options">
+    <form [formGroup]="optionsForm">
+      <mat-form-field class="w-full">
+        <mat-label>Choisissez des options</mat-label>
+        <mat-select formControlName="options" multiple>
+          @if(!options()?.length) {
+            <mat-option disabled>Chargement des options...</mat-option>
+          } @else {
+            @for(o of options(); track o.id) {
+              <mat-option [value]="o">
+                {{ o.nom_option }} - {{ o.montant_option }} €
+              </mat-option>
+            }
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="mt-6 flex justify-between">
+        <button mat-button matStepperPrevious>Retour</button>
+        <button mat-button matStepperNext [disabled]="!optionsForm.valid">Suivant</button>
+      </div>
+    </form>
+  </mat-step>
+
+
 
 
 </mat-horizontal-stepper>

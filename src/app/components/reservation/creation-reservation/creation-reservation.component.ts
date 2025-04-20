@@ -17,6 +17,8 @@ import {
 } from '@angular/material/datepicker';
 import {GarantieService} from '../../../services/garantie.service';
 import {Garantie} from '../../../models/Garantie';
+import {Options} from '../../../models/Options';
+import {OptionService} from '../../../services/option.service';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -53,18 +55,22 @@ export class CreationReservationComponent implements OnInit {
   private fb = inject(FormBuilder);
   private agenceService = inject(AgenceService);
   private garantieService = inject(GarantieService);
+  private optionService = inject(OptionService);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
   categorieForm!: FormGroup;
   garantieForm!: FormGroup;
+  optionsForm!: FormGroup;
 
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
+  options = signal<Options[]>([]);
 
   ngOnInit(): void {
     this.loadAgence();
     this.loadGarantie();
+    this.loadOptions();
 
     this.agenceForm = this.fb.group({
       agence: [null],
@@ -81,6 +87,10 @@ export class CreationReservationComponent implements OnInit {
 
     this.garantieForm = this.fb.group({
       garantie: [null],
+    });
+
+    this.optionsForm = this.fb.group({
+      options: [null],
     });
 
 
@@ -102,6 +112,16 @@ export class CreationReservationComponent implements OnInit {
       const response = await this.garantieService.getGarantie();
       console.log('Voici les garanties :', response);
       this.garantie.set(response.data);
+    } catch (error) {
+      console.error('Erreur lors du chargement des agences :', error);
+    }
+  }
+
+  async loadOptions(){
+    try {
+      const response = await this.optionService.getOption();
+      console.log('Voici les options :', response);
+      this.options.set(response.data);
     } catch (error) {
       console.error('Erreur lors du chargement des agences :', error);
     }
