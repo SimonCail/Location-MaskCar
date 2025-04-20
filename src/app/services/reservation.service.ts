@@ -59,7 +59,7 @@ export class ReservationService {
   }
 
   async createReservation(data: CreateReservation): Promise<CreateReservation> {
-    const response$ = this.httpClient.post<CreateReservation>(this.url, data, this.httpOptions);
+    const response$ = this.httpClient.post<CreateReservation>(this.url, data.data.reservation, this.httpOptions);
     return await firstValueFrom(response$);
   }
   async getReservationsByClientId(clientId: number): Promise<{ data: { reservations: any[] } }> {

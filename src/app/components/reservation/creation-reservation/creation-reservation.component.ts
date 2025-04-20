@@ -232,22 +232,31 @@ export class CreationReservationComponent implements OnInit {
 
 
   async onSubmit() {
-    const repToken = await this.authService.me();
-    const userTokenCo = repToken.token;
+    const repToken = (await this.authService.me());
+    const userTokenCo = repToken;
+    console.log("Token : ", userTokenCo);
+    console.log(await this.authService.me());
 
     const userCo = this.authService.getCurrentUserId();
     console.log("USerid : ", userCo);
     const rep = await this.authService.getClientByUserID(userCo);
     const clientCo = rep;
 
+    console.log('Formulaire de dates :', this.datesForm.value);
+    console.log('Options sélectionnées :', this.optionsForm.value.options);
+
+    // Find id
+
+
     const reservation = {
-      liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
+      /*liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
         id: option.id,
-        designation: option.designation,
-        montant: option.montant,
-      })),
-      debut_location: new Date(this.datesForm.value.date_debut),
-      fin_location: new Date(this.datesForm.value.date_fin),
+        nom_option: option.designation,
+        montant_option: option.montant,
+      })),*/
+      liste_location : [{id : 1, designation: 'Option 1', montant: 10},],
+      debut_location: this.datesForm.value.date_debut,
+      fin_location: this.datesForm.value.date_fin,
       etat_location: 'Payée',
       prix_location: 0,
       client: this.authService.isLoggedIn() ? {
@@ -260,7 +269,7 @@ export class CreationReservationComponent implements OnInit {
         ville_client : clientCo.data.client.ville_client,
         code_postal_client : clientCo.data.client.code_postal_client,
         pays_client : clientCo.data.client.pays_client,
-        date_naissance_client: new Date(clientCo.data.client.date_naissance_client),
+        date_naissance_client: clientCo.data.client.date_naissance_client,
         user : {
           nom: clientCo.data.client.user.nom,
           prenom: clientCo.data.client.user.prenom,
@@ -279,7 +288,7 @@ export class CreationReservationComponent implements OnInit {
         ville_client : this.identificationForm.value.ville,
         code_postal_client : this.identificationForm.value.code_postal,
         pays_client : this.identificationForm.value.pays,
-        date_naissance_client: new Date(this.identificationForm.value.date_naissance)
+        date_naissance_client: this.identificationForm.value.date_naissance
       },
       voiture: null,
       retrait: null,

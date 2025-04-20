@@ -56,8 +56,8 @@ export type CreateReservation = {
 
 export type ReservationCreate = {
   liste_location: Array<OptionReservation>;
-  debut_location: Date;
-  fin_location: Date;
+  debut_location: string;
+  fin_location: string;
   etat_location: string;
   prix_location: number;
   client: {
@@ -70,7 +70,7 @@ export type ReservationCreate = {
     ville_client: string;
     code_postal_client: string;
     pays_client: string;
-    date_naissance_client: Date;
+    date_naissance_client: string;
   };
   voiture: null;
   retrait: null;
