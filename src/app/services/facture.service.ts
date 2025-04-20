@@ -26,4 +26,14 @@ export class FactureService {
     return response;
   }
 
+  async getFacturation(idClient: number): Promise<Facturation> {
+    const response$ = this.http.get<Facturation>(`${this.url}/clients/${idClient}`, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
+  async updateFacturation(idClient: number, factureData: any): Promise<GetResponseFacture> {
+    const response$ = this.http.put<GetResponseFacture>(`${this.url}/clients/${idClient}/facturation`, factureData, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
 }

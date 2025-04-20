@@ -23,6 +23,7 @@ import {AuthService} from '../../../services/auth.service';
 import {ReservationService} from '../../../services/reservation.service';
 import {OptionReservation} from '../../../models/Reservation';
 import {of} from 'rxjs';
+import {FactureService} from '../../../services/facture.service';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -62,6 +63,7 @@ export class CreationReservationComponent implements OnInit {
   private agenceService = inject(AgenceService);
   private garantieService = inject(GarantieService);
   private optionService = inject(OptionService);
+  private factureService = inject(FactureService);
   protected authService = inject(AuthService);
   protected reservationService = inject(ReservationService);
 
@@ -77,11 +79,13 @@ export class CreationReservationComponent implements OnInit {
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
   options = signal<Options[]>([]);
+  isNewFacturation = true;
 
   ngOnInit(): void {
     this.loadAgence();
     this.loadGarantie();
     this.loadOptions();
+    this.loadFacturation();
 
     this.agenceForm = this.fb.group({
       agence: [null],
@@ -127,6 +131,47 @@ export class CreationReservationComponent implements OnInit {
       ville: [null],
       pays: [null],
     });
+  }
+
+  async loadFacturation() {
+    try {
+      console.log('Loading facturation data...');
+      const idClient = this.authService.getCurrentUserId();
+      const response = await this.factureService.getFacturation(idClient);
+      console.log('Facturation data retrieved:', response);
+      this.facturationForm.patchValue({
+        numero_rue: response.num_rue_facturations,
+        nom_rue: response.nom_rue_facturations,
+        code_postal: response.code_postal_facturations,
+        ville: response.ville_facturations,
+        pays: response.pays_facturations,
+      });
+    } catch (error) {
+      console.error('Error loading facturation data:', error);
+    }
+  }
+
+  async onSubmitFacturation() {
+    try {
+      const idClient = this.authService.getCurrentUserId();
+      const factureData = {
+        num_rue_facturations: this.facturationForm.value.numero_rue,
+        nom_rue_facturations: this.facturationForm.value.nom_rue,
+        code_postal_facturations: this.facturationForm.value.code_postal,
+        ville_facturations: this.facturationForm.value.ville,
+        pays_facturations: this.facturationForm.value.pays,
+      };
+
+      if (this.isNewFacturation) {
+        await this.factureService.createFacture(idClient, factureData);
+      } else {
+        await this.factureService.updateFacturation(idClient, factureData);
+      }
+
+      console.log('Facturation data saved successfully');
+    } catch (error) {
+      console.error('Error saving facturation data:', error);
+    }
   }
 
   async loadAgence(){
