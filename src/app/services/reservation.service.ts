@@ -52,4 +52,9 @@ export class ReservationService {
     const response$ = this.httpClient.put<GetResponseReservationById>(url, data, this.httpOptions);
     return await firstValueFrom(response$);
   }
+
+  async createReservation(data: Reservation): Promise<GetResponseReservationById> {
+    const response$ = this.httpClient.post<GetResponseReservationById>(this.url, data, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
 }
