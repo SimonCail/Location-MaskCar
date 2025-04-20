@@ -15,7 +15,7 @@ export type Reservation = {
   prix_location: number;
   client: Client;
   voiture: Voiture | null;
-  retrait: Retrait;
+  retrait: Retrait | null;
   garantie: Garantie;
   avenant: Avenant | null;
   categorie: Categorie;
