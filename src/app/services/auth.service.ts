@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
-import {ANONYMOUS_USER, User} from '../models/User';
+import {ANONYMOUS_USER, GetUserResponse, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
-import {Facturation, GetResponseFacture} from '../models/Facturation';
+import {Client} from '../models/Client';
+
 
 
 export type getResponseLogin = {
@@ -108,7 +109,9 @@ export class AuthService {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
     const response = await firstValueFrom(response$);
     const user = <User>{ ...response.data.user, token: response.data.token };
+    console.log('Rôle utilisateur après connexion:', user.role);
     localStorage.setItem('token', user.token);
+    localStorage.setItem('user', JSON.stringify(user));
     this.#userSignal.set(user);
     return user;
   }
@@ -122,6 +125,8 @@ export class AuthService {
     console.log(response.data.client.user);
     console.log(response.data.client);
     const user = { ...response.data.client.user, token: response.data.token} as User;
+    localStorage.setItem('token', user.token);
+    localStorage.setItem('user', JSON.stringify(user));
     this.#userSignal.set(user);
     return {user, clientId: response.data.client.id};
   }
@@ -142,18 +147,26 @@ export class AuthService {
   }
 
 
-  async me(): Promise<User> {
+  async me(): Promise<any> {
     const token = localStorage.getItem('token');
     if (!token) {
       throw new Error('Token manquant pour /me');
     }
 
-    const response$ = this.http.get<{ data: { user: User } }>(`${this.url}/me`, this.httpOptions);
+    const response$ = this.http.get<GetUserResponse>(`${this.url}/me`, this.httpOptions);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.user, token };
-    this.#userSignal.set(user);
-    return user;
+
+    console.log('Réponse complète de /me:', response);
+
+    return response.data.user; // On retourne juste l'utilisateur
   }
+
+
+
+
+
+
+
 
 
   async refresh(): Promise<User> {
@@ -182,7 +195,6 @@ export class AuthService {
       throw error;
     }
   }
-
 
   async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
     console.log('createPermisClient', idClient, permisData);
