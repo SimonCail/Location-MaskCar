@@ -1,0 +1,45 @@
+<header class="flex items-center justify-between bg-[#ede6ce] px-10 py-0">
+  <nav class="flex items-center">
+    <a href="/" class="flex items-center">
+      <img src="assets/images/logo.png" class="w-25 h-auto" alt="Logo" />
+    </a>
+  </nav>
+
+  <div class="flex items-center space-x-4">
+    <!-- Non connecté -->
+    <a [routerLink]="'/login'" class="font-semibold text-[#771020]" [hidden]="isLoggedIn">Login</a>
+    <a [routerLink]="'/register'" class="font-semibold text-[#771020]" [hidden]="isLoggedIn">Register</a>
+
+    <!-- Connecté : menu nom + prénom -->
+    <button [matMenuTriggerFor]="userMenu"
+            class="font-semibold text-[#771020] cursor-pointer"
+            [hidden]="!isLoggedIn">
+      {{ user?.prenom }} {{ user?.nom }}
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+
+      <!-- Rôle Agent / Admin -->
+      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isAgentOrAdmin">
+        👤 Mon profil
+      </button>
+      <button mat-menu-item [routerLink]="'/listeClient'" [hidden]="!isAgentOrAdmin">
+        👥 Clients
+      </button>
+      <button mat-menu-item [routerLink]="'/listeReservation'" [hidden]="!isAgentOrAdmin">
+        📅 Réservations
+      </button>
+      <button mat-menu-item [routerLink]="'/listeAgence'" [hidden]="!isAgentOrAdmin">
+        🚗 Voitures
+      </button>
+
+      <!-- Rôle Client -->
+      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isClient">
+        👤 Mon profil
+      </button>
+      <button mat-menu-item (click)="logout()">
+        🔒 Déconnexion
+      </button>
+    </mat-menu>
+  </div>
+</header>

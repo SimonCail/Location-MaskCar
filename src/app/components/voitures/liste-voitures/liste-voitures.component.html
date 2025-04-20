@@ -1,0 +1,30 @@
+
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Liste des voitures de l'agence</h1>
+    <p class="text-lg text-[#771020]">Voici les voitures disponibles dans cette agence.</p>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl bg-white shadow-md border border-[#771020]">
+    <table class="min-w-full divide-y divide-[#771020]">
+      <thead class="bg-[#f1b939] text-[#771020]">
+      <tr>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Marque</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modèle</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Kilométrage</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Immatriculation</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
+        @for (voiture of voitures(); track voiture.id) {
+          <tr class="hover:bg-[#fff0c2] transition">
+            <td class="px-6 py-4">{{ voiture.marque }}</td>
+            <td class="px-6 py-4">{{ voiture.modele }}</td>
+            <td class="px-6 py-4">{{ voiture.kilometrage }}</td>
+            <td class="px-6 py-4">{{ voiture.immatriculation }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Liste des agences</h1>
+    <p class="text-lg text-[#771020]">Voici les informations des agences enregistrées sur la plateforme MaskCar.</p>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl bg-white shadow-md border border-[#771020]">
+    <table class="min-w-full divide-y divide-[#771020]">
+      <thead class="bg-[#f1b939] text-[#771020]">
+      <tr>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">ID</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Nom Rue</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Ville</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Code Postal</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Note</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Voir les voitures de l'agence</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
+        @for (agence of agences(); track agence.id) {
+          <tr class="hover:bg-[#fff0c2] transition">
+            <td class="px-6 py-4">{{ agence.id }}</td>
+            <td class="px-6 py-4">{{ agence.nom_rue_agence }}</td>
+            <td class="px-6 py-4">{{ agence.ville_agence }}</td>
+            <td class="px-6 py-4">{{ agence.code_postal_agence }}</td>
+            <td class="px-6 py-4">{{ agence.note }}</td>
+            <td class="px-6 py-4">
+              <button [routerLink]="['/listeVoituresAgence', agence.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                Voitures
+              </button>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

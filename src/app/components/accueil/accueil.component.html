@@ -1,0 +1,84 @@
+<section class="flex flex-col items-center justify-between bg-[#ede6ce] px-10 py-16 md:flex-row">
+  <div class="mb-10 max-w-xl md:mb-0">
+    <h1 class="mb-6 text-5xl font-bold text-[#771020]">MaskCar</h1>
+    <p class="mb-8 text-lg text-[#771020]">Louez une voiture en quelques clics, rapidement et simplement depuis notre plateforme.</p>
+    <div class="flex items-center space-x-4">
+      <input type="text" placeholder="Recherchez une voiture..." class="h-12 flex-1 rounded-l-md border border-[#771020] px-4 py-2 text-[#771020] focus:ring-2 focus:ring-[#771020] focus:outline-none" />
+      <button class="h-12 rounded-r-md border-2 border-[#771020] bg-[#f1b939] px-6 py-3 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Rechercher</button>
+    </div>
+  </div>
+
+  <div class="md:w-1/2">
+    <img src="./assets/images/v5-removebg-preview.png" alt="Voiture rouge" class="w-200 h-auto" />
+  </div>
+</section>
+<section class="bg-[#FEF8E9] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Nos voitures</h1>
+    <p class="text-lg text-[#771020]">Découvrez notre sélection de véhicules disponibles à la location. Confort, style et performance vous attendent.</p>
+  </div>
+
+
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="overflow-hidden rounded-xl bg-white shadow-md">
+      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 1" class="h-48 w-full object-cover" />
+      <div class="p-6">
+        <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Compacte</h2>
+        <p class="mb-4 text-[#771020]">Parfaite pour la ville avec un excellent rendement énergétique.</p>
+        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+      </div>
+    </div>
+
+
+    <div class="overflow-hidden rounded-xl bg-white shadow-md">
+      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 2" class="h-48 w-full object-cover" />
+      <div class="p-6">
+        <h2 class="mb-2 text-xl font-semibold text-[#771020]">SUV Confort</h2>
+        <p class="mb-4 text-[#771020]">Parfait pour les longs trajets et les escapades en famille.</p>
+        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+      </div>
+    </div>
+
+
+    <div class="overflow-hidden rounded-xl bg-white shadow-md">
+      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 3" class="h-48 w-full object-cover" />
+      <div class="p-6">
+        <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Sport</h2>
+        <p class="mb-4 text-[#771020]">Pour une conduite dynamique et une touche de style.</p>
+        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Services disponibles</h1>
+    <p class="text-lg text-[#771020]">Gérez votre expérience de location en toute simplicité grâce à nos services.</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="overflow-hidden rounded-xl bg-white p-6 shadow-md">
+      <img src="./assets/images/acc.png" alt="Créer un compte" class="mx-auto w-40 h-40 object-contain" />
+      <h2 class="mb-2 text-xl font-semibold text-[#771020]">Créer un compte</h2>
+      <p class="mb-4 text-[#771020]">Accédez à toutes nos fonctionnalités en créant votre espace personnel.</p>
+      <button [routerLink]="'/register'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">S'inscrire</button>
+    </div>
+
+    <div class="overflow-hidden rounded-xl bg-white p-6 shadow-md">
+      <img src="./assets/images/car.png" alt="Réservation" class="mx-auto w-40 h-40 object-contain" />
+      <h2 class="mb-2 text-xl font-semibold text-[#771020]">Faire une réservation</h2>
+      <p class="mb-4 text-[#771020]">Choisissez votre véhicule et planifiez votre location en quelques clics.</p>
+      <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver maintenant</button>
+    </div>
+
+
+    <div class="overflow-hidden rounded-xl bg-white p-6 shadow-md">
+      <img src="./assets/images/check1.png" alt="Récupérer une voiture" class="mx-auto w-40 h-40 object-contain" />
+      <h2 class="mb-2 text-xl font-semibold text-[#771020]">Récupérer une voiture</h2>
+      <p class="mb-4 text-[#771020]">Rendez-vous à notre agence ou choisissez une livraison à domicile.</p>
+      <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">En savoir plus</button>
+    </div>
+  </div>
+</section>
+
