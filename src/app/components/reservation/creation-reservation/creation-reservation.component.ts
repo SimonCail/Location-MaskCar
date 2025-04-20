@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit, signal, ViewChild} from '@angular/core';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {MatOption, provideNativeDateAdapter} from '@angular/material/core';
@@ -19,6 +19,7 @@ import {GarantieService} from '../../../services/garantie.service';
 import {Garantie} from '../../../models/Garantie';
 import {Options} from '../../../models/Options';
 import {OptionService} from '../../../services/option.service';
+import {AuthService} from '../../../services/auth.service';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -52,16 +53,20 @@ import {OptionService} from '../../../services/option.service';
 })
 export class CreationReservationComponent implements OnInit {
 
+  @ViewChild('stepper') stepper!: MatStepper;
+
   private fb = inject(FormBuilder);
   private agenceService = inject(AgenceService);
   private garantieService = inject(GarantieService);
   private optionService = inject(OptionService);
+  protected authService = inject(AuthService);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
   categorieForm!: FormGroup;
   garantieForm!: FormGroup;
   optionsForm!: FormGroup;
+  identificationForm!: FormGroup;
 
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
@@ -91,6 +96,11 @@ export class CreationReservationComponent implements OnInit {
 
     this.optionsForm = this.fb.group({
       options: [null],
+    });
+
+    this.identificationForm = this.fb.group({
+      email: [null],
+      password: [null],
     });
 
 
@@ -125,6 +135,19 @@ export class CreationReservationComponent implements OnInit {
     } catch (error) {
       console.error('Erreur lors du chargement des agences :', error);
     }
+  }
+
+  onLogin() {
+    const email = this.identificationForm.get('email')?.value;
+    const password = this.identificationForm.get('password')?.value;
+
+    this.authService.login({email, password}).then(() => {
+      console.log('Connexion réussie');
+      this.stepper.next();
+    }
+    ).catch((error) => {
+      return false
+    });
   }
 
 
