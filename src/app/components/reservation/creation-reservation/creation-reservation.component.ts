@@ -67,6 +67,7 @@ export class CreationReservationComponent implements OnInit {
   garantieForm!: FormGroup;
   optionsForm!: FormGroup;
   identificationForm!: FormGroup;
+  facturationForm!: FormGroup;
 
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
@@ -101,6 +102,16 @@ export class CreationReservationComponent implements OnInit {
     this.identificationForm = this.fb.group({
       email: [null],
       password: [null],
+    });
+
+    this.facturationForm = this.fb.group({
+      nom: [null],
+      prenom: [null],
+      numero_rue: [null],
+      nom_rue: [null],
+      code_postal: [null],
+      ville: [null],
+      pays: [null],
     });
 
 
@@ -150,6 +161,27 @@ export class CreationReservationComponent implements OnInit {
     });
   }
 
+
+  async onSubmit() {
+    if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
+      return;
+    }
+
+    const formData = {
+      agence: this.agenceForm.value,
+      dates: this.datesForm.value,
+      categorie: this.categorieForm.value,
+      garantie: this.garantieForm.value,
+      options: this.optionsForm.value,
+      identification: this.identificationForm.value,
+      facturation: this.facturationForm.value
+    };
+
+    console.log('Données soumises :', formData);
+
+
+
+  }
 
 
 }
