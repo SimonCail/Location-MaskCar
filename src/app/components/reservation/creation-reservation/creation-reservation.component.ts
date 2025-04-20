@@ -235,7 +235,12 @@ export class CreationReservationComponent implements OnInit {
     const repToken = await this.authService.me();
     const userTokenCo = repToken.token;
 
-    const reservation =  {
+    const userCo = await this.authService.me();
+    console.log(userCo);
+    const rep = await this.authService.getClientByUserID(userCo.id);
+    const clientCo = rep;
+
+    const reservation = {
       liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
         id: option.id,
         designation: option.designation,
@@ -245,39 +250,63 @@ export class CreationReservationComponent implements OnInit {
       fin_location: new Date(this.datesForm.value.date_fin),
       etat_location: 'Payée',
       prix_location: 0,
-      client: {
+      client: this.authService.isLoggedIn() ? {
+        nom_client : clientCo.data.client.nom_client,
+        prenom_client : clientCo.data.client.prenom_client,
+        email_client : clientCo.data.client.email_client,
+        tel_client : clientCo.data.client.tel_client,
+        nom_rue_client : clientCo.data.client.nom_rue_client,
+        num_rue_client : clientCo.data.client.num_rue_client,
+        ville_client : clientCo.data.client.ville_client,
+        code_postal_client : clientCo.data.client.code_postal_client,
+        pays_client : clientCo.data.client.pays_client,
+        date_naissance_client: new Date(clientCo.data.client.date_naissance_client),
+        user : {
+          nom: userCo.nom,
+          prenom: userCo.prenom,
+          email: userCo.email,
+          password: this.identificationForm.value.password || '',
+          roles: this.authService.getCurrentUserRoles(),
+          token: userTokenCo,
+        },
+      } : {
         nom_client : this.identificationForm.value.nom,
         prenom_client : this.identificationForm.value.prenom,
         email_client : this.identificationForm.value.email,
-        tel_client : this.identificationForm.value.tel,
+        tel_client : this.identificationForm.value.telephone,
         nom_rue_client : this.identificationForm.value.nom_rue,
         num_rue_client : this.identificationForm.value.numero_rue,
         ville_client : this.identificationForm.value.ville,
         code_postal_client : this.identificationForm.value.code_postal,
         pays_client : this.identificationForm.value.pays,
-        date_naissance_client: new Date().toISOString().split('T')[0],
-        user : {
-          nom: this.facturationForm.value.nom,
-          prenom: this.facturationForm.value.prenom,
-          email: this.identificationForm.value.email,
-          password: this.identificationForm.value.password,
-          roles: this.authService.getCurrentUserRoles(),
-          token: userTokenCo,
-        },
+        date_naissance_client: new Date(this.identificationForm.value.date_naissance)
       },
       voiture: null,
       retrait: null,
       garantie: {
-
+        montant_garantie: this.garantieForm.value.garantie.montant_garantie,
       },
       avenant: null,
       categorie: {
         type_categorie: this.categorieForm.value.categorie,
-        description:
+        description: 'berline',
       },
       agence: {
-        id: this.agenceForm.value.agence_id,
+        nom_agence: this.agenceForm.value.agence.nom_agence,
+        code_postal_agence: this.agenceForm.value.agence.code_postal_agence,
+        nom_rue_agence: this.agenceForm.value.agence.nom_rue_agence,
+        num_rue_agence: this.agenceForm.value.agence.num_rue_agence,
+        ville_agence: this.agenceForm.value.agence.ville_agence,
+        note: this.agenceForm.value.agence.note,
       },
+    }
+
+    const data =  {
+      success: true,
+      data: {
+        reservation: reservation,
+      },
+      message: 'Réservation créée avec succès',
     };
 
     if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
@@ -285,11 +314,9 @@ export class CreationReservationComponent implements OnInit {
     }
 
 
-    console.log('Données soumises :', reservation);
+    console.log('Données soumises :', data);
 
-    this.reservationService.createReservation(reservation);
+    this.reservationService.createReservation(data);
   }
 
-
-  protected readonly of = of;
 }

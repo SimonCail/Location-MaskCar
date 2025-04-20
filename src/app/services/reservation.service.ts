@@ -58,7 +58,7 @@ export class ReservationService {
     return await firstValueFrom(response$);
   }
 
-  async createReservation(data: Reservation): Promise<CreateReservation> {
+  async createReservation(data: CreateReservation): Promise<CreateReservation> {
     const response$ = this.httpClient.post<CreateReservation>(this.url, data, this.httpOptions);
     return await firstValueFrom(response$);
   }
