@@ -7,6 +7,7 @@ import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, GetUserResponse, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
+import {Client} from '../models/Client';
 
 
 
@@ -110,6 +111,7 @@ export class AuthService {
     const user = <User>{ ...response.data.user, token: response.data.token };
     console.log('Rôle utilisateur après connexion:', user.role);
     localStorage.setItem('token', user.token);
+    localStorage.setItem('user', JSON.stringify(user));
     this.#userSignal.set(user);
     return user;
   }
@@ -123,6 +125,8 @@ export class AuthService {
     console.log(response.data.client.user);
     console.log(response.data.client);
     const user = { ...response.data.client.user, token: response.data.token} as User;
+    localStorage.setItem('token', user.token);
+    localStorage.setItem('user', JSON.stringify(user));
     this.#userSignal.set(user);
     return {user, clientId: response.data.client.id};
   }
@@ -143,9 +147,7 @@ export class AuthService {
   }
 
 
-  // auth.service.ts
-
-  async me(): Promise<GetUserResponse> {
+  async me(): Promise<any> {
     const token = localStorage.getItem('token');
     if (!token) {
       throw new Error('Token manquant pour /me');
@@ -154,9 +156,16 @@ export class AuthService {
     const response$ = this.http.get<GetUserResponse>(`${this.url}/me`, this.httpOptions);
     const response = await firstValueFrom(response$);
 
-    console.log('Données de l\'utilisateur récupérées :', response);
-    return response;
+    console.log('Réponse complète de /me:', response);
+
+    return response.data.user; // On retourne juste l'utilisateur
   }
+
+
+
+
+
+
 
 
 

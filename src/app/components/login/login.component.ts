@@ -64,7 +64,7 @@ export class LoginComponent {
       await this.authService.login(credentials);
       await this.router.navigate(['/']);
       console.log(`User connected`, this.authService.user());
-      this.snackBar.open(`Bienvenue, ${this.authService.user().nom} ${this.authService.user().prenom}`, 'Fermer', {
+      this.snackBar.open(`Bienvenue, ${this.authService.user().prenom} ${this.authService.user().nom}`, 'Fermer', {
         duration: 2000, horizontalPosition: 'left', verticalPosition: 'top'});
     } catch (error) {
       console.error(`Error while logging in`, error);

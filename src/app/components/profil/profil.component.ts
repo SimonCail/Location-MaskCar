@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import {Client} from '../../models/Client';
-import {Permis} from '../../models/Permis';
-import {Facturation} from '../../models/Facturation';
-import {AuthService} from '../../services/auth.service';
-import {ClientService} from '../../services/client.service';
-import {ReservationService} from '../../services/reservation.service';
-import {NgForOf, NgIf} from '@angular/common';
-import {FormsModule} from '@angular/forms';
-
+import { Client } from '../../models/Client';
+import { Permis } from '../../models/Permis';
+import { Facturation } from '../../models/Facturation';
+import { AuthService } from '../../services/auth.service';
+import { ClientService } from '../../services/client.service';
+import { ReservationService } from '../../services/reservation.service';
+import { NgForOf, NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-profil',
@@ -36,34 +35,37 @@ export class ProfilComponent implements OnInit {
 
   async ngOnInit() {
     try {
+      // On récupère l'utilisateur via la méthode `me`
       this.user = await this.authService.me();
-      console.log('Utilisateur connecté :', this.user.data.user);
+      console.log('Utilisateur connecté :', this.user);
 
-      this.isClient = this.user.data.user.role === 'client';
-      console.log('Est-ce un client ?', this.isClient);
+      if (this.user?.role === 'client') {
+        console.log('C\'est un client !');
+        this.isClient = true;
 
-      if (this.isClient) {
-        const clientId = this.authService.getCurrentUserId();
-        console.log('ID du client :', clientId);
-
+        // Tu peux maintenant récupérer les données spécifiques au client
+        const clientId = this.user.id; // Ici on suppose que l'utilisateur a un client associé
         const clientRes = await this.clientService.getClientById(clientId);
-        console.log('Données client récupérées :', clientRes);
         this.client = clientRes.data.client;
 
+        // Récupère les informations du client (permis, facturation, etc.)
         const permisRes = await this.clientService.getPermisByClientId(clientId);
-        console.log('Données permis récupérées :', permisRes);
         this.permis = permisRes.data.permis;
 
         const facturationRes = await this.clientService.getFacturationByClientId(clientId);
-        console.log('Données facturation récupérées :', facturationRes);
         this.facturation = facturationRes.data.facture;
 
         const reservationsRes = await this.reservationService.getReservationsByClientId(clientId);
-        console.log('Réservations récupérées :', reservationsRes);
         this.reservations = reservationsRes.data.reservations;
+
+      } else if (this.user?.role === 'admin') {
+        console.log('C\'est un admin !');
+        // Gère le cas où l'utilisateur est un admin
+        // Par exemple, afficher des informations d'admin ou autre logique spécifique
       }
     } catch (error) {
       console.error('Erreur lors du chargement du profil :', error);
     }
   }
+
 }
