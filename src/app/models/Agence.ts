@@ -9,3 +9,19 @@ export type Agence = {
   created_at?: string;
   updated_at?: string;
 }
+
+export type GetResponseAgence = {
+  success: boolean;
+  data: {
+    agences: Agence[];
+  };
+  message: string;
+}
+
+export type GetResponseAgenceById = {
+  success: boolean;
+  data: {
+    agence: Agence;
+  };
+  message: string;
+}
