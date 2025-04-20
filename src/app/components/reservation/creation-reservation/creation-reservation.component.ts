@@ -15,6 +15,8 @@ import {
   MatDateRangePicker, MatEndDate,
   MatStartDate
 } from '@angular/material/datepicker';
+import {GarantieService} from '../../../services/garantie.service';
+import {Garantie} from '../../../models/Garantie';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -50,15 +52,19 @@ export class CreationReservationComponent implements OnInit {
 
   private fb = inject(FormBuilder);
   private agenceService = inject(AgenceService);
+  private garantieService = inject(GarantieService);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
   categorieForm!: FormGroup;
+  garantieForm!: FormGroup;
 
   agence = signal<Agence[]>([]);
+  garantie = signal<Garantie[]>([]);
 
   ngOnInit(): void {
     this.loadAgence();
+    this.loadGarantie();
 
     this.agenceForm = this.fb.group({
       agence: [null],
@@ -73,6 +79,10 @@ export class CreationReservationComponent implements OnInit {
       categorie: [null],
     });
 
+    this.garantieForm = this.fb.group({
+      garantie: [null],
+    });
+
 
 
   }
@@ -82,6 +92,16 @@ export class CreationReservationComponent implements OnInit {
       const response = await this.agenceService.getAgences();
       console.log('Données récupérées :', response);
       this.agence.set(response);
+    } catch (error) {
+      console.error('Erreur lors du chargement des agences :', error);
+    }
+  }
+
+  async loadGarantie(){
+    try {
+      const response = await this.garantieService.getGarantie();
+      console.log('Voici les garanties :', response);
+      this.garantie.set(response.data);
     } catch (error) {
       console.error('Erreur lors du chargement des agences :', error);
     }

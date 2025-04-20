@@ -4,3 +4,15 @@ export type Garantie = {
   created_at?: string;
   updated_at?: string;
 }
+
+export type GetResponseGarantie = {
+  data: Garantie[];
+}
+
+export type GetResponseGarantieById = {
+  success: boolean;
+  data: {
+    garantie: Garantie;
+  };
+  message: string;
+}

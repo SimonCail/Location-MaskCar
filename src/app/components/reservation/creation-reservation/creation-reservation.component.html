@@ -88,5 +88,31 @@
     </form>
   </mat-step>
 
+  <!-- Garantie -->
+  <mat-step [stepControl]="garantieForm" label="Garantie">
+    <form [formGroup]="garantieForm">
+      <mat-form-field class="w-full">
+        <mat-label>Choisissez une garantie</mat-label>
+        <mat-select formControlName="garantie" required>
+          @if(!garantie()?.length) {
+            <mat-option disabled>Chargement des garanties...</mat-option>
+          } @else {
+            @for(g of garantie(); track g.id) {
+              <mat-option [value]="g">
+                {{ g.montant_garantie }}
+              </mat-option>
+            }
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="mt-6 flex justify-between">
+        <button mat-button matStepperPrevious>Retour</button>
+        <button mat-button matStepperNext [disabled]="!garantieForm.valid">Suivant</button>
+      </div>
+    </form>
+  </mat-step>
+
+
 
 </mat-horizontal-stepper>
