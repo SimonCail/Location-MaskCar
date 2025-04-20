@@ -235,9 +235,9 @@ export class CreationReservationComponent implements OnInit {
     const repToken = await this.authService.me();
     const userTokenCo = repToken.token;
 
-    const userCo = await this.authService.me();
-    console.log(userCo);
-    const rep = await this.authService.getClientByUserID(userCo.id);
+    const userCo = this.authService.getCurrentUserId();
+    console.log("USerid : ", userCo);
+    const rep = await this.authService.getClientByUserID(userCo);
     const clientCo = rep;
 
     const reservation = {
@@ -262,9 +262,9 @@ export class CreationReservationComponent implements OnInit {
         pays_client : clientCo.data.client.pays_client,
         date_naissance_client: new Date(clientCo.data.client.date_naissance_client),
         user : {
-          nom: userCo.nom,
-          prenom: userCo.prenom,
-          email: userCo.email,
+          nom: clientCo.data.client.user.nom,
+          prenom: clientCo.data.client.user.prenom,
+          email: clientCo.data.client.user.email,
           password: this.identificationForm.value.password || '',
           roles: this.authService.getCurrentUserRoles(),
           token: userTokenCo,
@@ -316,7 +316,13 @@ export class CreationReservationComponent implements OnInit {
 
     console.log('Données soumises :', data);
 
-    this.reservationService.createReservation(data);
+    try {
+      const response = await this.reservationService.createReservation(data);
+      console.log('Réservation créée avec succès :', response);
+      this.stepper.reset();
+    } catch (error) {
+      console.error('Erreur lors de la création de la réservation :', error);
+    }
   }
 
 }
