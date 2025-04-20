@@ -4,10 +4,10 @@ import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
 import { signal, computed } from '@angular/core';
-import {ANONYMOUS_USER, User} from '../models/User';
+import {ANONYMOUS_USER, GetUserResponse, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
-import {Facturation, GetResponseFacture} from '../models/Facturation';
+
 
 
 export type getResponseLogin = {
@@ -108,6 +108,7 @@ export class AuthService {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
     const response = await firstValueFrom(response$);
     const user = <User>{ ...response.data.user, token: response.data.token };
+    console.log('Rôle utilisateur après connexion:', user.role);
     localStorage.setItem('token', user.token);
     this.#userSignal.set(user);
     return user;
@@ -142,18 +143,21 @@ export class AuthService {
   }
 
 
-  async me(): Promise<User> {
+  // auth.service.ts
+
+  async me(): Promise<GetUserResponse> {
     const token = localStorage.getItem('token');
     if (!token) {
       throw new Error('Token manquant pour /me');
     }
 
-    const response$ = this.http.get<{ data: { user: User } }>(`${this.url}/me`, this.httpOptions);
+    const response$ = this.http.get<GetUserResponse>(`${this.url}/me`, this.httpOptions);
     const response = await firstValueFrom(response$);
-    const user = { ...response.data.user, token };
-    this.#userSignal.set(user);
-    return user;
+
+    console.log('Données de l\'utilisateur récupérées :', response);
+    return response;
   }
+
 
 
   async refresh(): Promise<User> {
@@ -182,7 +186,6 @@ export class AuthService {
       throw error;
     }
   }
-
 
   async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
     console.log('createPermisClient', idClient, permisData);

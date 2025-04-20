@@ -23,3 +23,11 @@ export const ANONYMOUS_USER: User = <User>{
     role: 'client',
     token: ''
 }
+
+export type GetUserResponse = {
+  success: boolean;
+  data: {
+    user: User;
+  };
+  message: string;
+}
