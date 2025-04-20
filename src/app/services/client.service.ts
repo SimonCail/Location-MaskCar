@@ -3,6 +3,8 @@ import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {Client, GetResponseClient, GetResponseClientById} from '../models/Client';
 import {firstValueFrom} from 'rxjs';
 import {AuthService} from './auth.service';
+import { Permis } from '../models/Permis';
+import {Facturation} from '../models/Facturation';
 
 @Injectable({
   providedIn: 'root'
@@ -67,6 +69,18 @@ export class ClientService {
   async updateClient(id: number, clientData: Partial<GetResponseClientById>): Promise<void> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<void>(url, clientData, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
+  async getPermisByClientId(clientId: number): Promise<{ data: { permis: Permis } }> {
+    const url = `${this.url}/${clientId}/permis`;
+    const response$ = this.httpClient.get<{ data: { permis: Permis } }>(url, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
+  async getFacturationByClientId(clientId: number): Promise<{ data: { facture: Facturation } }> {
+    const url = `${this.url}/${clientId}/facturation`;
+    const response$ = this.httpClient.get<{ data: { facture: Facturation } }>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
 }

@@ -17,6 +17,7 @@ import {ListeVoituresComponent} from './components/voitures/liste-voitures/liste
 import {
   CreationReservationComponent
 } from './components/reservation/creation-reservation/creation-reservation.component';
+import {ContactComponent} from './components/contact/contact.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -37,5 +38,6 @@ export const routes: Routes = [
   {path: 'listeVoituresAgence/:id', component: ListeVoituresComponent},
   {path: 'createReservation', component: CreationReservationComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
+  {path: 'contact', component: ContactComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];

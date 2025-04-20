@@ -62,4 +62,9 @@ export class ReservationService {
     const response$ = this.httpClient.post<CreateReservation>(this.url, data, this.httpOptions);
     return await firstValueFrom(response$);
   }
+  async getReservationsByClientId(clientId: number): Promise<{ data: { reservations: any[] } }> {
+    const url = `http://localhost:8000/api/clients/${clientId}/reservations`;
+    const response$ = this.httpClient.get<{ data: { reservations: any[] } }>(url, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
 }
