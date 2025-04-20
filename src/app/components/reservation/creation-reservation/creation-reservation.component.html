@@ -70,14 +70,11 @@
       <mat-form-field class="w-full">
         <mat-label>Choisissez une catégorie</mat-label>
         <mat-select formControlName="categorie" required>
-          <mat-option value="citadine">Citadine</mat-option>
-          <mat-option value="berline">Berline</mat-option>
-          <mat-option value="suv">Suv</mat-option>
-          <mat-option value="utilitaire">Utilitaire</mat-option>
-          <mat-option value="coupé">Coupé</mat-option>
-          <mat-option value="cabriolet">Cabriolet</mat-option>
-          <mat-option value="break">Break</mat-option>
-          <mat-option value="pick-up">Pick-up</mat-option>
+          @for(c of categorie(); track c.id) {
+            <mat-option [value]="c">
+              {{ c.type_categorie }} - {{ c.description }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
 

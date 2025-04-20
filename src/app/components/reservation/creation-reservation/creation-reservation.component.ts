@@ -24,6 +24,8 @@ import {ReservationService} from '../../../services/reservation.service';
 import {OptionReservation} from '../../../models/Reservation';
 import {of} from 'rxjs';
 import {FactureService} from '../../../services/facture.service';
+import {CategorieService} from '../../../services/categorie.service';
+import {Categorie} from '../../../models/Categorie';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -66,6 +68,7 @@ export class CreationReservationComponent implements OnInit {
   private factureService = inject(FactureService);
   protected authService = inject(AuthService);
   protected reservationService = inject(ReservationService);
+  protected categorieService = inject(CategorieService);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
@@ -79,6 +82,7 @@ export class CreationReservationComponent implements OnInit {
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
   options = signal<Options[]>([]);
+  categorie = signal<Categorie[]>([]);
   isNewFacturation = true;
 
   ngOnInit(): void {
@@ -86,6 +90,7 @@ export class CreationReservationComponent implements OnInit {
     this.loadGarantie();
     this.loadOptions();
     this.loadFacturation();
+    this.loadCategorie();
 
     this.agenceForm = this.fb.group({
       agence: [null],
@@ -158,6 +163,16 @@ export class CreationReservationComponent implements OnInit {
     } catch (error) {
       console.error('Error loading facturation data:', error);
       this.isNewFacturation = true;
+    }
+  }
+
+  async loadCategorie(){
+    try {
+      const response = await this.categorieService.getCategories();
+      console.log('Voici les categories :', response);
+      this.categorie.set(response.data);
+    } catch (error) {
+      console.error('Erreur lors du chargement des agences :', error);
     }
   }
 
@@ -261,9 +276,9 @@ export class CreationReservationComponent implements OnInit {
       client_id: this.authService.isLoggedIn() ? clientCo.data.client.id : 1,
       voiture_id: null,
       retrait_id: null,
-      garantie_id: this.garantieForm.value.garantie.id,
+      garantie_id: this.garantieForm.value.garantie?.id,
       avenant_id: null,
-      categorie_id: this.categorieForm.value.id,
+      categorie_id: this.categorieForm.value.categorie?.id,
       agence_id: this.agenceForm.value.agence.id,
     }
 
