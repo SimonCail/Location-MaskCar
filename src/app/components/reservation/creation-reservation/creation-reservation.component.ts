@@ -249,65 +249,22 @@ export class CreationReservationComponent implements OnInit {
 
 
     const reservation = {
-      /*liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
+      liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
         id: option.id,
-        nom_option: option.designation,
-        montant_option: option.montant,
-      })),*/
-      liste_location : [{id : 1, designation: 'Option 1', montant: 10},],
+        designation: option.designation,
+        montant: option.montant,
+      })),
       debut_location: this.datesForm.value.date_debut,
       fin_location: this.datesForm.value.date_fin,
       etat_location: 'Payée',
       prix_location: 0,
-      client: this.authService.isLoggedIn() ? {
-        nom_client : clientCo.data.client.nom_client,
-        prenom_client : clientCo.data.client.prenom_client,
-        email_client : clientCo.data.client.email_client,
-        tel_client : clientCo.data.client.tel_client,
-        nom_rue_client : clientCo.data.client.nom_rue_client,
-        num_rue_client : clientCo.data.client.num_rue_client,
-        ville_client : clientCo.data.client.ville_client,
-        code_postal_client : clientCo.data.client.code_postal_client,
-        pays_client : clientCo.data.client.pays_client,
-        date_naissance_client: clientCo.data.client.date_naissance_client,
-        user : {
-          nom: clientCo.data.client.user.nom,
-          prenom: clientCo.data.client.user.prenom,
-          email: clientCo.data.client.user.email,
-          password: this.identificationForm.value.password || '',
-          roles: this.authService.getCurrentUserRoles(),
-          token: userTokenCo,
-        },
-      } : {
-        nom_client : this.identificationForm.value.nom,
-        prenom_client : this.identificationForm.value.prenom,
-        email_client : this.identificationForm.value.email,
-        tel_client : this.identificationForm.value.telephone,
-        nom_rue_client : this.identificationForm.value.nom_rue,
-        num_rue_client : this.identificationForm.value.numero_rue,
-        ville_client : this.identificationForm.value.ville,
-        code_postal_client : this.identificationForm.value.code_postal,
-        pays_client : this.identificationForm.value.pays,
-        date_naissance_client: this.identificationForm.value.date_naissance
-      },
-      voiture: null,
-      retrait: null,
-      garantie: {
-        montant_garantie: this.garantieForm.value.garantie.montant_garantie,
-      },
-      avenant: null,
-      categorie: {
-        type_categorie: this.categorieForm.value.categorie,
-        description: 'berline',
-      },
-      agence: {
-        nom_agence: this.agenceForm.value.agence.nom_agence,
-        code_postal_agence: this.agenceForm.value.agence.code_postal_agence,
-        nom_rue_agence: this.agenceForm.value.agence.nom_rue_agence,
-        num_rue_agence: this.agenceForm.value.agence.num_rue_agence,
-        ville_agence: this.agenceForm.value.agence.ville_agence,
-        note: this.agenceForm.value.agence.note,
-      },
+      client_id: this.authService.isLoggedIn() ? clientCo.data.client.id : 1,
+      voiture_id: null,
+      retrait_id: null,
+      garantie_id: this.garantieForm.value.garantie.id,
+      avenant_id: null,
+      categorie_id: this.categorieForm.value.id,
+      agence_id: this.agenceForm.value.agence.id,
     }
 
     const data =  {

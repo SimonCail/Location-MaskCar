@@ -60,36 +60,12 @@ export type ReservationCreate = {
   fin_location: string;
   etat_location: string;
   prix_location: number;
-  client: {
-    nom_client: string;
-    prenom_client: string;
-    email_client: string;
-    tel_client: string;
-    nom_rue_client: string;
-    num_rue_client: string;
-    ville_client: string;
-    code_postal_client: string;
-    pays_client: string;
-    date_naissance_client: string;
-  };
-  voiture: null;
-  retrait: null;
-  garantie: {
-    montant_garantie: number;
-  };
-  avenant: null;
-  categorie: {
-    type_categorie: string;
-    description: string;
-  };
-  agence: {
-    nom_agence: string;
-    code_postal_agence: string;
-    nom_rue_agence: string;
-    num_rue_agence: string;
-    ville_agence: string;
-    note: number;
-  };
-  created_at?: string;
-  updated_at?: string;
+  client_id: number;
+  voiture_id: number | null;
+  retrait_id: number | null;
+  garantie_id: number;
+  avenant_id: number | null;
+  categorie_id: number;
+  agence_id: number;
 }
+
