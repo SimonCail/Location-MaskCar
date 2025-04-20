@@ -136,36 +136,49 @@ export class CreationReservationComponent implements OnInit {
   async loadFacturation() {
     try {
       console.log('Loading facturation data...');
-      const idClient = this.authService.getCurrentUserId();
-      const response = await this.factureService.getFacturation(idClient);
-      console.log('Facturation data retrieved:', response);
-      this.facturationForm.patchValue({
-        numero_rue: response.num_rue_facturations,
-        nom_rue: response.nom_rue_facturations,
-        code_postal: response.code_postal_facturations,
-        ville: response.ville_facturations,
-        pays: response.pays_facturations,
-      });
+      if (this.authService.isLoggedIn()) {
+        const userId = this.authService.getCurrentUserId();
+        const client = await this.authService.getClientByUserID(userId);
+        const clientId = client.data.client.id;
+
+        const response = await this.factureService.getFacturation(clientId);
+        console.log('Facturation data retrieved:', response);
+
+        if (response) {
+          this.isNewFacturation = false;
+          this.facturationForm.patchValue({
+            numero_rue: response.data.facture.num_rue_facturations,
+            nom_rue: response.data.facture.nom_rue_facturations,
+            code_postal: response.data.facture.code_postal_facturations,
+            ville: response.data.facture.ville_facturations,
+            pays: response.data.facture.pays_facturations,
+          });
+        }
+      }
     } catch (error) {
       console.error('Error loading facturation data:', error);
+      this.isNewFacturation = true;
     }
   }
 
   async onSubmitFacturation() {
     try {
-      const idClient = this.authService.getCurrentUserId();
+      const userId = this.authService.getCurrentUserId();
+      const client = await this.authService.getClientByUserID(userId);
+      const clientId = client.data.client.id;
+
       const factureData = {
-        num_rue_facturations: this.facturationForm.value.numero_rue,
-        nom_rue_facturations: this.facturationForm.value.nom_rue,
-        code_postal_facturations: this.facturationForm.value.code_postal,
-        ville_facturations: this.facturationForm.value.ville,
-        pays_facturations: this.facturationForm.value.pays,
+        num_rue_client: this.facturationForm.value.numero_rue,
+        nom_rue_client: this.facturationForm.value.nom_rue,
+        code_postal_client: this.facturationForm.value.code_postal,
+        ville_client: this.facturationForm.value.ville,
+        pays_client: this.facturationForm.value.pays,
       };
 
       if (this.isNewFacturation) {
-        await this.factureService.createFacture(idClient, factureData);
+        await this.factureService.createFacture(clientId, factureData);
       } else {
-        await this.factureService.updateFacturation(idClient, factureData);
+        await this.factureService.updateFacturation(clientId, factureData);
       }
 
       console.log('Facturation data saved successfully');
@@ -218,7 +231,10 @@ export class CreationReservationComponent implements OnInit {
   }
 
 
-  async onSubmit() { // Faut bien refaire dans l'html et le form l'identification du client et la facturation (je pense faut register et moi je fait que le login plz help et la facturation faut soit remprendre les infos du client acutellement co sinon il remplit à la main)
+  async onSubmit() {
+    const repToken = await this.authService.me();
+    const userTokenCo = repToken.token;
+
     const reservation =  {
       liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
         id: option.id,
@@ -227,40 +243,37 @@ export class CreationReservationComponent implements OnInit {
       })),
       debut_location: new Date(this.datesForm.value.date_debut),
       fin_location: new Date(this.datesForm.value.date_fin),
-      etat_location: 'en attente',
+      etat_location: 'Payée',
       prix_location: 0,
       client: {
-        id: this.identificationForm.value.client_id,
-        nom_client : this.facturationForm.value.nom,
-        prenom_client : this.facturationForm.value.prenom,
+        nom_client : this.identificationForm.value.nom,
+        prenom_client : this.identificationForm.value.prenom,
         email_client : this.identificationForm.value.email,
-        tel_client : this.facturationForm.value.tel,
-        nom_rue_client : this.facturationForm.value.nom_rue,
-        num_rue_client : this.facturationForm.value.numero_rue,
-        ville_client : this.facturationForm.value.ville,
-        code_postal_client : this.facturationForm.value.code_postal,
-        pays_client : this.facturationForm.value.pays,
+        tel_client : this.identificationForm.value.tel,
+        nom_rue_client : this.identificationForm.value.nom_rue,
+        num_rue_client : this.identificationForm.value.numero_rue,
+        ville_client : this.identificationForm.value.ville,
+        code_postal_client : this.identificationForm.value.code_postal,
+        pays_client : this.identificationForm.value.pays,
         date_naissance_client: new Date().toISOString().split('T')[0],
         user : {
-          id: this.authService.getCurrentUserId(),
           nom: this.facturationForm.value.nom,
           prenom: this.facturationForm.value.prenom,
           email: this.identificationForm.value.email,
           password: this.identificationForm.value.password,
           roles: this.authService.getCurrentUserRoles(),
-          //token: this.authService.getCurrentUserToken(),
+          token: userTokenCo,
         },
       },
       voiture: null,
-      retrait: {
-        id: null,
-      },
+      retrait: null,
       garantie: {
-        id: this.garantieForm.value.garantie_id,
+
       },
       avenant: null,
       categorie: {
-        id: this.categorieForm.value.categorie_id,
+        type_categorie: this.categorieForm.value.categorie,
+        description:
       },
       agence: {
         id: this.agenceForm.value.agence_id,
@@ -271,19 +284,10 @@ export class CreationReservationComponent implements OnInit {
       return;
     }
 
-    const formData = {
-      agence: this.agenceForm.value,
-      dates: this.datesForm.value,
-      categorie: this.categorieForm.value,
-      garantie: this.garantieForm.value,
-      options: this.optionsForm.value,
-      identification: this.identificationForm.value,
-      facturation: this.facturationForm.value
-    };
 
-    console.log('Données soumises :', formData);
+    console.log('Données soumises :', reservation);
 
-    //this.reservationService.createReservation(reservation);
+    this.reservationService.createReservation(reservation);
   }
 
 

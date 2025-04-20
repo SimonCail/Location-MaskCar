@@ -8,6 +8,7 @@ import {ANONYMOUS_USER, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
 import {Facturation, GetResponseFacture} from '../models/Facturation';
+import {Client, GetResponseClientById} from '../models/Client';
 
 
 export type getResponseLogin = {
@@ -211,5 +212,10 @@ export class AuthService {
     return user.role;
   }
 
+  async getClientByUserID(userId : number) : Promise<GetResponseClientById> {
+    const response$ = this.http.get<GetResponseClientById>(`${this.url}/clients/user/${userId}`, this.httpOptions);
+    const response = await firstValueFrom(response$);
+    return response;
+  }
 
 }

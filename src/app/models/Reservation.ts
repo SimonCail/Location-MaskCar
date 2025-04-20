@@ -45,3 +45,51 @@ export type GetResponseReservationById = {
   };
   message: string;
 }
+
+export type CreateReservation = {
+    success: boolean;
+    data: {
+        reservation: ReservationCreate;
+    };
+    message: string;
+}
+
+export type ReservationCreate = {
+  liste_location: Array<OptionReservation>;
+  debut_location: Date;
+  fin_location: Date;
+  etat_location: string;
+  prix_location: number;
+  client: {
+    nom_client: string;
+    prenom_client: string;
+    email_client: string;
+    tel_client: string;
+    nom_rue_client: string;
+    num_rue_client: string;
+    ville_client: string;
+    code_postal_client: string;
+    pays_client: string;
+    date_naissance_client: Date;
+  };
+  voiture: null;
+  retrait: null;
+  garantie: {
+    montant_garantie: number;
+  };
+  avenant: null;
+  categorie: {
+    type_categorie: string;
+    description: string;
+  };
+  agence: {
+    nom_agence: string;
+    code_postal_agence: string;
+    nom_rue_agence: string;
+    num_rue_agence: string;
+    ville_agence: string;
+    note: number;
+  };
+  created_at?: string;
+  updated_at?: string;
+}
