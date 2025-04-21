@@ -59,22 +59,41 @@
                 Reservations
               </button>
             </td>
-            <td>
-              @if(reservation.etat_location == 'Payée' && (authService.getConnectUserRole() == 'admin' || authService.getConnectUserRole() == 'agent')){
-                <button [routerLink]="['/retrait-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
-                  Retrait
-                </button>
-              }
+
+            <td class="px-6 py-4">
+              <h1>Document retrait</h1>
             </td>
-            <td>
-              @if(reservation.etat_location == 'En cours' && authService.getCurrentUserId() == reservation.client.user.id){
-                <button [routerLink]="['/retour-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
-                  Retour
-                </button>
-              }
+
+            <td class="px-6 py-4">
+              <h1>Document retour</h1>
             </td>
+
+            @if(authService.getConnectUserRole() == 'admin' || authService.getConnectUserRole() == 'agent'){
+              <td class="px-6 py-4">
+                <button [routerLink]="['/modifier-reservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                  Modifier
+                </button>
+              </td>
+
+              <td class="px-6 py-4">
+                @if(reservation.etat_location == 'Payée'){
+                  <button [routerLink]="['/retrait-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                    Retrait
+                  </button>
+                }
+              </td>
+
+              <td class="px-6 py-4">
+                @if(reservation.etat_location == 'En cours'){
+                  <button [routerLink]="['/retour-voiture', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                    Retour
+                  </button>
+                }
+              </td>
+            }
           </tr>
         }
+
       </tbody>
     </table>
   </div>
