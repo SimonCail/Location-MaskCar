@@ -26,6 +26,8 @@ import {of} from 'rxjs';
 import {FactureService} from '../../../services/facture.service';
 import {CategorieService} from '../../../services/categorie.service';
 import {Categorie} from '../../../models/Categorie';
+import {Router} from '@angular/router';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -69,6 +71,8 @@ export class CreationReservationComponent implements OnInit {
   protected authService = inject(AuthService);
   protected reservationService = inject(ReservationService);
   protected categorieService = inject(CategorieService);
+  private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
@@ -266,13 +270,9 @@ export class CreationReservationComponent implements OnInit {
     const reservation = {
       liste_location: this.optionsForm.value.options.map((option : OptionReservation) => ({
         id: option.id,
-        designation: option.designation,
-        montant: option.montant,
       })),
       debut_location: this.datesForm.value.date_debut,
       fin_location: this.datesForm.value.date_fin,
-      etat_location: 'Payée',
-      prix_location: 0,
       client_id: this.authService.isLoggedIn() ? clientCo.data.client.id : 1,
       voiture_id: null,
       retrait_id: null,
@@ -299,8 +299,14 @@ export class CreationReservationComponent implements OnInit {
 
     try {
       const response = await this.reservationService.createReservation(data);
-      console.log('Réservation créée avec succès :', response);
-      this.stepper.reset();
+      console.log('Réservation créée avec succès :', response)
+      this.router.navigate(['/accueil']).then(() => {
+        this.snackBar.open('Réservation créée avec succès', 'Fermer', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+      });
     } catch (error) {
       console.error('Erreur lors de la création de la réservation :', error);
     }
