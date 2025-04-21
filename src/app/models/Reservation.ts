@@ -15,7 +15,7 @@ export type Reservation = {
   prix_location: number;
   client: Client;
   voiture: Voiture | null;
-  retrait: Retrait;
+  retrait: Retrait | null;
   garantie: Garantie;
   avenant: Avenant | null;
   categorie: Categorie;
@@ -45,3 +45,27 @@ export type GetResponseReservationById = {
   };
   message: string;
 }
+
+export type CreateReservation = {
+    success: boolean;
+    data: {
+        reservation: ReservationCreate;
+    };
+    message: string;
+}
+
+export type ReservationCreate = {
+  liste_location: Array<OptionReservation>;
+  debut_location: string;
+  fin_location: string;
+  etat_location: string;
+  prix_location: number;
+  client_id: number;
+  voiture_id: number | null;
+  retrait_id: number | null;
+  garantie_id: number;
+  avenant_id: number | null;
+  categorie_id: number;
+  agence_id: number;
+}
+

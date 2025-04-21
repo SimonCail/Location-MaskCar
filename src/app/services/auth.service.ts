@@ -7,6 +7,8 @@ import { signal, computed } from '@angular/core';
 import {ANONYMOUS_USER, GetUserResponse, User} from '../models/User';
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {GetResponsePermis} from '../models/Permis';
+import {Facturation, GetResponseFacture} from '../models/Facturation';
+import {GetResponseClientById} from '../models/Client';
 import {Client} from '../models/Client';
 
 
@@ -162,13 +164,6 @@ export class AuthService {
   }
 
 
-
-
-
-
-
-
-
   async refresh(): Promise<User> {
     try {
       const oldToken = this.user()?.token;
@@ -208,6 +203,11 @@ export class AuthService {
     return this.#userSignal().id;
   }
 
+  getCurrentUserNameAndFirstName() : string {
+    const user = this.#userSignal();
+    return `${user.prenom} ${user.nom}`;
+  }
+
   getCurrentUserRoles(): string[] {
     const user = this.#userSignal();
     return [user.role];
@@ -218,5 +218,10 @@ export class AuthService {
     return user.role;
   }
 
+  async getClientByUserID(userId : number) : Promise<GetResponseClientById> {
+    const response$ = this.http.get<GetResponseClientById>(`${this.url}/clients/user/${userId}`, this.httpOptions);
+    const response = await firstValueFrom(response$);
+    return response;
+  }
 
 }

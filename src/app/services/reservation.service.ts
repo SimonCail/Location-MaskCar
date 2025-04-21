@@ -1,6 +1,11 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {GetResponseReservation, GetResponseReservationById, Reservation} from '../models/Reservation';
+import {
+  CreateReservation,
+  GetResponseReservation,
+  GetResponseReservationById,
+  Reservation
+} from '../models/Reservation';
 import {firstValueFrom} from 'rxjs';
 
 @Injectable({
@@ -50,6 +55,11 @@ export class ReservationService {
   async updateReservation(id: number, data: Reservation): Promise<GetResponseReservationById> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<GetResponseReservationById>(url, data, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
+  async createReservation(data: CreateReservation): Promise<CreateReservation> {
+    const response$ = this.httpClient.post<CreateReservation>(this.url, data.data.reservation, this.httpOptions);
     return await firstValueFrom(response$);
   }
   async getReservationsByClientId(clientId: number): Promise<{ data: { reservations: any[] } }> {

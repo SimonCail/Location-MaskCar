@@ -5,3 +5,12 @@ export type Categorie = {
   created_at?: string;
   updated_at?: string;
 }
+
+
+export type GetResponseCategorie = {
+  data: Categorie[];
+}
+
+export type GetResponseCategorieById = {
+  data: Categorie;
+}
