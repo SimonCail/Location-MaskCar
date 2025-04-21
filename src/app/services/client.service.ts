@@ -83,4 +83,5 @@ export class ClientService {
     const response$ = this.httpClient.get<{ data: { facture: Facturation } }>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
+
 }

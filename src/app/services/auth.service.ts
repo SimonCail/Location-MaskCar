@@ -224,4 +224,10 @@ export class AuthService {
     return response;
   }
 
+  checkEmailExists(email: string): Promise<boolean> {
+    return this.http.get(`${this.url}/auth/check-email?email=${email}`).toPromise()
+      .then((response: any) => response.exists)
+      .catch(() => false);
+  }
+
 }
