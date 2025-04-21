@@ -1,11 +1,13 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {Voiture} from '../../../models/Voiture';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {VoitureService} from '../../../services/voiture.service';
 
 @Component({
   selector: 'app-liste-voitures',
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './liste-voitures.component.html',
   standalone: true,
   styleUrl: './liste-voitures.component.css'
