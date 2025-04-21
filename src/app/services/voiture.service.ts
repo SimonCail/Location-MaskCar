@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {GetResponseVoiture, Voiture} from '../models/Voiture';
+import {GetResponseVoiture, GetResponseVoitureById, GetResponseVoitureById2, Voiture} from '../models/Voiture';
 import {firstValueFrom} from 'rxjs';
 
 @Injectable({
@@ -26,6 +26,12 @@ export class VoitureService {
     const response = await firstValueFrom(requete$);
     console.log(response);
     return response;
+  }
+
+  async getVoitureById(id: number): Promise<GetResponseVoitureById2> {
+    const url = `http://localhost:8000/api/voitures/${id}`;
+    const response$ = this.httpClient.get<GetResponseVoitureById2>(url, this.httpOptions);
+    return await firstValueFrom(response$);
   }
 
 }
