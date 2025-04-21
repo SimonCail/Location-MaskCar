@@ -274,13 +274,65 @@
   <mat-step label="Finalisation">
     <div class="p-4">
       <h2 class="text-xl font-semibold mb-4 text-[#771020]">Récapitulatif</h2>
-      <p>Merci de vérifier toutes les informations avant de finaliser la réservation.</p>
+      <p class="mb-6">Merci de vérifier toutes les informations avant de finaliser la réservation.</p>
 
-      <!-- Tu peux ici afficher un résumé ou d'autres infos utiles -->
+      <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
+        <h3 class="font-medium text-lg mb-3 text-[#771020]">Détails de votre réservation</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-gray-600 text-sm">Agence</p>
+            <p class="font-medium">{{ agenceForm.value?.nom_rue_agence }} ({{ agenceForm.value?.code_postal_agence }})</p>
+          </div>
+
+          <div>
+            <p class="text-gray-600 text-sm">Période de location</p>
+            <p class="font-medium">Du {{ datesForm.value?.date_debut }} au {{ datesForm.value?.date_fin }}</p>
+          </div>
+
+          <div>
+            <p class="text-gray-600 text-sm">Catégorie de véhicule</p>
+            <p class="font-medium">{{ categorieForm.value?.type_categorie }}</p>
+          </div>
+
+          <div>
+            <p class="text-gray-600 text-sm">Garantie</p>
+            <p class="font-medium">{{ garantieForm.value?.montant_garantie }} €</p>
+          </div>
+
+          <div class="md:col-span-2">
+            <p class="text-gray-600 text-sm">Options sélectionnées</p>
+            @if(optionsForm.value.options?.length) {
+              <ul class="list-disc ml-5">
+                @for(option of optionsForm.value.options; track option.id) {
+                  <li>{{ option.nom_option }} - {{ option.montant_option }} €</li>
+                }
+              </ul>
+            } @else {
+              <p class="font-medium">Aucune option sélectionnée</p>
+            }
+          </div>
+
+          <div class="md:col-span-2">
+            <p class="text-gray-600 text-sm">Adresse de facturation</p>
+            <p class="font-medium">
+              {{ facturationForm.value?.numero_rue }} {{ facturationForm.value?.nom_rue }},
+              {{ facturationForm.value?.code_postal }} {{ facturationForm.value?.ville }},
+              {{ facturationForm.value?.pays }}
+            </p>
+          </div>
+        </div>
+      </div>
 
       <div class="flex justify-between mt-6">
-        <button mat-button matStepperPrevious>Retour</button>
-        <button mat-raised-button color="primary" (click)="onSubmit()">Finaliser la réservation</button>
+        <button mat-button matStepperPrevious class="bg-gray-200 hover:bg-gray-300 py-2 px-4 rounded-md">Retour</button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="onSubmit()"
+          class="bg-[#771020] text-white hover:bg-[#5e0e1a] py-2 px-4 rounded-md">
+          Finaliser la réservation
+        </button>
       </div>
     </div>
   </mat-step>

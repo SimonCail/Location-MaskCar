@@ -306,7 +306,7 @@ export class CreationReservationComponent implements OnInit {
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
-      });;
+      });
     } catch (error) {
       console.error('Erreur lors de la création de la réservation :', error);
     }
