@@ -21,31 +21,31 @@
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 1" class="h-48 w-full object-cover" />
+      <img src="./assets/images/voiture_compact2.png" alt="Voiture 1" class="w-full h-90 object-contain" />
       <div class="p-6">
         <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Compacte</h2>
         <p class="mb-4 text-[#771020]">Parfaite pour la ville avec un excellent rendement énergétique.</p>
-        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
       </div>
     </div>
 
 
     <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 2" class="h-48 w-full object-cover" />
+      <img src="./assets/images/suv_confort.png" alt="Voiture 2" class="w-full h-90 object-contain" />
       <div class="p-6">
         <h2 class="mb-2 text-xl font-semibold text-[#771020]">SUV Confort</h2>
         <p class="mb-4 text-[#771020]">Parfait pour les longs trajets et les escapades en famille.</p>
-        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
       </div>
     </div>
 
 
     <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/v5-removebg-preview.png" alt="Voiture 3" class="h-48 w-full object-cover" />
+      <img src="./assets/images/voiture_sport.png" alt="Voiture 3" class="w-full h-90 object-contain" />
       <div class="p-6">
         <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Sport</h2>
         <p class="mb-4 text-[#771020]">Pour une conduite dynamique et une touche de style.</p>
-        <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver</button>
+        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
       </div>
     </div>
   </div>
@@ -69,7 +69,7 @@
       <img src="./assets/images/car.png" alt="Réservation" class="mx-auto w-40 h-40 object-contain" />
       <h2 class="mb-2 text-xl font-semibold text-[#771020]">Faire une réservation</h2>
       <p class="mb-4 text-[#771020]">Choisissez votre véhicule et planifiez votre location en quelques clics.</p>
-      <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Réserver maintenant</button>
+      <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver maintenant</button>
     </div>
 
 
@@ -77,7 +77,7 @@
       <img src="./assets/images/check1.png" alt="Récupérer une voiture" class="mx-auto w-40 h-40 object-contain" />
       <h2 class="mb-2 text-xl font-semibold text-[#771020]">Récupérer une voiture</h2>
       <p class="mb-4 text-[#771020]">Rendez-vous à notre agence ou choisissez une livraison à domicile.</p>
-      <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">En savoir plus</button>
+      <button [routerLink]="'/listeReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">En savoir plus</button>
     </div>
   </div>
 </section>
