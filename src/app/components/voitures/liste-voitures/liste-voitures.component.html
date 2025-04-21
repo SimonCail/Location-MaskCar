@@ -14,6 +14,7 @@
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Kilométrage</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Immatriculation</th>
         <th class="px-6 py-4 text-left text-sm font-bold uppercase">Détails</th>
+        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modification</th>
       </tr>
       </thead>
       <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
@@ -26,6 +27,11 @@
             <td class="px-6 py-4">
               <button [routerLink]="['/detail-voiture', voiture.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
                 Détails
+              </button>
+            </td>
+            <td class="px-6 py-4">
+              <button [routerLink]="['/update-voiture', voiture.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+                Modifier
               </button>
           </tr>
         }

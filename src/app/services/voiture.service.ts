@@ -2,6 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {GetResponseVoiture, GetResponseVoitureById, GetResponseVoitureById2, Voiture} from '../models/Voiture';
 import {firstValueFrom} from 'rxjs';
+import {GetResponseReservationById, Reservation} from '../models/Reservation';
 
 @Injectable({
   providedIn: 'root'
@@ -34,4 +35,9 @@ export class VoitureService {
     return await firstValueFrom(response$);
   }
 
+  async updateVoiture(id: number, voiture: Voiture): Promise<GetResponseVoitureById2> {
+    const url = `${this.baseUrl}/voitures/${id}`;
+    const response$ = this.httpClient.put<GetResponseVoitureById2>(url, voiture, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
 }
