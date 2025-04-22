@@ -1,38 +1,47 @@
-<h2>Mon Profil</h2>
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Mon Profil</h1>
+    <p class="text-lg text-[#771020]">Consultez vos informations personnelles et vos réservations.</p>
+  </div>
 
-<h3>Informations Utilisateur</h3>
-<p>Nom : {{ user?.nom || 'Non disponible' }}</p>
-<p>Prénom : {{ user?.prenom || 'Non disponible' }}</p>
-<p>Email : {{ user?.email || 'Non disponible' }}</p>
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">
+    <h2 class="text-2xl font-bold text-[#771020] mb-6">Informations Utilisateur</h2>
+    <p class="mb-4"><strong>Nom :</strong> {{ user?.nom || 'Non disponible' }}</p>
+    <p class="mb-4"><strong>Prénom :</strong> {{ user?.prenom || 'Non disponible' }}</p>
+    <p class="mb-4"><strong>Email :</strong> {{ user?.email || 'Non disponible' }}</p>
 
-<div [class.hidden]="!isClient">
-  <h3>Informations Client</h3>
-  <p>Nom : {{ client?.nom_client || 'Non disponible' }}</p>
-  <p>Prénom : {{ client?.prenom_client || 'Non disponible' }}</p>
-  <p>Email : {{ client?.email_client || 'Non disponible' }}</p>
-  <p>Téléphone : {{ client?.tel_client || 'Non disponible' }}</p>
-  <p>Adresse : {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
-    {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
-    {{ client?.pays_client || 'Non disponible' }}</p>
-  <p>Date de naissance : {{ client?.date_naissance_client || 'Non disponible' }}</p>
+    <div [class.hidden]="!isClient">
+      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Informations Client</h2>
+      <p class="mb-4"><strong>Nom :</strong> {{ client?.nom_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Prénom :</strong> {{ client?.prenom_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Email :</strong> {{ client?.email_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Téléphone :</strong> {{ client?.tel_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Adresse :</strong> {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
+        {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
+        {{ client?.pays_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Date de naissance :</strong> {{ client?.date_naissance_client || 'Non disponible' }}</p>
 
-  <h3>Informations Permis</h3>
-  <p>Numéro : {{ permis?.num_permis_client || 'Non disponible' }}</p>
-  <p>Date : {{ permis?.date_permis_client || 'Non disponible' }}</p>
-  <p>Pays : {{ permis?.pays_permis_client || 'Non disponible' }}</p>
+      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Informations Permis</h2>
+      <p class="mb-4"><strong>Numéro :</strong> {{ permis?.num_permis_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Date :</strong> {{ permis?.date_permis_client || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Pays :</strong> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
 
-  <h3>Facturation</h3>
-  <p>Adresse : {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
-  <p>{{ facturation?.code_postal_facturations || '' }} {{ facturation?.ville_facturations || '' }}</p>
-  <p>{{ facturation?.pays_facturations || 'Non disponible' }}</p>
+      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Facturation</h2>
+      <p class="mb-4"><strong>Adresse :</strong> {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
+      <p class="mb-4">{{ facturation?.code_postal_facturations || '' }} {{ facturation?.ville_facturations || '' }}</p>
+      <p class="mb-4">{{ facturation?.pays_facturations || 'Non disponible' }}</p>
 
-  <h3>Mes Réservations</h3>
-  <ul>
-    @for (r of reservations; track r.id) {
-      <li>
-        Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
-      </li>
-    }
-  </ul>
-
-</div>
+      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Mes Réservations</h2>
+      <div *ngIf="reservations.length > 0; else noReservations">
+        <ul class="list-disc pl-6">
+          <li *ngFor="let r of reservations; trackBy: r.id" class="mb-2">
+            Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
+          </li>
+        </ul>
+      </div>
+      <ng-template #noReservations>
+        <p class="text-[#771020]">Vous n'avez pas de réservation.</p>
+      </ng-template>
+    </div>
+  </div>
+</section>
