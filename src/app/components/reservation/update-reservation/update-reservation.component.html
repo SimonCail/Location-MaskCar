@@ -15,20 +15,64 @@
         <input id="fin_location" formControlName="fin_location" type="date" placeholder="Date de fin" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
       </div>
       <div>
-        <label for="voiture" class="block text-[#771020] font-semibold mb-2">Véhicule</label>
-        <input id="voiture" formControlName="voiture" placeholder="Véhicule" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+        <label for="agence" class="block text-[#771020] font-semibold mb-2">Agence</label>
+        <mat-form-field class="w-full">
+          <mat-select id="agence" formControlName="agence" required>
+            @if(!agence()?.length) {
+              <mat-option disabled>Chargement des agences...</mat-option>
+            } @else {
+              @for(ag of agence(); track ag.id) {
+                <mat-option [value]="ag">
+                  {{ ag.nom_rue_agence }} ({{ ag.code_postal_agence }})
+                </mat-option>
+              }
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div>
+        <label for="categorie" class="block text-[#771020] font-semibold mb-2">Catégorie</label>
+        <mat-form-field class="w-full">
+          <mat-select id="categorie" formControlName="categorie" required>
+            @for(c of categorie(); track c.id) {
+              <mat-option [value]="c">
+                {{ c.type_categorie }} - {{ c.description }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
       </div>
       <div>
         <label for="options" class="block text-[#771020] font-semibold mb-2">Options</label>
-        <input id="options" formControlName="options" placeholder="Options" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+        <mat-form-field class="w-full">
+          <mat-select id="options" formControlName="options" multiple>
+            @if(!options()?.length) {
+              <mat-option disabled>Chargement des options...</mat-option>
+            } @else {
+              @for(o of options(); track o.id) {
+                <mat-option [value]="o">
+                  {{ o.nom_option }} - {{ o.montant_option }} €
+                </mat-option>
+              }
+            }
+          </mat-select>
+        </mat-form-field>
       </div>
       <div>
         <label for="garantie" class="block text-[#771020] font-semibold mb-2">Garantie</label>
-        <input id="garantie" formControlName="garantie" placeholder="Garantie" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
-      </div>
-      <div>
-        <label for="client" class="block text-[#771020] font-semibold mb-2">Client</label>
-        <input id="client" formControlName="client" placeholder="Client" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+        <mat-form-field class="w-full">
+          <mat-select id="garantie" formControlName="garantie" required>
+            @if(!garantie()?.length) {
+              <mat-option disabled>Chargement des garanties...</mat-option>
+            } @else {
+              @for(g of garantie(); track g.id) {
+                <mat-option [value]="g">
+                  {{ g.montant_garantie }}
+                </mat-option>
+              }
+            }
+          </mat-select>
+        </mat-form-field>
       </div>
 
       <button type="submit" class="col-span-2 bg-[#f1b939] text-[#771020] font-bold px-6 py-2 rounded-lg hover:bg-[#fff0c2] transition">
