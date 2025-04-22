@@ -38,7 +38,13 @@
       <ul class="list-disc pl-6">
         @for (r of reservations; track r.id) {
           <li class="mb-2">
-            Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
+            Réservation n°{{ r.id }} - {{ r.debut_location | date:'dd-MM-yyyy'}} - {{ r.fin_location | date:'dd-MM-yyyy'}}
+            <button [routerLink]="['/listeReservation/', r.id]" class="ml-4 px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+              Détails
+            </button>
+            <button [routerLink]="['/update-reservation/', r.id]" class="ml-4 px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition cursor-pointer">
+              Modifier
+            </button>
           </li>
         }
       </ul>

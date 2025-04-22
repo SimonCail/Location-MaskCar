@@ -5,16 +5,18 @@ import { Facturation } from '../../models/Facturation';
 import { AuthService } from '../../services/auth.service';
 import { ClientService } from '../../services/client.service';
 import { ReservationService } from '../../services/reservation.service';
-import { NgForOf, NgIf } from '@angular/common';
+import {DatePipe, NgForOf, NgIf} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {RouterLink} from '@angular/router';
+import {Reservation} from '../../models/Reservation';
 
 @Component({
   selector: 'app-profil',
   standalone: true,
   imports: [
     FormsModule,
-    RouterLink
+    RouterLink,
+    DatePipe
   ],
   templateUrl: './profil.component.html',
   styleUrls: ['./profil.component.css']
@@ -24,7 +26,7 @@ export class ProfilComponent implements OnInit {
   client?: Client;
   permis?: Permis;
   facturation?: Facturation;
-  reservations: any[] = [];
+  reservations: Reservation[] = [];
   isClient: boolean = false;
 
   constructor(
