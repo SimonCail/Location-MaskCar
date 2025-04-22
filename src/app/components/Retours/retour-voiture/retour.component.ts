@@ -130,10 +130,4 @@ export class RetourComponent implements OnInit {
     return Array.from(etatsSet);
   }
 
-  async soumettreAvenant(){
-
-  }
-
-
-
 }
