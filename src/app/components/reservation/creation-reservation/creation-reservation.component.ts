@@ -82,6 +82,8 @@ export class CreationReservationComponent implements OnInit {
   identificationForm!: FormGroup;
   facturationForm!: FormGroup;
   countries = ['France', 'Belgique', 'Suisse', 'Canada', 'Espagne' , 'Allemagne', 'Italie', 'Portugal', 'Royaume-Uni' , 'Autriche', 'Pays-Bas', 'Danemark', 'Suède', 'Norvège', 'Finlande', 'Irlande', 'Grèce', 'Pologne', 'République tchèque', 'Hongrie', 'Roumanie', 'Bulgarie', 'Slovénie', 'Slovaquie', 'Croatie', 'Estonie', 'Lettonie', 'Lituanie'];
+  isIdentified = false;
+
 
   agence = signal<Agence[]>([]);
   garantie = signal<Garantie[]>([]);
@@ -95,6 +97,7 @@ export class CreationReservationComponent implements OnInit {
     this.loadOptions();
     this.loadFacturation();
     this.loadCategorie();
+    this.loadIdentification();
 
     this.agenceForm = this.fb.group({
       agence: [null],
@@ -180,6 +183,33 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  async loadIdentification() {
+    if (this.authService.isLoggedIn()) {
+      try {
+        const userId = this.authService.getCurrentUserId();
+        const client = await this.authService.getClientByUserID(userId);
+
+        if (client && client.data && client.data.client) {
+          this.identificationForm.patchValue({
+            nom: client.data.client.nom_client,
+            prenom: client.data.client.prenom_client,
+            telephone: client.data.client.tel_client,
+            code_postal: client.data.client.code_postal_client,
+            ville: client.data.client.ville_client,
+            pays: client.data.client.pays_client,
+            nom_rue: client.data.client.nom_rue_client,
+            numero_rue: client.data.client.num_rue_client,
+            date_naissance: client.data.client.date_naissance_client,
+            email: client.data.client.email_client,
+          });
+        }
+      } catch (error) {
+        console.error('Erreur lors du chargement des informations d\'identification :', error);
+      }
+    }
+  }
+
+
   async onSubmitFacturation() {
     try {
       const userId = this.authService.getCurrentUserId();
@@ -236,21 +266,49 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
-  onLogin() {
-    const email = this.identificationForm.get('email')?.value;
-    const password = this.identificationForm.get('password')?.value;
+  async onRegister() {
+    if (this.identificationForm.valid) {
+      const email = this.identificationForm.get('email')?.value;
+      const password = this.identificationForm.get('password')?.value;
 
-    this.authService.login({email, password}).then(() => {
-      console.log('Connexion réussie');
-      this.stepper.next();
+      try {
+        if (this.isIdentified) {
+          console.log('Utilisateur déjà connecté, validation des informations...');
+          this.stepper.next();
+          return;
+        }
+        const emailExists = await this.authService.checkEmailExists(email);
+
+        const newUser = {
+          email_client: email, password,
+          nom_client: this.identificationForm.get('nom')?.value,
+          prenom_client: this.identificationForm.get('prenom')?.value,
+          tel_client: this.identificationForm.get('telephone')?.value,
+          date_naissance_client: this.identificationForm.get('date_naissance')?.value,
+          nom_rue_client: this.identificationForm.get('nom_rue')?.value,
+          num_rue_client: this.identificationForm.get('numero_rue')?.value,
+          code_postal_client: this.identificationForm.get('code_postal')?.value,
+          ville_client: this.identificationForm.get('ville')?.value,
+          pays_client: this.identificationForm.get('pays')?.value,
+        };
+
+        await this.authService.register(newUser);
+        console.log('Inscription réussie');
+        this.snackBar.open('Compte créé avec succès. Vous pouvez maintenant vous connecter.', 'Fermer', {
+          duration: 5000,
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+        });
+        this.stepper.next();
+      } catch (error) {
+        console.error('Erreur lors de la connexion ou de l\'inscription :', error);
+      }
     }
-    ).catch((error) => {
-      return false
-    });
-  }
+    }
 
 
-  async onSubmit() {
+
+    async onSubmit() {
     const repToken = (await this.authService.me());
     const userTokenCo = repToken;
     console.log("Token : ", userTokenCo);
