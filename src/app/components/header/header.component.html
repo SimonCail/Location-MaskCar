@@ -1,7 +1,7 @@
 <header class="flex items-center justify-between bg-[#ede6ce] px-10 py-0">
   <nav class="flex items-center">
     <a href="/" class="flex items-center">
-      <img src="assets/images/logo.png" class="w-25 h-auto" alt="Logo" />
+      <img src="assets/images/logo.png" class="w-40 h-auto" alt="Logo" />
     </a>
   </nav>
 
@@ -12,7 +12,7 @@
 
     <!-- Connecté : menu nom + prénom -->
     <button [matMenuTriggerFor]="userMenu"
-            class="font-semibold text-[#771020] cursor-pointer"
+            class="font-semibold text-[#771020] cursor-pointer px-2 text-lg"
             [hidden]="!isLoggedIn">
       {{ user?.prenom }} {{ user?.nom }}
     </button>
