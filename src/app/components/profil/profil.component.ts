@@ -7,12 +7,14 @@ import { ClientService } from '../../services/client.service';
 import { ReservationService } from '../../services/reservation.service';
 import { NgForOf, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-profil',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
   templateUrl: './profil.component.html',
   styleUrls: ['./profil.component.css']
@@ -42,9 +44,10 @@ export class ProfilComponent implements OnInit {
         this.isClient = true;
 
         // Tu peux maintenant récupérer les données spécifiques au client
-        const clientId = this.user.id; // Ici on suppose que l'utilisateur a un client associé
-        const clientRes = await this.clientService.getClientById(clientId);
+        const clientRes = await this.clientService.getClientByUserId(this.user.id);
         this.client = clientRes.data?.client;
+
+        const clientId = this.client?.id;
 
         // Récupère les informations du client (permis, facturation, etc.)
         const permisRes = await this.clientService.getPermisByClientId(clientId);

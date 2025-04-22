@@ -1,21 +1,47 @@
-@if (form) {
-  <section class="p-8 max-w-3xl mx-auto bg-white shadow-md rounded mb-20">
-    <h2 class="text-2xl mb-6 font-bold text-[#771020]">Modifier les informations du client</h2>
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-4">
-      <input formControlName="nom_client" placeholder="Nom" class="input" />
-      <input formControlName="prenom_client" placeholder="Prénom" class="input" />
-      <input formControlName="email_client" placeholder="Email" type="email" class="input" />
-      <input formControlName="tel_client" placeholder="Téléphone" class="input" />
-      <input formControlName="nom_rue_client" placeholder="Rue" class="input" />
-      <input formControlName="num_rue_client" placeholder="N° Rue" class="input" />
-      <input formControlName="code_postal_client" placeholder="Code postal" class="input" />
-      <input formControlName="pays_client" placeholder="Pays" class="input" />
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Modifier les informations du client</h1>
+    <p class="text-lg text-[#771020]">Veuillez remplir les champs ci-dessous pour mettre à jour les informations du client.</p>
+  </div>
 
-      <button type="submit" class="col-span-2 bg-[#771020] text-white px-4 py-2 rounded hover:bg-[#550f1a]">
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-6">
+      <div>
+        <label for="nom_client" class="block text-[#771020] font-semibold mb-2">Nom</label>
+        <input id="nom_client" formControlName="nom_client" placeholder="Nom" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="prenom_client" class="block text-[#771020] font-semibold mb-2">Prénom</label>
+        <input id="prenom_client" formControlName="prenom_client" placeholder="Prénom" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="email_client" class="block text-[#771020] font-semibold mb-2">Email</label>
+        <input id="email_client" formControlName="email_client" placeholder="Email" type="email" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="tel_client" class="block text-[#771020] font-semibold mb-2">Téléphone</label>
+        <input id="tel_client" formControlName="tel_client" placeholder="Téléphone" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="nom_rue_client" class="block text-[#771020] font-semibold mb-2">Rue</label>
+        <input id="nom_rue_client" formControlName="nom_rue_client" placeholder="Rue" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="num_rue_client" class="block text-[#771020] font-semibold mb-2">N° Rue</label>
+        <input id="num_rue_client" formControlName="num_rue_client" placeholder="N° Rue" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="code_postal_client" class="block text-[#771020] font-semibold mb-2">Code postal</label>
+        <input id="code_postal_client" formControlName="code_postal_client" placeholder="Code postal" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="pays_client" class="block text-[#771020] font-semibold mb-2">Pays</label>
+        <input id="pays_client" formControlName="pays_client" placeholder="Pays" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+
+      <button type="submit" class="col-span-2 bg-[#f1b939] text-[#771020] font-bold px-6 py-2 rounded-lg hover:bg-[#fff0c2] transition">
         Enregistrer
       </button>
     </form>
-  </section>
-} @else {
-  <p class="text-center text-gray-500">Chargement du formulaire...</p>
-}
+  </div>
+</section>

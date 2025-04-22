@@ -160,7 +160,7 @@ export class AuthService {
 
     console.log('Réponse complète de /me:', response);
 
-    return response.data.user; // On retourne juste l'utilisateur
+    return response.data.user;
   }
 
 
@@ -224,10 +224,14 @@ export class AuthService {
     return response;
   }
 
-  checkEmailExists(email: string): Promise<boolean> {
-    return this.http.get(`${this.url}/auth/check-email?email=${email}`).toPromise()
-      .then((response: any) => response.exists)
-      .catch(() => false);
+  async checkEmailExists(email: string): Promise<boolean> {
+    const response$ = this.http.get<{ success: boolean, data: { exists: boolean }, message: string }>(
+      `${this.url}/check-email/${email}`,
+      this.httpOptions
+    );
+    const response = await firstValueFrom(response$);
+    return response.data.exists;
   }
+
 
 }
