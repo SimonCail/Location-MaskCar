@@ -94,6 +94,7 @@ export class UpdateReservationComponent implements OnInit {
   async onSubmit() {
     if(this.form.invalid) return;
     try {
+      console.log("Formulaire soumis", this.form.value);
       await this.reservationService.updateReservation(this.reservationId, this.form.value);
       alert("Reservation modifiée avec succès");
       this.router.navigate(['/accueil']);
