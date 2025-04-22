@@ -87,12 +87,20 @@ export class RetourComponent implements OnInit {
       commentaire: [''],
       date_retour: [new Date().toISOString().split('T')[0]]
     });
+
+    this.avenantForm = this.fb.group({
+      creerAvenant: [false],
+      motif: [''],
+      montant: [''],
+      date_avenant: [''],
+    });
   }
 
 
   reservation!: GetResponseReservationById;
   retourForm!: FormGroup;
   vehiculeEtat!: FormGroup;
+  avenantForm!: FormGroup;
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
@@ -120,6 +128,10 @@ export class RetourComponent implements OnInit {
     const etatsSet = new Set<string>();
     voitures.forEach(voiture => etatsSet.add(voiture.etat));
     return Array.from(etatsSet);
+  }
+
+  async soumettreAvenant(){
+
   }
 
 
