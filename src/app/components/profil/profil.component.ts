@@ -36,7 +36,7 @@ export class ProfilComponent implements OnInit {
   async ngOnInit() {
     try {
       // On récupère l'utilisateur via la méthode `me`
-      this.user = await this.authService.me();
+      this.user = await this.authService.user();
       console.log('Utilisateur connecté :', this.user);
 
       if (this.user?.role === 'client') {
