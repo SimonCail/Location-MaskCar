@@ -12,6 +12,7 @@ import {MatOption} from "@angular/material/core";
 import {VoitureService} from '../../../services/voiture.service';
 import {Voiture} from '../../../models/Voiture';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
+import {AvenantService} from '../../../services/avenant.service';
 
 @Component({
   selector: 'app-retour-voiture',
@@ -70,6 +71,7 @@ export class RetourComponent implements OnInit {
   private retourService = inject(RetourService);
   private router = inject(Router);
   protected voitureService = inject(VoitureService);
+  protected avenantService = inject(AvenantService);
 
   voitureSignal = signal<Voiture[]>([]);
 
@@ -90,9 +92,8 @@ export class RetourComponent implements OnInit {
 
     this.avenantForm = this.fb.group({
       creerAvenant: [false],
-      motif: [''],
-      montant: [''],
-      date_avenant: [''],
+      detail_penalite_avenant: ['', Validators.required],
+      montant_a_payer_avenant: ['', Validators.required]
     });
   }
 
@@ -130,4 +131,15 @@ export class RetourComponent implements OnInit {
     return Array.from(etatsSet);
   }
 
+  async soumettreAvenant(){
+    const data = this.avenantForm.value;
+    if(data.creerAvenant) {
+      await this.avenantService.createAvenant(data);
+      console.log("Avenant créé avec succès");
+    }
+    else{
+      console.log("Pas d'avenant");
+    }
+
+  }
 }

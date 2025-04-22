@@ -17,5 +17,4 @@ export type GetResponsesAvenant = {
 export type createReservation = {
   detail_penalite_avenant: string;
   montant_a_payer_avenant: number;
-  reservation_id: number;
 }
