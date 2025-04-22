@@ -12,8 +12,6 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-profil',
   standalone: true,
   imports: [
-    NgForOf,
-    NgIf,
     FormsModule
   ],
   templateUrl: './profil.component.html',
@@ -36,7 +34,7 @@ export class ProfilComponent implements OnInit {
   async ngOnInit() {
     try {
       // On récupère l'utilisateur via la méthode `me`
-      this.user = await this.authService.me();
+      this.user = await this.authService.user();
       console.log('Utilisateur connecté :', this.user);
 
       if (this.user?.role === 'client') {
@@ -44,9 +42,10 @@ export class ProfilComponent implements OnInit {
         this.isClient = true;
 
         // Tu peux maintenant récupérer les données spécifiques au client
-        const clientId = this.user.id; // Ici on suppose que l'utilisateur a un client associé
-        const clientRes = await this.clientService.getClientById(clientId);
-        this.client = clientRes.data.client;
+        const clientRes = await this.clientService.getClientByUserId(this.user.id);
+        this.client = clientRes.data?.client;
+
+        const clientId = this.client?.id;
 
         // Récupère les informations du client (permis, facturation, etc.)
         const permisRes = await this.clientService.getPermisByClientId(clientId);
