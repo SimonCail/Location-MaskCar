@@ -55,9 +55,11 @@
               </button>
             </td>
             <td class="px-6 py-4">
-              <button [routerLink]="['/update-reservation/', reservation.id]" class="px-4 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
-                Reservations
-              </button>
+              <a [href]="'http://127.0.0.1:8000/api/reservations/telecharger-facture/' + reservation.id" download>
+                <mat-icon class="mr-2 text-[#771020]">picture_as_pdf</mat-icon>
+                Télécharger
+              </a>
+
             </td>
 
             <td class="px-6 py-4">
