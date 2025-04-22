@@ -30,16 +30,6 @@ import {OptionService} from '../../../services/option.service';
 })
 export class UpdateReservationComponent implements OnInit {
 
-  constructor() {
-    this.form = this.fb.group({
-      debut_location: ['', Validators.required],
-      fin_location: ['', Validators.required],
-      agence: ['', Validators.required],
-      options: [[], Validators.required],
-      garantie: ['', Validators.required],
-      categorie: ['', Validators.required],
-    });
-  }
 
   private reservationService = inject(ReservationService);
   private route = inject(ActivatedRoute);
@@ -64,10 +54,12 @@ export class UpdateReservationComponent implements OnInit {
   async ngOnInit() {
     this.reservationId = Number(this.route.snapshot.paramMap.get('id'));
 
-    this.loadCategorie();
-    this.loadAgence();
-    this.loadGarantie();
-    this.loadOptions();
+    await Promise.all([
+      this.loadCategorie(),
+      this.loadAgence(),
+      this.loadGarantie(),
+      this.loadOptions()
+    ]);
 
     try {
       this.reservationData = (await this.reservationService.getReservationById(this.reservationId)).data.reservation;
