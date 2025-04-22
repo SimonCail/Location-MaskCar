@@ -5,13 +5,16 @@ import {DatePipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../../services/auth.service';
 import {FormsModule} from "@angular/forms";
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-liste-reservations',
   imports: [
     DatePipe,
     RouterLink,
-    FormsModule
+    FormsModule,
+    MatIcon
+
   ],
   templateUrl: './liste-reservations.component.html',
   standalone: true,
