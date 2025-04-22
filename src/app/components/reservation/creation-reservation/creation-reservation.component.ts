@@ -281,6 +281,10 @@ export class CreationReservationComponent implements OnInit {
           try {
             await this.authService.login({ email, password });
 
+            await this.loadFacturation();
+
+            this.isIdentified = true;
+
             this.snackBar.open('Connexion réussie. Vous avez déjà un compte de créer avec cette e-mail.', 'Fermer', {
               duration: 5000,
               horizontalPosition: 'center',
