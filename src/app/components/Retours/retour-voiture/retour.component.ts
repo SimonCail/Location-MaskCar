@@ -133,8 +133,9 @@ export class RetourComponent implements OnInit {
 
   async soumettreAvenant(){
     const data = this.avenantForm.value;
+    const idReservation = this.reservation.data.reservation.id;
     if(data.creerAvenant) {
-      await this.avenantService.createAvenant(data);
+      await this.avenantService.createAvenant(data, idReservation);
       console.log("Avenant créé avec succès");
     }
     else{

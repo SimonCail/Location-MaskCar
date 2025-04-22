@@ -19,8 +19,10 @@ export class AvenantService {
 
   constructor() { }
 
-  async createAvenant(avenant: CreateReservation): Promise<CreateReservation> {
-    const requete = this.httpClient.post<CreateReservation>(this.url, avenant, this.httpOptions);
+  async createAvenant(avenant: CreateReservation,  idReservation : number): Promise<CreateReservation> {
+    const payload = { ...avenant, idReservation };
+    console.log(payload)
+    const requete = this.httpClient.post<CreateReservation>(this.url, payload, this.httpOptions);
     const response = await firstValueFrom(requete);
     console.log(response);
     return response;
