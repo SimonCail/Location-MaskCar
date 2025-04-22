@@ -28,6 +28,7 @@ import {CategorieService} from '../../../services/categorie.service';
 import {Categorie} from '../../../models/Categorie';
 import {Router} from '@angular/router';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {ClientService} from '../../../services/client.service';
 
 @Component({
   selector: 'app-creation-reservation',
@@ -73,6 +74,7 @@ export class CreationReservationComponent implements OnInit {
   protected categorieService = inject(CategorieService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
+  protected clientService = inject(ClientService);
 
   agenceForm!: FormGroup;
   datesForm!: FormGroup;
@@ -123,7 +125,7 @@ export class CreationReservationComponent implements OnInit {
     this.identificationForm = this.fb.group({
       nom: [null],
       prenom: [null],
-      telephone: [null],
+      tel: [null],
       code_postal: [null],
       ville: [null],
       pays: [null],
@@ -272,39 +274,59 @@ export class CreationReservationComponent implements OnInit {
       const password = this.identificationForm.get('password')?.value;
 
       try {
-        if (this.isIdentified) {
-          console.log('Utilisateur déjà connecté, validation des informations...');
-          this.stepper.next();
-          return;
-        }
         const emailExists = await this.authService.checkEmailExists(email);
+        console.log('Email existe déjà ?', emailExists);
 
-        const newUser = {
-          email_client: email, password,
-          nom_client: this.identificationForm.get('nom')?.value,
-          prenom_client: this.identificationForm.get('prenom')?.value,
-          tel_client: this.identificationForm.get('telephone')?.value,
-          date_naissance_client: this.identificationForm.get('date_naissance')?.value,
-          nom_rue_client: this.identificationForm.get('nom_rue')?.value,
-          num_rue_client: this.identificationForm.get('numero_rue')?.value,
-          code_postal_client: this.identificationForm.get('code_postal')?.value,
-          ville_client: this.identificationForm.get('ville')?.value,
-          pays_client: this.identificationForm.get('pays')?.value,
-        };
+        if (emailExists) {
+          try {
+            await this.authService.login({ email, password });
 
-        await this.authService.register(newUser);
-        console.log('Inscription réussie');
-        this.snackBar.open('Compte créé avec succès. Vous pouvez maintenant vous connecter.', 'Fermer', {
+            this.snackBar.open('Connexion réussie. Vous avez déjà un compte de créer avec cette e-mail.', 'Fermer', {
+              duration: 5000,
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+            });
+          } catch (loginError) {
+            console.error('Erreur lors de la connexion:', loginError);
+            this.snackBar.open('Erreur de connexion. Veuillez vérifier vos identifiants.', 'Fermer', {
+              duration: 5000,
+              horizontalPosition: 'center',
+              verticalPosition: 'top',
+            });
+          }
+        } else {
+          const newUser = {
+            email_client: email, password,
+            nom_client: this.identificationForm.get('nom')?.value,
+            prenom_client: this.identificationForm.get('prenom')?.value,
+            tel_client: this.identificationForm.get('tel')?.value,
+            date_naissance_client: this.identificationForm.get('date_naissance')?.value,
+            nom_rue_client: this.identificationForm.get('nom_rue')?.value,
+            num_rue_client: this.identificationForm.get('numero_rue')?.value,
+            code_postal_client: this.identificationForm.get('code_postal')?.value,
+            ville_client: this.identificationForm.get('ville')?.value,
+            pays_client: this.identificationForm.get('pays')?.value,
+          };
+
+          await this.authService.register(newUser);
+          console.log('Inscription réussie');
+          this.snackBar.open('Compte créé avec succès.', 'Fermer', {
+            duration: 5000,
+            horizontalPosition: 'center',
+            verticalPosition: 'top',
+          });
+          this.stepper.next();
+        }
+      } catch (error) {
+        console.error('Erreur lors de la connexion ou de l\'inscription :', error);
+        this.snackBar.open('Une erreur est survenue.', 'Fermer', {
           duration: 5000,
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
-        this.stepper.next();
-      } catch (error) {
-        console.error('Erreur lors de la connexion ou de l\'inscription :', error);
       }
     }
-    }
+  }
 
 
 
