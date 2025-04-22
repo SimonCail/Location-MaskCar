@@ -7,12 +7,14 @@ import { ClientService } from '../../services/client.service';
 import { ReservationService } from '../../services/reservation.service';
 import { NgForOf, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-profil',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    RouterLink
   ],
   templateUrl: './profil.component.html',
   styleUrls: ['./profil.component.css']

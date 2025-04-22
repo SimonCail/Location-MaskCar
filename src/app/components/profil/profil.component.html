@@ -28,20 +28,27 @@
 
       <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Facturation</h2>
       <p class="mb-4"><strong>Adresse :</strong> {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
-      <p class="mb-4">{{ facturation?.code_postal_facturations || '' }} {{ facturation?.ville_facturations || '' }}</p>
-      <p class="mb-4">{{ facturation?.pays_facturations || 'Non disponible' }}</p>
+      <p class="mb-4"><strong>Ville : </strong>{{ facturation?.ville_facturations || '' }} {{ facturation?.code_postal_facturations || '' }} </p>
+      <p class="mb-4"><strong>Pays : </strong>{{ facturation?.pays_facturations || 'Non disponible' }}</p>
 
       <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Mes Réservations</h2>
-      <div *ngIf="reservations.length > 0; else noReservations">
-        <ul class="list-disc pl-6">
-          <li *ngFor="let r of reservations; trackBy: r.id" class="mb-2">
+      @if (reservations.length === 0) {
+        <p class="mb-2">Aucune réservation trouvée.</p>
+      }
+      <ul class="list-disc pl-6">
+        @for (r of reservations; track r.id) {
+          <li class="mb-2">
             Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
           </li>
-        </ul>
-      </div>
-      <ng-template #noReservations>
-        <p class="text-[#771020]">Vous n'avez pas de réservation.</p>
-      </ng-template>
+        }
+      </ul>
     </div>
+  </div>
+  <div class="text-center mt-12">
+    <button
+      [routerLink]="['/update-client', client?.id]"
+      class="bg-[#f1b939] text-[#771020] font-bold px-6 py-2 rounded-lg hover:bg-[#fff0c2] transition">
+      Modifier les informations
+    </button>
   </div>
 </section>
