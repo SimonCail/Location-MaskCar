@@ -96,7 +96,7 @@ export class UpdateReservationComponent implements OnInit {
     try {
       await this.reservationService.updateReservation(this.reservationId, this.form.value);
       alert("Reservation modifiée avec succès");
-      this.router.navigate(['/reservations']);
+      this.router.navigate(['/accueil']);
     } catch (error) {
       console.error('Erreur lors de la mise à jour de la réservation', error);
       alert("Erreur lors de la mise à jour de la réservation");
