@@ -66,6 +66,12 @@ export class ClientService {
     return await firstValueFrom(response$);
   }
 
+  async getClientByUserId(id: number): Promise<GetResponseClientById> {
+    const url = `${this.url}/user/${id}`;
+    const response$ = this.httpClient.get<GetResponseClientById>(url, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
+
   async updateClient(id: number, clientData: Partial<GetResponseClientById>): Promise<void> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<void>(url, clientData, this.httpOptions);
