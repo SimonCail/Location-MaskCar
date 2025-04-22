@@ -11,6 +11,7 @@ import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
 import {VoitureService} from '../../../services/voiture.service';
 import {Voiture} from '../../../models/Voiture';
+import {MatSlideToggle} from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-retour-voiture',
@@ -34,6 +35,7 @@ import {Voiture} from '../../../models/Voiture';
     MatButton,
     MatOption,
     MatSelect,
+    MatSlideToggle,
   ],
   templateUrl: './retour.component.html',
   standalone: true,
