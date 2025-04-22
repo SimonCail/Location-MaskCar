@@ -1,27 +1,33 @@
 <mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
-  <mat-step label="Informations de la réservation">
-    @if (reservation) {
-      <div class="bg-white rounded-lg shadow-md p-6 space-y-4 text-[#771020]">
-        <p><strong>Client :</strong> {{ reservation.data.reservation.client.nom_client }} {{ reservation.data.reservation.client.prenom_client }}</p>
-        <p><strong>Numéro de réservation :</strong> {{ reservation.data.reservation.id }}</p>
-        <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location }} → {{ reservation.data.reservation.fin_location }}</p>
-        <p><strong>Véhicule :</strong> {{ reservation.data.reservation.voiture?.marque }} {{ reservation.data.reservation.voiture?.modele }}</p>
-        <strong>Options :</strong>
-        <ul class="list-disc list-inside ml-4 text-[#771020]">
-          @for (option of reservation.data.reservation.liste_location; track option) {
-            <li>{{ option.designation }}</li>
+  <mat-step [stepControl]="vehiculeEtat" label="État du véhicule">
+    <form [formGroup]="vehiculeEtat" class="bg-white p-6 rounded-lg shadow-md space-y-6">
+      <h3 class="text-lg font-medium text-[#771020]">Mise à jour de l'état du véhicule</h3>
+
+      <mat-form-field class="w-full">
+        <mat-label>État du véhicule</mat-label>
+        <mat-select formControlName="etat_vehicule" required>
+          @for(option of getUniqueEtats(voitureSignal()); track option) {
+            <mat-option [value]="option">
+              {{ option }}
+            </mat-option>
           }
-        </ul>
-        <p><strong>Garantie :</strong> {{ reservation.data.reservation.garantie.montant_garantie }}</p>
-      </div>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Remarques supplémentaires</mat-label>
+        <textarea matInput formControlName="remarques" rows="3"></textarea>
+      </mat-form-field>
 
       <div class="flex justify-end mt-4">
         <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">
           Suivant
         </button>
       </div>
-    }
+    </form>
   </mat-step>
+
+
   <mat-step [stepControl]="retourForm" label="Saisie du retour">
     <form [formGroup]="retourForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -78,10 +84,71 @@
         <button mat-stroked-button class="border-[#f1b939] text-[#771020] hover:bg-[#f1b939]/20" matStepperPrevious>
           Précédent
         </button>
+        <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">
+          Suivant
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="avenantForm" label="Avenant">
+    <form [formGroup]="avenantForm" class="bg-white p-6 rounded-lg shadow-md space-y-6">
+      <h3 class="text-lg font-medium text-[#771020]">Souhaitez-vous créer un avenant ?</h3>
+
+      <mat-slide-toggle formControlName="creerAvenant" color="warn">
+        Ajouter un avenant à cette réservation
+      </mat-slide-toggle>
+
+      @if(avenantForm.get('creerAvenant')?.value){
+        <div  class="space-y-4 mt-4">
+          <mat-form-field class="w-full">
+            <mat-label>Détail de la pénalité</mat-label>
+            <input matInput formControlName="detail_penalite_avenant" required />
+          </mat-form-field>
+
+          <mat-form-field class="w-full">
+            <mat-label>Montant à payer</mat-label>
+            <input matInput type="number" formControlName="montant_a_payer_avenant" required />
+          </mat-form-field>
+
+        </div>
+      }
+
+      <div class="flex justify-between pt-4">
+        <button mat-stroked-button class="border-[#f1b939] text-[#771020] hover:bg-[#f1b939]/20" matStepperPrevious>
+          Précédent
+        </button>
+        <button mat-raised-button class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer" (click)="soumettreAvenant()"
+                matStepperNext>
+          Suivant
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+
+
+  <mat-step label="Informations de la réservation">
+    @if (reservation) {
+      <div class="bg-white rounded-lg shadow-md p-6 space-y-4 text-[#771020]">
+        <p><strong>Client :</strong> {{ reservation.data.reservation.client.nom_client }} {{ reservation.data.reservation.client.prenom_client }}</p>
+        <p><strong>Numéro de réservation :</strong> {{ reservation.data.reservation.id }}</p>
+        <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location }} → {{ reservation.data.reservation.fin_location }}</p>
+        <p><strong>Véhicule :</strong> {{ reservation.data.reservation.voiture?.marque }} {{ reservation.data.reservation.voiture?.modele }}</p>
+        <strong>Options :</strong>
+        <ul class="list-disc list-inside ml-4 text-[#771020]">
+          @for (option of reservation.data.reservation.liste_location; track option) {
+            <li>{{ option.designation }}</li>
+          }
+        </ul>
+        <p><strong>Garantie :</strong> {{ reservation.data.reservation.garantie.montant_garantie }}</p>
+      </div>
+
+      <div class="flex justify-end mt-4">
         <button mat-raised-button class="bg-[#771020] text-white hover:bg-[#5e0e1a]" (click)="soumettreRetour()">
           Valider le retour
         </button>
       </div>
-    </form>
+    }
   </mat-step>
 </mat-horizontal-stepper>
