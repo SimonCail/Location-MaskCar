@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {ReservationService} from '../../../services/reservation.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
@@ -9,6 +9,8 @@ import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
+import {VoitureService} from '../../../services/voiture.service';
+import {Voiture} from '../../../models/Voiture';
 
 @Component({
   selector: 'app-retour-voiture',
@@ -65,23 +67,37 @@ export class RetourComponent implements OnInit {
   private fb = inject(FormBuilder);
   private retourService = inject(RetourService);
   private router = inject(Router);
+  protected voitureService = inject(VoitureService);
+
+  voitureSignal = signal<Voiture[]>([]);
+
+  constructor() {
+    this.vehiculeEtat = this.fb.group({
+      etat_vehicule: ['', Validators.required],
+      remarques: ['']
+    });
+
+    this.retourForm = this.fb.group({
+      kilometrage: [''],
+      niveau_essence: [''],
+      etat_interieur: [''],
+      etat_exterieur: [''],
+      commentaire: [''],
+      date_retour: [new Date().toISOString().split('T')[0]]
+    });
+  }
+
 
   reservation!: GetResponseReservationById;
   retourForm!: FormGroup;
+  vehiculeEtat!: FormGroup;
 
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
       this.reservation = res;
 
-      this.retourForm = this.fb.group({
-        kilometrage: [''],
-        niveau_essence: [''],
-        etat_interieur: [''],
-        etat_exterieur: [''],
-        commentaire: [''],
-        date_retour: [new Date().toISOString().split('T')[0]]
-      });
+      this.loadVoiture();
     });
   }
 
@@ -92,4 +108,18 @@ export class RetourComponent implements OnInit {
     alert('Retour enregistré avec succès');
     this.router.navigate(['/listeReservation']);
   }
+
+  async loadVoiture() {
+    const response = await this.voitureService.getVoituresByAgenceId(this.reservation.data.reservation.id);
+    this.voitureSignal.set(response);
+  }
+
+  getUniqueEtats(voitures: Voiture[]): string[] {
+    const etatsSet = new Set<string>();
+    voitures.forEach(voiture => etatsSet.add(voiture.etat));
+    return Array.from(etatsSet);
+  }
+
+
+
 }

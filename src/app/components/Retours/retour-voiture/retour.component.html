@@ -1,4 +1,32 @@
 <mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
+  <mat-step [stepControl]="vehiculeEtat" label="État du véhicule">
+    <form [formGroup]="vehiculeEtat" class="bg-white p-6 rounded-lg shadow-md space-y-6">
+      <h3 class="text-lg font-medium text-[#771020]">Mise à jour de l'état du véhicule</h3>
+
+      <mat-form-field class="w-full">
+        <mat-label>État du véhicule</mat-label>
+        <mat-select formControlName="etat_vehicule" required>
+          @for(option of getUniqueEtats(voitureSignal()); track option) {
+            <mat-option [value]="option">
+              {{ option }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Remarques supplémentaires</mat-label>
+        <textarea matInput formControlName="remarques" rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="flex justify-end mt-4">
+        <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">
+          Suivant
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
   <mat-step label="Informations de la réservation">
     @if (reservation) {
       <div class="bg-white rounded-lg shadow-md p-6 space-y-4 text-[#771020]">
