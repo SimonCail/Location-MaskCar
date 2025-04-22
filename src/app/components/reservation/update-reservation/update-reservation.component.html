@@ -1,16 +1,39 @@
-<section class="p-8 max-w-3xl mx-auto bg-white shadow-md rounded mb-20">
-  <h2 class="text-2xl mb-6 font-bold text-[#771020]">Modifier les informations de la réservation</h2>
-  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-4">
-    <input formControlName="debut_location" placeholder="Date de début" type="date" class="input" />
-    <input formControlName="fin_location" placeholder="Date de fin" type="date" class="input" />
-    <input formControlName="voiture" placeholder="Véhicule" class="input" />
-    <input formControlName="options" placeholder="Options" class="input" />
-    <input formControlName="garantie" placeholder="Garantie" class="input" />
-    <input formControlName="client" placeholder="Client" class="input" />
+<section class="bg-[#ede6ce] px-10 py-16">
+  <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Modifier les informations de la réservation</h1>
+    <p class="text-lg text-[#771020]">Veuillez remplir les champs ci-dessous pour mettre à jour les informations de la réservation.</p>
+  </div>
 
-    <button type="submit" class="col-span-2 bg-[#771020] text-white px-4 py-2 rounded hover:bg-[#550f1a]">
-      Enregistrer
-    </button>
-  </form>
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-6">
+      <div>
+        <label for="debut_location" class="block text-[#771020] font-semibold mb-2">Date de début</label>
+        <input id="debut_location" formControlName="debut_location" type="date" placeholder="Date de début" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="fin_location" class="block text-[#771020] font-semibold mb-2">Date de fin</label>
+        <input id="fin_location" formControlName="fin_location" type="date" placeholder="Date de fin" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="voiture" class="block text-[#771020] font-semibold mb-2">Véhicule</label>
+        <input id="voiture" formControlName="voiture" placeholder="Véhicule" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="options" class="block text-[#771020] font-semibold mb-2">Options</label>
+        <input id="options" formControlName="options" placeholder="Options" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="garantie" class="block text-[#771020] font-semibold mb-2">Garantie</label>
+        <input id="garantie" formControlName="garantie" placeholder="Garantie" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+      <div>
+        <label for="client" class="block text-[#771020] font-semibold mb-2">Client</label>
+        <input id="client" formControlName="client" placeholder="Client" class="input border border-[#771020] rounded-lg px-4 py-2 w-full" />
+      </div>
+
+      <button type="submit" class="col-span-2 bg-[#f1b939] text-[#771020] font-bold px-6 py-2 rounded-lg hover:bg-[#fff0c2] transition">
+        Enregistrer
+      </button>
+    </form>
+  </div>
 </section>
-
