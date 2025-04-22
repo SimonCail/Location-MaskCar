@@ -31,7 +31,7 @@ export class ContactComponent {
       reply_to: this.form.value.email,
       message: this.form.value.message
     };
-
+    // token pour les mails
     emailjs.send(
       'service_mygbnzx',
       'template_u66rhlc',
