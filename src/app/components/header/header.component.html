@@ -17,27 +17,30 @@
       {{ user?.prenom }} {{ user?.nom }}
     </button>
 
-    <mat-menu #userMenu="matMenu">
+    <mat-menu #userMenu="matMenu" class="!bg-[#ede6ce] !border-1 !border-[#771020] !rounded-md transform -translate-x-2">
 
       <!-- Rôle Agent / Admin -->
-      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isAgentOrAdmin">
+      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
         👤 Mon profil
       </button>
-      <button mat-menu-item [routerLink]="'/listeClient'" [hidden]="!isAgentOrAdmin">
+      <button mat-menu-item [routerLink]="'/listeClient'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
         👥 Clients
       </button>
-      <button mat-menu-item [routerLink]="'/listeReservation'" [hidden]="!isAgentOrAdmin">
+      <button mat-menu-item [routerLink]="'/listeReservation'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
         📅 Réservations
       </button>
-      <button mat-menu-item [routerLink]="'/listeAgence'" [hidden]="!isAgentOrAdmin">
+      <button mat-menu-item [routerLink]="'/listeAgence'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
         🚗 Voitures
       </button>
 
       <!-- Rôle Client -->
-      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isClient">
+      <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isClient" class="!text-[#771020]">
         👤 Mon profil
       </button>
-      <button mat-menu-item (click)="logout()">
+      <button mat-menu-item [routerLink]="'/contact'" class="!text-[#771020]">
+        ✉️ Contact
+      </button>
+      <button mat-menu-item (click)="logout()" class="!text-[#771020]">
         🔒 Déconnexion
       </button>
     </mat-menu>

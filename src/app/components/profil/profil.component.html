@@ -1,34 +1,38 @@
 <h2>Mon Profil</h2>
 
 <h3>Informations Utilisateur</h3>
-<p *ngIf="user">Nom : {{ user.nom }}</p>
-<p *ngIf="user">Prénom : {{ user.prenom }}</p>
-<p *ngIf="user">Email : {{ user.email }}</p>
+<p>Nom : {{ user?.nom || 'Non disponible' }}</p>
+<p>Prénom : {{ user?.prenom || 'Non disponible' }}</p>
+<p>Email : {{ user?.email || 'Non disponible' }}</p>
 
-<div *ngIf="isClient">
+<div [class.hidden]="!isClient">
   <h3>Informations Client</h3>
-  <p *ngIf="client">Nom : {{ client.nom_client }}</p>
-  <p *ngIf="client">Prénom : {{ client.prenom_client }}</p>
-  <p *ngIf="client">Email : {{ client.email_client }}</p>
-  <p *ngIf="client">Téléphone : {{ client.tel_client }}</p>
-  <p *ngIf="client">Adresse : {{ client.num_rue_client }} {{ client.nom_rue_client }}, {{ client.code_postal_client }} {{ client.ville_client }}, {{ client.pays_client }}</p>
-  <p *ngIf="client">Date de naissance : {{ client.date_naissance_client }}</p>
+  <p>Nom : {{ client?.nom_client || 'Non disponible' }}</p>
+  <p>Prénom : {{ client?.prenom_client || 'Non disponible' }}</p>
+  <p>Email : {{ client?.email_client || 'Non disponible' }}</p>
+  <p>Téléphone : {{ client?.tel_client || 'Non disponible' }}</p>
+  <p>Adresse : {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
+    {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
+    {{ client?.pays_client || 'Non disponible' }}</p>
+  <p>Date de naissance : {{ client?.date_naissance_client || 'Non disponible' }}</p>
 
   <h3>Informations Permis</h3>
-  <p *ngIf="permis">Numéro : {{ permis.num_permis_client }}</p>
-  <p *ngIf="permis">Date : {{ permis.date_permis_client }}</p>
-  <p *ngIf="permis">Pays : {{ permis.pays_permis_client }}</p>
+  <p>Numéro : {{ permis?.num_permis_client || 'Non disponible' }}</p>
+  <p>Date : {{ permis?.date_permis_client || 'Non disponible' }}</p>
+  <p>Pays : {{ permis?.pays_permis_client || 'Non disponible' }}</p>
 
   <h3>Facturation</h3>
-  <p *ngIf="facturation">Adresse : {{ facturation.num_rue_facturations }} {{ facturation.nom_rue_facturations }}</p>
-  <p *ngIf="facturation">{{ facturation.code_postal_facturations }} {{ facturation.ville_facturations }}</p>
-  <p *ngIf="facturation">{{ facturation.pays_facturations }}</p>
-
+  <p>Adresse : {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
+  <p>{{ facturation?.code_postal_facturations || '' }} {{ facturation?.ville_facturations || '' }}</p>
+  <p>{{ facturation?.pays_facturations || 'Non disponible' }}</p>
 
   <h3>Mes Réservations</h3>
   <ul>
-    <li *ngFor="let r of reservations">
-      Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
-    </li>
+    @for (r of reservations; track r.id) {
+      <li>
+        Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
+      </li>
+    }
   </ul>
+
 </div>
