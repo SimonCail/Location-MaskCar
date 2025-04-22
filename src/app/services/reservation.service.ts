@@ -63,7 +63,7 @@ export class ReservationService {
     return await firstValueFrom(response$);
   }
   async getReservationsByClientId(clientId: number): Promise<{ data: { reservations: any[] } }> {
-    const url = `http://localhost:8000/api/clients/${clientId}/reservations`;
+    const url = `http://localhost:8000/api/reservations/client/${clientId}`;
     const response$ = this.httpClient.get<{ data: { reservations: any[] } }>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
