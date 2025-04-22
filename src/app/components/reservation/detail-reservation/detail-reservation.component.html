@@ -21,14 +21,13 @@
 
 
   <div class="mt-8 rounded-xl bg-white shadow-md border border-[#771020] p-6">
-    <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
-    <ul *ngIf="reservation?.liste_location?.length">
-      <li *ngFor="let location of reservation.liste_location">
-        {{ location.designation }} – {{ location.montant }}
-      </li>
-    </ul>
-
-  </div>
+  <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
+  <ul *ngIf="reservation?.liste_location?.length" class="list-disc ml-5">
+    <li *ngFor="let location of options">
+      {{ location.id }} - {{ location.nom_option }} - {{ location.montant_option | currency:'EUR' }}
+    </li>
+  </ul>
+</div>
 
   <div class="mt-8 text-center">
     <button [routerLink]="'/listeReservations'" class="px-6 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">

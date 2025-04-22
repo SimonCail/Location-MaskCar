@@ -6,6 +6,8 @@ import {Reservation} from '../../../models/Reservation';
 import {CommonModule, CurrencyPipe, DatePipe} from '@angular/common';
 import {Client} from '../../../models/Client';
 import {ClientService} from '../../../services/client.service';
+import {Options} from '../../../models/Options';
+import {OptionService} from '../../../services/option.service';
 
 @Component({
   selector: 'app-detail-reservation',
@@ -22,6 +24,7 @@ import {ClientService} from '../../../services/client.service';
 export class DetailReservationComponent implements OnInit{
 
   private reservationService = inject(ReservationService);
+  private optionService = inject(OptionService);
   private clientService = inject(ClientService);
   private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
@@ -31,6 +34,8 @@ export class DetailReservationComponent implements OnInit{
   client!: Client | null;
 
   reservationId!: number;
+
+  options : Options[] = [];
 
   constructor() { }
 
@@ -49,7 +54,15 @@ export class DetailReservationComponent implements OnInit{
     try {
       const res$ = await this.reservationService.getReservationById(this.reservationId);
       this.reservation = res$.data.reservation;
+      for (let i = 0; i < this.reservation.liste_location.length; i++) {
+        let response = await this.optionService.getOptionById(this.reservation.liste_location[i].id);
+        console.log("response", response);
+        console.log("option respo", response.data);
+        this.options.push(response.data);
+        console.log("option DZDZDQZDZQDZQDZQDZQ", this.options[i]);
+      }
       console.log("reservation", this.reservation);
+      console.log("options", this.options);
     }catch (error) {
       console.error('Erreur lors de la récupération des détails de la réservation', error);
     }
