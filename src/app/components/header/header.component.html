@@ -17,7 +17,7 @@
       {{ user?.prenom }} {{ user?.nom }}
     </button>
 
-    <mat-menu #userMenu="matMenu" class="!bg-[#ede6ce] !border-1 !border-[#771020] !rounded-md transform -translate-x-2">
+    <mat-menu #userMenu="matMenu" class="!bg-[#ede6ce] !border-1 !border-[#771020] !rounded-md">
 
       <!-- Rôle Agent / Admin -->
       <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
