@@ -11,7 +11,5 @@
 .mat-menu-item:hover {
   background-color: #f5e9d7 !important;
 }
-.mat-menu-panel {
-  transform: translateX(-10px) !important;
-}
+
 
