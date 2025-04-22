@@ -38,17 +38,25 @@
       <ul class="list-disc pl-6">
         @for (r of reservations; track r.id) {
           <li class="mb-2">
-            Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
+            Réservation n°{{ r.id }} - {{ r.debut_location | date:'dd-MM-yyyy'}} - {{ r.fin_location | date:'dd-MM-yyyy'}}
+            <button [routerLink]="['/listeReservation/', r.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+              Détails
+            </button>
+            <button [routerLink]="['/update-reservation/', r.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+              Modifier
+            </button>
           </li>
         }
       </ul>
     </div>
   </div>
-  <div class="text-center mt-12">
-    <button
-      [routerLink]="['/update-client', client?.id]"
-      class="bg-[#f1b939] text-[#771020] font-bold px-6 py-2 rounded-lg hover:bg-[#fff0c2] transition">
-      Modifier les informations
-    </button>
+  <div [hidden]="!isClient" class="text-center mt-12">
+    <div class="text-center mt-12">
+      <button
+        [routerLink]="['/update-client', client?.id]"
+        class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+        Modifier les informations
+      </button>
+    </div>
   </div>
 </section>

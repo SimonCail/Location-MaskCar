@@ -1,6 +1,6 @@
 <section class="bg-[#ede6ce] px-10 py-16">
   <div class="mx-auto mb-12 max-w-2xl text-center">
-    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Détail de la réservation</h1>
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Détails de la réservation</h1>
     <p class="text-lg text-[#771020]">Voici les informations détaillées de la réservation sélectionnée.</p>
   </div>
 
@@ -21,17 +21,16 @@
 
 
   <div class="mt-8 rounded-xl bg-white shadow-md border border-[#771020] p-6">
-    <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
-    <ul *ngIf="reservation?.liste_location?.length">
-      <li *ngFor="let location of reservation.liste_location">
-        {{ location.designation }} – {{ location.montant }}
-      </li>
-    </ul>
-
-  </div>
+  <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
+  <ul *ngIf="reservation?.liste_location?.length" class="list-disc ml-5">
+    <li *ngFor="let location of options">
+      {{ location.id }} - {{ location.nom_option }} - {{ location.montant_option | currency:'EUR' }}
+    </li>
+  </ul>
+</div>
 
   <div class="mt-8 text-center">
-    <button [routerLink]="'/listeReservations'" class="px-6 py-2 bg-[#f1b939] text-[#771020] font-bold rounded-lg hover:bg-[#fff0c2] transition">
+    <button [routerLink]="'/listeReservations'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
       Retour à la liste des réservations
     </button>
   </div>

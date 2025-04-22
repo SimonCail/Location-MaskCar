@@ -1,7 +1,7 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {firstValueFrom} from 'rxjs';
-import {GetResponseOptions} from '../models/Options';
+import {GetResponseOptions, GetResponseOptionsById} from '../models/Options';
 
 @Injectable({
   providedIn: 'root'
@@ -24,5 +24,10 @@ export class OptionService {
         return response;
     }
 
-
+    async getOptionById(id: number): Promise<GetResponseOptionsById> {
+        const options$ = this.httpClient.get<GetResponseOptionsById>(`${this.url}/${id}`, this.httpOptions);
+        const response = await firstValueFrom(options$);
+        console.log(response);
+        return response;
+    }
 }

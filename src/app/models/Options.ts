@@ -9,3 +9,8 @@ export type Options = {
 export type GetResponseOptions = {
   data: Options[];
 }
+
+
+export type GetResponseOptionsById = {
+  data: Options;
+}
