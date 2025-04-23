@@ -99,6 +99,7 @@ export class CreationReservationComponent implements OnInit {
   categorie = signal<Categorie[]>([]);
   isNewFacturation = true;
 
+
   ngOnInit(): void {
     this.loadAgence();
     this.loadGarantie();
@@ -128,19 +129,34 @@ export class CreationReservationComponent implements OnInit {
       options: [null],
     });
 
-    this.identificationForm = new FormGroup({
-      nom: new FormControl('', Validators.required),
-      prenom: new FormControl('', Validators.required),
-      tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      code_postal: new FormControl('', Validators.required),
-      ville: new FormControl('', Validators.required),
-      pays: new FormControl('', [Validators.required, this.validCountry]),
-      nom_rue: new FormControl('', Validators.required),
-      numero_rue: new FormControl('', Validators.required),
-      date_naissance: new FormControl('', Validators.required),
-      email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
-      password: new FormControl('', [Validators.required, this.securePasswordValidator]),
-    });
+    if(this.authService.isLoggedIn()) {
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+      });
+    }else{
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+        password: new FormControl('', [Validators.required, this.securePasswordValidator]),
+      });
+    }
 
     this.facturationForm = new FormGroup({
       numero_rue: new FormControl('', Validators.required),
@@ -408,13 +424,8 @@ export class CreationReservationComponent implements OnInit {
       message: 'Réservation créée avec succès',
     };
 
-    console.log('agenceFrom : ', this.agenceForm.invalid);
-    console.log('datesForm : ', this.datesForm.invalid);
-    console.log('categorieForm : ', this.categorieForm.invalid);
-    console.log('garantieForm : ', this.garantieForm.invalid);
-    console.log('optionsForm : ', this.optionsForm.invalid);
     console.log('identificationForm : ', this.identificationForm.invalid);
-    console.log('facturationForm : ', this.facturationForm.invalid);
+    console.log('identificationForm : ', this.identificationForm.value);
 
     if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
       console.log("pbm");
