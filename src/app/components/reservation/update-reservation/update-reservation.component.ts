@@ -14,6 +14,7 @@ import {CategorieService} from '../../../services/categorie.service';
 import {AgenceService} from '../../../services/agence.service';
 import {GarantieService} from '../../../services/garantie.service';
 import {OptionService} from '../../../services/option.service';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-update-reservation',
@@ -22,7 +23,8 @@ import {OptionService} from '../../../services/option.service';
     MatOption,
     MatSelect,
     MatFormField,
-    MatLabel
+    MatLabel,
+    NgIf
   ],
   templateUrl: './update-reservation.component.html',
   standalone: true,
@@ -52,7 +54,7 @@ export class UpdateReservationComponent implements OnInit {
   /**
    * Attribut pour le formulaire de réservation
    */
-  form!: FormGroup;
+  form: FormGroup = this.fb.group({ });
   /**
    * Attribut qui correspond à l'id de la réservation
    */
@@ -61,6 +63,10 @@ export class UpdateReservationComponent implements OnInit {
    * Attribut qui correspond aux données de la réservation
    */
   reservationData!: Reservation;
+  /**
+   * Attribut qui permet de savoir si le formulaire est chargé
+   */
+  isLoaded = false;
 
   /**
    * Service de l'agence qui permet de récupérer les données des agences
@@ -117,23 +123,28 @@ export class UpdateReservationComponent implements OnInit {
       this.reservationData = (await this.reservationService.getReservationById(this.reservationId)).data.reservation;
       console.log("Reservation recuperer", this.reservationData);
 
-      const formatDate = (dateInput: string | Date): string => {
-        const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
-        return date.toISOString().split('T')[0];
-      };
-
       this.form = this.fb.group({
-        debut_location: [formatDate(this.reservationData.debut_location), Validators.required],
-        fin_location: [formatDate(this.reservationData.fin_location), Validators.required],
-        agence: [this.reservationData.agence.nom_agence, Validators.required],
-        options: [this.reservationData.liste_location.map(options => options.designation), Validators.required],
-        garantie: [this.reservationData.garantie?.montant_garantie, Validators.required],
-        categorie: [this.reservationData.voiture?.categorie, Validators.required],
+        debut_location: [this.formatDate(this.reservationData.debut_location), Validators.required],
+        fin_location: [this.formatDate(this.reservationData.fin_location), Validators.required],
+        agence: [this.agence().find(a => a.id === this.reservationData.agence.id), Validators.required],
+        options: [this.reservationData.liste_location.map(opt => this.options().find(o => o.id === opt.id)), Validators.required],
+        garantie: [this.garantie().find(g => g.id === this.reservationData.garantie.id), Validators.required],
+        categorie: [this.categorie().find(c => c.id === this.reservationData.categorie.id), Validators.required],
       });
+
+
+      this.isLoaded = true;
     } catch (error) {
       console.error('Erreur lors du chargement de la réservation', error);
     }
   }
+
+  formatDate(date: any): string {
+    if (!date) return '';
+    const d = new Date(date);
+    return d.toISOString().slice(0, 10);
+  }
+
 
   /**
    * Méthode qui permet de soumettre le formulaire de réservation
@@ -143,8 +154,27 @@ export class UpdateReservationComponent implements OnInit {
     if(this.form.invalid) return;
     try {
       console.log("Formulaire soumis", this.form.value);
-      await this.reservationService.updateReservation(this.reservationId, this.form.value);
-      alert("Reservation modifiée avec succès");
+      const formData = {
+        id: this.reservationId,
+        liste_location: this.form.value.options.map((option: { id: number }) => ({
+          id: option.id
+        })),
+        debut_location: this.form.value.debut_location,
+        fin_location: this.form.value.fin_location,
+        etat_location: this.reservationData.etat_location,
+        prix_location: this.reservationData.prix_location,
+        client: this.reservationData.client,
+        voiture: this.reservationData.voiture,
+        retrait: this.reservationData.retrait,
+        garantie: this.form.value.garantie.id,
+        avenant: this.reservationData.avenant,
+        categorie: this.form.value.categorie.id,
+        agence: this.form.value.agence.id,
+        created_at: this.reservationData.created_at,
+        updated_at: this.reservationData.updated_at
+      }
+
+      await this.reservationService.updateReservation(this.reservationId, formData);
       this.router.navigate(['/accueil']);
     } catch (error) {
       console.error('Erreur lors de la mise à jour de la réservation', error);
