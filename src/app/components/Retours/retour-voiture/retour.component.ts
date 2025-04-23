@@ -43,7 +43,10 @@ import {AvenantService} from '../../../services/avenant.service';
   styleUrl: './retour.component.css'
 })
 export class RetourComponent implements OnInit {
-
+  /**
+   * Attribut niveau_essence_values qui contient les valeurs possibles pour le niveau d'essence
+   * @protected
+   */
   protected readonly niveau_essence_values = [
     { value: 'Vide', viewValue: 'Vide' },
     { value: '1/4 plein', viewValue: '1/4 plein' },
@@ -51,30 +54,68 @@ export class RetourComponent implements OnInit {
     { value: '3/4 plein', viewValue: '3/4 plein' },
     { value: 'Plein', viewValue: 'Plein' }
   ];
-
+  /**
+   * Attribut etat_interieur_values qui contient les valeurs possibles pour l'état intérieur
+   * @protected
+   */
   protected readonly etat_interieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
-
+  /**
+   * Attribut etat_exterieur_values qui contient les valeurs possibles pour l'état extérieur
+   * @protected
+   */
   protected readonly etat_exterieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
-
+  /**
+   * Route qui permet de récupérer les paramètres de la route
+   * @private
+   */
   // services
   private route = inject(ActivatedRoute);
+  /**
+   * Service de gestion des réservations qui permet de récupérer les données des réservations
+   * @private
+   */
   private reservationService = inject(ReservationService);
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   private fb = inject(FormBuilder);
+  /**
+   * Service de retour qui permet de gérer les retours de voitures
+   * @private
+   */
   private retourService = inject(RetourService);
+  /**
+   * Router qui permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   private router = inject(Router);
+  /**
+   * Service de gestion des voitures qui permet de récupérer les données des voitures
+   * @private
+   */
   protected voitureService = inject(VoitureService);
+  /**
+   * Service de gestion des avenants qui permet de récupérer les données des avenants
+   * @private
+   */
   protected avenantService = inject(AvenantService);
-
+  /**
+   * Signal qui contient les voitures
+   */
   voitureSignal = signal<Voiture[]>([]);
 
+  /**
+   * Constructeur de la classe RetourComponent
+   */
   constructor() {
     this.vehiculeEtat = this.fb.group({
       etat_vehicule: ['', Validators.required],
@@ -103,6 +144,9 @@ export class RetourComponent implements OnInit {
   vehiculeEtat!: FormGroup;
   avenantForm!: FormGroup;
 
+  /**
+   * Méthode qui est appelée lors de l'initialisation du composant
+   */
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
@@ -112,6 +156,10 @@ export class RetourComponent implements OnInit {
     });
   }
 
+  /**
+   * Méthode qui permet de soumettre le formulaire de retour
+   * Cette méthode fait appel au service de retour pour enregistrer le retour de la voiture
+   */
   async soumettreRetour() {
     const data = this.retourForm.value;
 
@@ -120,17 +168,27 @@ export class RetourComponent implements OnInit {
     this.router.navigate(['/listeReservation']);
   }
 
+  /**
+   * Méthode qui permet de charger les voitures
+   */
   async loadVoiture() {
     const response = await this.voitureService.getVoituresByAgenceId(this.reservation.data.reservation.id);
     this.voitureSignal.set(response);
   }
 
+  /**
+   * Methode getUniqueEtats qui permet de récupérer les états uniques des voitures
+   * @param voitures
+   */
   getUniqueEtats(voitures: Voiture[]): string[] {
     const etatsSet = new Set<string>();
     voitures.forEach(voiture => etatsSet.add(voiture.etat));
     return Array.from(etatsSet);
   }
 
+  /**
+   * Méthode qui permet de soumettre le formulaire d'avenant
+   */
   async soumettreAvenant(){
     const data = this.avenantForm.value;
     const idReservation = this.reservation.data.reservation.id;
