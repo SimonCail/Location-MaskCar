@@ -14,7 +14,7 @@ import {MatSelect} from '@angular/material/select';
 import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {AgenceService} from '../../../services/agence.service';
 import {Agence, GetResponseAgence} from '../../../models/Agence';
-import {MatButton, MatIconButton} from '@angular/material/button';
+import {MatButton} from '@angular/material/button';
 import {
   MatDatepicker,
   MatDatepickerInput,
@@ -39,7 +39,6 @@ import {ClientService} from '../../../services/client.service';
 import * as countries from 'i18n-iso-countries';
 import * as frLocale from 'i18n-iso-countries/langs/fr.json';
 import {MatIcon} from '@angular/material/icon';
-import {NgIf} from '@angular/common';
 
 
 
@@ -100,6 +99,7 @@ export class CreationReservationComponent implements OnInit {
   categorie = signal<Categorie[]>([]);
   isNewFacturation = true;
 
+
   ngOnInit(): void {
     this.loadAgence();
     this.loadGarantie();
@@ -129,19 +129,34 @@ export class CreationReservationComponent implements OnInit {
       options: [null],
     });
 
-    this.identificationForm = new FormGroup({
-      nom: new FormControl('', Validators.required),
-      prenom: new FormControl('', Validators.required),
-      tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
-      code_postal: new FormControl('', Validators.required),
-      ville: new FormControl('', Validators.required),
-      pays: new FormControl('', [Validators.required, this.validCountry]),
-      nom_rue: new FormControl('', Validators.required),
-      numero_rue: new FormControl('', Validators.required),
-      date_naissance: new FormControl('', Validators.required),
-      email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
-      password: new FormControl('', [Validators.required, this.securePasswordValidator]),
-    });
+    if(this.authService.isLoggedIn()) {
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+      });
+    }else{
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+        password: new FormControl('', [Validators.required, this.securePasswordValidator]),
+      });
+    }
 
     this.facturationForm = new FormGroup({
       numero_rue: new FormControl('', Validators.required),
@@ -236,7 +251,6 @@ export class CreationReservationComponent implements OnInit {
             numero_rue: client.data.client.num_rue_client,
             date_naissance: client.data.client.date_naissance_client,
             email: client.data.client.email_client,
-            password: '',
           });
         }
       } catch (error) {
@@ -368,18 +382,19 @@ export class CreationReservationComponent implements OnInit {
 
 
     async onSubmit() {
-    const repToken = (await this.authService.me());
-    const userTokenCo = repToken;
-    console.log("Token : ", userTokenCo);
-    console.log(await this.authService.me());
+      const repToken = (await this.authService.me());
+      const userTokenCo = repToken;
+      console.log("Token : ", userTokenCo);
+      console.log(await this.authService.me());
 
-    const userCo = this.authService.getCurrentUserId();
-    console.log("USerid : ", userCo);
-    const rep = await this.authService.getClientByUserID(userCo);
-    const clientCo = rep;
+      const userCo = this.authService.getCurrentUserId();
+      console.log("USerid : ", userCo);
+      const rep = await this.authService.getClientByUserID(userCo);
+      const clientCo = rep;
+      console.log("Client : ", clientCo);
 
-    console.log('Formulaire de dates :', this.datesForm.value);
-    console.log('Options sélectionnées :', this.optionsForm.value.options);
+      console.log('Formulaire de dates :', this.datesForm.value);
+      console.log('Options sélectionnées :', this.optionsForm.value.options);
 
     // Find id
 
@@ -407,22 +422,6 @@ export class CreationReservationComponent implements OnInit {
       message: 'Réservation créée avec succès',
     };
 
-      this.markFormGroupTouched(this.identificationForm);
-      console.log('Valeur du mot de passe :', this.identificationForm.get('password')?.value);
-      if (this.identificationForm.invalid) {
-        console.error('Formulaire d\'identification invalide');
-        Object.keys(this.identificationForm.controls).forEach(key => {
-          const control = this.identificationForm.get(key);
-          if (control && control.invalid) {
-            console.log(`Champ invalide : ${key}`, control.errors);
-          }
-        });
-        return;
-      }
-
-      // Logique de soumission si le formulaire est valide
-      console.log('Formulaire valide, soumission en cours...');
-
     if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
       return;
     }
@@ -435,7 +434,7 @@ export class CreationReservationComponent implements OnInit {
       console.log('Réservation créée avec succès :', response)
       this.router.navigate(['/accueil']).then(() => {
         this.snackBar.open('Réservation créée avec succès', 'Fermer', {
-          duration: 3000,
+          duration: 5000,
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
