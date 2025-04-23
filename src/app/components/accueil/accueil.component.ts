@@ -66,7 +66,7 @@ export class AccueilComponent implements OnInit {
   startAutoSlide(): void {
     this.intervalId = setInterval(() => {
       this.next();
-    }, 10000); // Défilement toutes les 3 secondes
+    }, 5000); // Défilement toutes les 5 secondes
   }
 
   // Arrêter l'auto-défilement si nécessaire (par exemple lors d'un changement de page ou une autre interaction)
