@@ -13,10 +13,24 @@ import {VoitureService} from '../../../services/voiture.service';
   styleUrl: './liste-voitures.component.css'
 })
 export class ListeVoituresComponent implements OnInit {
+  /**
+   * Signal pour stocker les voitures
+   */
   voitures = signal<Voiture[]>([]);
+  /**
+   * Service de voitures qui permet de récupérer les données des voitures
+   * @private
+   */
   private voitureService = inject(VoitureService);
+  /**
+   * Route qui permet de récupérer les paramètres de la route
+   * @private
+   */
   private route = inject(ActivatedRoute);
 
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   */
   ngOnInit(): void {
     const agenceId = this.route.snapshot.paramMap.get('id');
     if (agenceId) {
@@ -24,6 +38,10 @@ export class ListeVoituresComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les voitures d'une agence
+   * @param agenceId
+   */
   async loadVoitures(agenceId: number): Promise<void> {
     try {
       const result = await this.voitureService.getVoituresByAgenceId(agenceId);
