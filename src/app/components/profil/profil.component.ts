@@ -22,19 +22,48 @@ import {Reservation} from '../../models/Reservation';
   styleUrls: ['./profil.component.css']
 })
 export class ProfilComponent implements OnInit {
+  /**
+   * Attributs pour le profil de l'utilisateur
+   */
   user: any;
+  /**
+   * Attributs pour le client
+   */
   client?: Client;
+  /**
+   * Attributs pour le permis
+   */
   permis?: Permis;
+  /**
+   * Attributs pour la facturation
+   */
   facturation?: Facturation;
+  /**
+   * Attributs pour les réservations
+   */
   reservations: Reservation[] = [];
+  /**
+   * Attribut pour savoir si l'utilisateur est un client
+   */
   isClient: boolean = false;
 
+  /**
+   * Constructeur du composant Profil
+   * @param authService
+   * @param clientService
+   * @param reservationService
+   */
   constructor(
     private authService: AuthService,
     private clientService: ClientService,
     private reservationService: ReservationService
   ) {}
 
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   * Elle permet de récupérer les données de l'utilisateur connecté et de charger les informations spécifiques au client
+   * @returns void
+   */
   async ngOnInit() {
     try {
       // On récupère l'utilisateur via la méthode `me`
@@ -63,8 +92,6 @@ export class ProfilComponent implements OnInit {
 
       } else if (this.user?.role === 'admin') {
         console.log('C\'est un admin !');
-        // Gère le cas où l'utilisateur est un admin
-        // Par exemple, afficher des informations d'admin ou autre logique spécifique
       }
     } catch (error) {
       console.error('Erreur lors du chargement du profil :', error);
