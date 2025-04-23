@@ -13,6 +13,8 @@ import {VoitureService} from '../../../services/voiture.service';
 import {Voiture} from '../../../models/Voiture';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {AvenantService} from '../../../services/avenant.service';
+import {Options} from '../../../models/Options';
+import {OptionService} from '../../../services/option.service';
 
 @Component({
   selector: 'app-retour-voiture',
@@ -94,6 +96,11 @@ export class RetourComponent implements OnInit {
    */
   private retourService = inject(RetourService);
   /**
+   * Service de gestion des options qui permet de récupérer les données des options
+   * @private
+   */
+  private optionService = inject(OptionService);
+  /**
    * Router qui permet de naviguer entre les différentes pages de l'application
    * @private
    */
@@ -143,6 +150,8 @@ export class RetourComponent implements OnInit {
   retourForm!: FormGroup;
   vehiculeEtat!: FormGroup;
   avenantForm!: FormGroup;
+  options: Options[] = [];
+
 
   /**
    * Méthode qui est appelée lors de l'initialisation du composant
@@ -153,6 +162,7 @@ export class RetourComponent implements OnInit {
       this.reservation = res;
 
       this.loadVoiture();
+      this.loadOptions();
     });
   }
 
@@ -162,9 +172,9 @@ export class RetourComponent implements OnInit {
    */
   async soumettreRetour() {
     const data = this.retourForm.value;
-
+    const idReservation = this.route.snapshot.params['id'];
+    await this.updateVoiture(idReservation);
     await this.retourService.createRetour(this.reservation.data.reservation.id, data);
-    alert('Retour enregistré avec succès');
     this.router.navigate(['/listeReservation']);
   }
 
@@ -200,5 +210,39 @@ export class RetourComponent implements OnInit {
       console.log("Pas d'avenant");
     }
 
+  }
+
+  async updateVoiture(idReservation: number) {
+    const reservation = await this.reservationService.getReservationById(idReservation);
+    if (reservation.data.reservation.voiture) {
+      const voitureId = reservation.data.reservation.voiture.id;
+      const voiture = await this.voitureService.getVoitureById(voitureId);
+      const etat = this.vehiculeEtat.value.etat_vehicule;
+      const kilometrage = this.retourForm.value.kilometrage;
+
+      const formData = {
+        id: voitureId,
+        immatriculation: voiture.data.immatriculation,
+        marque: voiture.data.marque,
+        modele: voiture.data.modele,
+        kilometrage: kilometrage,
+        etat: etat,
+        image: voiture.data.image,
+        prix_jour: voiture.data.prix_jour,
+        agence: voiture.data.agence,
+        categorie: voiture.data.categorie,
+        created_at: voiture.data.created_at,
+        updated_at: voiture.data.updated_at
+      }
+      await this.voitureService.updateVoiture(voitureId, formData);
+      console.log("Voiture mise à jour avec succès");
+    }
+  }
+
+  async loadOptions() {
+    for (let i = 0; i < this.reservation.data.reservation.liste_location.length; i++) {
+      let response = await this.optionService.getOptionById(this.reservation.data.reservation.liste_location[i].id);
+      this.options.push(response.data);
+    }
   }
 }

@@ -16,6 +16,8 @@ import {VoitureService} from "../../../services/voiture.service";
 import {GetResponseVoiture, Voiture} from "../../../models/Voiture";
 import {MatCard, MatCardContent, MatCardHeader, MatCardModule} from "@angular/material/card";
 import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/progress-spinner";
+import {Options} from '../../../models/Options';
+import {OptionService} from '../../../services/option.service';
 
 @Component({
   selector: 'app-retrait-voiture',
@@ -117,6 +119,7 @@ export class RetraitVoitureComponent implements OnInit{
   private retraitService = inject(RetraitService);
   private router = inject(Router);
   private voitureService = inject(VoitureService);
+  private optionService = inject(OptionService);
 
 
 
@@ -125,16 +128,20 @@ export class RetraitVoitureComponent implements OnInit{
   selectionForm!: FormGroup;
   voituresDisponibles!: GetResponseVoiture;
   voitureSelectionnee?: Voiture;
+  options: Options[] = [];
 
   /**
    * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
    * Cette methode fait appel au service de réservation pour récupérer la réservation
    */
   ngOnInit() {
+
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
       console.log('Réservation récupérée :', res);
       this.reservation = res;
+
+      this.loadOptions();
 
       const agenceId = this.reservation.data.reservation.agence.id;
 
@@ -163,6 +170,8 @@ export class RetraitVoitureComponent implements OnInit{
         date_retrait: [new Date().toISOString().split('T')[0], Validators.required]
       });
     });
+
+
   }
 
   /**
@@ -173,8 +182,9 @@ export class RetraitVoitureComponent implements OnInit{
     data.voiture_id = this.voitureSelectionnee?.id;
 
 
+
     await this.retraitService.createRetrait(this.reservation.data.reservation.id, data);
-    alert("Retrait enregistré !");
+    //alert("Retrait enregistré !");
     this.router.navigate(['/listeReservation']);
   }
 
@@ -185,5 +195,13 @@ export class RetraitVoitureComponent implements OnInit{
   selectionnerVoiture(voiture: Voiture) {
     this.voitureSelectionnee = voiture;
     console.log("Voiture sélectionnée :", this.voitureSelectionnee);
+  }
+
+
+  async loadOptions() {
+    for (let i = 0; i < this.reservation.data.reservation.liste_location.length; i++) {
+      let response = await this.optionService.getOptionById(this.reservation.data.reservation.liste_location[i].id);
+      this.options.push(response.data);
+    }
   }
 }
