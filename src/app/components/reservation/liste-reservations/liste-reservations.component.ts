@@ -21,15 +21,33 @@ import {MatIcon} from '@angular/material/icon';
   styleUrl: './liste-reservations.component.css'
 })
 export class ListeReservationsComponent implements OnInit{
-
+  /**
+   * Service de gestion des réservations qui permet de récupérer les données des réservations
+   * @protected
+   */
   protected authService = inject(AuthService);
 
-
+  /**
+   * Signal pour stocker les réservations
+   */
   reservations = signal<Reservation[]>([]);
+  /**
+   * Service de gestion des réservations qui permet de récupérer les données des réservations
+   * @private
+   */
   private reservationService: ReservationService = inject(ReservationService);
+  /**
+   * Signal pour stocker les réservations filtrées
+   */
   filteredReservations = signal<Reservation[]>([]);
+  /**
+   * Attribut pour le terme de recherche
+   */
   searchTerm: string = '';
-
+  /**
+   * Attribut pour le filtre de recherche qui prend en compte le client, la voiture et la date
+   * @protected
+   */
   filters = {
      client_id: '',
      voiture_id: '',
@@ -41,11 +59,17 @@ export class ListeReservationsComponent implements OnInit{
 
   constructor() { }
 
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   */
   ngOnInit(): void {
     this.loadReservations();
     console.log("test", this.reservations());
   }
 
+  /**
+   * Méthode pour charger les réservations
+   */
   async loadReservations(): Promise<void> {
     try {
       const response = await this.reservationService.getReservations(this.filters);
@@ -56,6 +80,9 @@ export class ListeReservationsComponent implements OnInit{
     }
   }
 
+  /**
+   * Méthode pour trier les réservations
+   */
   applyFilter(): void {
     if (!this.searchTerm || this.searchTerm.trim() === '') {
       this.filteredReservations.set(this.reservations());
@@ -81,6 +108,9 @@ export class ListeReservationsComponent implements OnInit{
     this.filteredReservations.set(filtered);
   }
 
+  /**
+   * Méthode pour réinitialiser les filtres
+   */
   resetFilters(): void {
     this.searchTerm = '';
     this.filteredReservations.set(this.reservations());
