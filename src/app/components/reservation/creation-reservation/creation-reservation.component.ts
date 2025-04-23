@@ -223,11 +223,13 @@ export class CreationReservationComponent implements OnInit {
         const userId = this.authService.getCurrentUserId();
         const client = await this.authService.getClientByUserID(userId);
 
+        console.log('Client dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:', client);
+
         if (client && client.data && client.data.client) {
           this.identificationForm.patchValue({
             nom: client.data.client.nom_client,
             prenom: client.data.client.prenom_client,
-            telephone: client.data.client.tel_client,
+            tel: client.data.client.tel_client,
             code_postal: client.data.client.code_postal_client,
             ville: client.data.client.ville_client,
             pays: client.data.client.pays_client,
@@ -366,18 +368,19 @@ export class CreationReservationComponent implements OnInit {
 
 
     async onSubmit() {
-    const repToken = (await this.authService.me());
-    const userTokenCo = repToken;
-    console.log("Token : ", userTokenCo);
-    console.log(await this.authService.me());
+      const repToken = (await this.authService.me());
+      const userTokenCo = repToken;
+      console.log("Token : ", userTokenCo);
+      console.log(await this.authService.me());
 
-    const userCo = this.authService.getCurrentUserId();
-    console.log("USerid : ", userCo);
-    const rep = await this.authService.getClientByUserID(userCo);
-    const clientCo = rep;
+      const userCo = this.authService.getCurrentUserId();
+      console.log("USerid : ", userCo);
+      const rep = await this.authService.getClientByUserID(userCo);
+      const clientCo = rep;
+      console.log("Client : ", clientCo);
 
-    console.log('Formulaire de dates :', this.datesForm.value);
-    console.log('Options sélectionnées :', this.optionsForm.value.options);
+      console.log('Formulaire de dates :', this.datesForm.value);
+      console.log('Options sélectionnées :', this.optionsForm.value.options);
 
     // Find id
 
@@ -405,7 +408,16 @@ export class CreationReservationComponent implements OnInit {
       message: 'Réservation créée avec succès',
     };
 
+    console.log('agenceFrom : ', this.agenceForm.invalid);
+    console.log('datesForm : ', this.datesForm.invalid);
+    console.log('categorieForm : ', this.categorieForm.invalid);
+    console.log('garantieForm : ', this.garantieForm.invalid);
+    console.log('optionsForm : ', this.optionsForm.invalid);
+    console.log('identificationForm : ', this.identificationForm.invalid);
+    console.log('facturationForm : ', this.facturationForm.invalid);
+
     if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
+      console.log("pbm");
       return;
     }
 
