@@ -11,17 +11,42 @@ import {Voiture} from '../../../models/Voiture';
   styleUrl: './detail-voiture.component.css'
 })
 export class DetailVoitureComponent implements OnInit {
+  /**
+   * route permet de récupérer les paramètres de la route
+   * @private
+   */
   private route = inject(ActivatedRoute);
+  /**
+   * Service des voitures qui permet de récupérer les données des voitures
+   * @private
+   */
   private voitureService = inject(VoitureService);
+  /**
+   * router permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   private router = inject(Router);
 
+  /**
+   * Attribut pour la voiture
+   */
   voitureId!: number;
+  /**
+   * Attribut pour les données de la voiture
+   */
   voitureData?: Voiture;
 
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   */
   ngOnInit(): void {
     this.loadVoitureDetails();
   }
 
+  /**
+   * Méthode pour charger les détails de la voiture
+   * @private
+   */
   private async loadVoitureDetails() {
     console.log('Chargement des détails de la voiture...');
     this.voitureId = Number(this.route.snapshot.paramMap.get('id'));
