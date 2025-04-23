@@ -30,27 +30,79 @@ import {OptionService} from '../../../services/option.service';
 })
 export class UpdateReservationComponent implements OnInit {
 
-
+  /**
+   * Service d'authentification qui permet de récupérer les données de l'utilisateur connecté
+   * @private
+   */
   private reservationService = inject(ReservationService);
+  /**
+   * Route qui permet de récupérer les paramètres de la route
+   */
   private route = inject(ActivatedRoute);
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   private fb = inject(FormBuilder);
+  /**
+   * Router qui permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   private router = inject(Router);
-
+  /**
+   * Attribut pour le formulaire de réservation
+   */
   form!: FormGroup;
+  /**
+   * Attribut qui correspond à l'id de la réservation
+   */
   reservationId!: number;
+  /**
+   * Attribut qui correspond aux données de la réservation
+   */
   reservationData!: Reservation;
 
-
+  /**
+   * Service de l'agence qui permet de récupérer les données des agences
+   * @private
+   */
   private agenceService = inject(AgenceService);
+  /**
+   * Service de garantie qui permet de récupérer les données des garanties
+   * @private
+   */
   private garantieService = inject(GarantieService);
+  /**
+   * Service de l'option qui permet de récupérer les données des options
+   * @private
+   */
   private optionService = inject(OptionService);
+  /**
+   * Service des catégories qui permet de récupérer les données des catégories
+   * @private
+   */
   protected categorieService = inject(CategorieService);
-
+  /**
+   * Signal pour les agences
+   */
   agence = signal<Agence[]>([]);
+  /**
+   * Signal pour les garanties
+   */
   garantie = signal<Garantie[]>([]);
+  /**
+   * Signal pour les options
+   */
   options = signal<Options[]>([]);
+  /**
+   * Signal pour les catégories
+   */
   categorie = signal<Categorie[]>([]);
 
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   * Cette méthode est asynchrone et permet de charger les données nécessaires à l'affichage du composant
+   */
   async ngOnInit() {
     this.reservationId = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -83,6 +135,10 @@ export class UpdateReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode qui permet de soumettre le formulaire de réservation
+   * Cette méthode est asynchrone et permet de mettre à jour la réservation
+   */
   async onSubmit() {
     if(this.form.invalid) return;
     try {
@@ -96,6 +152,9 @@ export class UpdateReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode qui permet de charger les catégories
+   */
   async loadCategorie(){
     try {
       const response = await this.categorieService.getCategories();
@@ -106,6 +165,9 @@ export class UpdateReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode qui permet de charger les agences
+   */
   async loadAgence(){
     try {
       const response = await this.agenceService.getAgences();
@@ -116,6 +178,9 @@ export class UpdateReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode qui permet de charger les garanties
+   */
   async loadGarantie(){
     try {
       const response = await this.garantieService.getGarantie();
@@ -126,6 +191,9 @@ export class UpdateReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode qui permet de charger les options
+   */
   async loadOptions(){
     try {
       const response = await this.optionService.getOption();
