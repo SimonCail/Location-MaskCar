@@ -492,10 +492,10 @@ export class CreationReservationComponent implements OnInit {
    * Methode onSubmit qui est appelée lors de la soumission du formulaire
    */
     async onSubmit() {
-      const repToken = (await this.authService.me());
-      const userTokenCo = repToken;
-      console.log("Token : ", userTokenCo);
-      console.log(await this.authService.me());
+    const repToken = (await this.authService.me());
+    const userTokenCo = repToken;
+    console.log("Token : ", userTokenCo);
+    console.log(await this.authService.me());
 
       const userCo = this.authService.getCurrentUserId();
       console.log("USerid : ", userCo);
