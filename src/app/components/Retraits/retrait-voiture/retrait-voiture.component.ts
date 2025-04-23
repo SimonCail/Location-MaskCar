@@ -65,7 +65,10 @@ import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/pr
   styleUrl: './retrait-voiture.component.css'
 })
 export class RetraitVoitureComponent implements OnInit{
-
+  /**
+   * Attribut niveau_essence_values qui contient les valeurs possibles pour le niveau d'essence
+   * @protected
+   */
   protected readonly niveau_essence_values = [
     { value: 'Vide', viewValue: 'Vide' },
     { value: '1/4 plein', viewValue: '1/4 plein' },
@@ -73,20 +76,29 @@ export class RetraitVoitureComponent implements OnInit{
     { value: '3/4 plein', viewValue: '3/4 plein' },
     { value: 'Plein', viewValue: 'Plein' }
   ];
-
+  /**
+   * Attribut etat_interieur_values qui contient les valeurs possibles pour l'état intérieur
+   * @protected
+   */
   protected readonly etat_interieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
-
+  /**
+   * Attribut etat_exterieur_values qui contient les valeurs possibles pour l'état extérieur
+   * @protected
+   */
   protected readonly etat_exterieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
 
-
+  /**
+   * Constructeur de la classe RetraitVoitureComponent
+   * @constructor
+   */
   constructor() {
     this.retraitForm = this.fb.group({
       kilometrage: ['', Validators.required],
@@ -114,7 +126,10 @@ export class RetraitVoitureComponent implements OnInit{
   voituresDisponibles!: GetResponseVoiture;
   voitureSelectionnee?: Voiture;
 
-
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   * Cette methode fait appel au service de réservation pour récupérer la réservation
+   */
   ngOnInit() {
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
@@ -150,7 +165,9 @@ export class RetraitVoitureComponent implements OnInit{
     });
   }
 
-
+  /**
+   * Methode soumettant le formulaire de retrait
+   */
   async soumettreRetrait() {
     const data = this.retraitForm.value;
     data.voiture_id = this.voitureSelectionnee?.id;
@@ -161,6 +178,10 @@ export class RetraitVoitureComponent implements OnInit{
     this.router.navigate(['/listeReservation']);
   }
 
+  /**
+   * Methode pour selectionner une voiture
+   * @param voiture
+   */
   selectionnerVoiture(voiture: Voiture) {
     this.voitureSelectionnee = voiture;
     console.log("Voiture sélectionnée :", this.voitureSelectionnee);
