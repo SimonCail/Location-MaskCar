@@ -14,9 +14,26 @@ import {RouterLink} from '@angular/router';
 })
 export class ListeClientsComponent implements OnInit {
 
+  /**
+   * Signal pour la liste des clients
+   */
   clients = signal<Client[]>([]);
+  /**
+   * Service pour la gestion des clients qui permet de récupérer les données des clients
+   * @private
+   */
   private clientService: ClientService = inject(ClientService);
 
+  /**
+   * Filtres de recherche pour les clients avec les champs suivants :
+   * - nom
+   * - prenom
+   * - email
+   * - telephone
+   * - sort
+   * - order
+   * @private
+   */
   filters = {
     nom: '',
     prenom: '',
@@ -28,10 +45,19 @@ export class ListeClientsComponent implements OnInit {
 
   constructor() {}
 
+  /**
+   * Methode ngOnInit qui est appelée lors de l'initialisation du composant
+   * @returns void
+   */
+
   ngOnInit(): void {
     this.loadClients();
   }
 
+  /**
+   * Methode pour charger les clients
+   * @returns Promise<void>
+   */
   async loadClients(): Promise<void> {
     try {
       const response = await this.clientService.getClients(this.filters);

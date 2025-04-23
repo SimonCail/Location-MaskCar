@@ -62,37 +62,128 @@ import {ClientService} from '../../../services/client.service';
 })
 export class CreationReservationComponent implements OnInit {
 
+  /**
+   * Attribut pour le stepper
+   */
   @ViewChild('stepper') stepper!: MatStepper;
-
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   private fb = inject(FormBuilder);
+  /**
+   * Service de gestion des agences qui permet de récupérer les données des agences
+   * @private
+   */
   private agenceService = inject(AgenceService);
+  /**
+   * Service de gestion des garanties qui permet de récupérer les données des garanties
+   * @private
+   */
   private garantieService = inject(GarantieService);
+  /**
+   * Service de gestion des options qui permet de récupérer les données des options
+   * @private
+   */
   private optionService = inject(OptionService);
+  /**
+   * Service de gestion des factures qui permet de récupérer les données des factures
+   * @private
+   */
   private factureService = inject(FactureService);
+  /**
+   * Service d'authentification qui permet de récupérer les données de l'utilisateur connecté
+   * @private
+   */
   protected authService = inject(AuthService);
+  /**
+   * Service de gestion des réservations qui permet de récupérer les données des réservations
+   * @private
+   */
   protected reservationService = inject(ReservationService);
+  /**
+   * Service de gestion des catégories qui permet de récupérer les données des catégories
+   * @private
+   */
   protected categorieService = inject(CategorieService);
+  /**
+   * Route qui permet de récupérer les paramètres de la route
+   * @private
+   */
   private router = inject(Router);
+  /**
+   * SnackBar qui permet d'afficher des messages de notification
+   * @private
+   */
   private snackBar = inject(MatSnackBar);
+  /**
+   * Service de gestion des clients qui permet de récupérer les données des clients
+   * @private
+   */
   protected clientService = inject(ClientService);
 
+  /**
+   * Formulaire de réservation pour l'agence
+   */
   agenceForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour les dates
+   */
   datesForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour la catégorie
+   */
   categorieForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour la garantie
+   */
   garantieForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour les options
+   */
   optionsForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour l'identification
+   */
   identificationForm!: FormGroup;
+  /**
+   * Formulaire de réservation pour la facturation
+   */
   facturationForm!: FormGroup;
+  /**
+   * Liste des pays
+   */
   countries = ['France', 'Belgique', 'Suisse', 'Canada', 'Espagne' , 'Allemagne', 'Italie', 'Portugal', 'Royaume-Uni' , 'Autriche', 'Pays-Bas', 'Danemark', 'Suède', 'Norvège', 'Finlande', 'Irlande', 'Grèce', 'Pologne', 'République tchèque', 'Hongrie', 'Roumanie', 'Bulgarie', 'Slovénie', 'Slovaquie', 'Croatie', 'Estonie', 'Lettonie', 'Lituanie'];
+  /**
+   * Attribut pour savoir si l'utilisateur est identifié
+   */
   isIdentified = false;
 
-
+  /**
+   * Signal pour les agences
+   */
   agence = signal<Agence[]>([]);
+  /**
+   * Signal pour les garanties
+   */
   garantie = signal<Garantie[]>([]);
+  /**
+   * Signal pour les options
+   */
   options = signal<Options[]>([]);
+  /**
+   * Signal pour les catégories
+   */
   categorie = signal<Categorie[]>([]);
+  /**
+   * Attribut pour savoir si la facturation est nouvelle ou non
+   */
   isNewFacturation = true;
 
+  /**
+   * methode ngOnInit qui est appelée lors de l'initialisation du composant avec les methodes pour charger les agences, les garanties, les options, la facturation, les catégories et l'identification
+   * @returns void
+   */
   ngOnInit(): void {
     this.loadAgence();
     this.loadGarantie();
@@ -147,6 +238,9 @@ export class CreationReservationComponent implements OnInit {
     });
   }
 
+  /**
+   * Méthode pour charger les données de facturation
+   */
   async loadFacturation() {
     try {
       console.log('Loading facturation data...');
@@ -175,6 +269,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les catégories
+   */
   async loadCategorie(){
     try {
       const response = await this.categorieService.getCategories();
@@ -185,6 +282,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les informations d'identification
+   */
   async loadIdentification() {
     if (this.authService.isLoggedIn()) {
       try {
@@ -211,7 +311,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
-
+  /**
+   * Methode onSubmitFacturation qui est appelée lors de la soumission du formulaire de facturation
+   */
   async onSubmitFacturation() {
     try {
       const userId = this.authService.getCurrentUserId();
@@ -238,6 +340,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les agences
+   */
   async loadAgence(){
     try {
       const response = await this.agenceService.getAgences();
@@ -248,6 +353,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les garanties
+   */
   async loadGarantie(){
     try {
       const response = await this.garantieService.getGarantie();
@@ -258,6 +366,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Méthode pour charger les options
+   */
   async loadOptions(){
     try {
       const response = await this.optionService.getOption();
@@ -268,6 +379,9 @@ export class CreationReservationComponent implements OnInit {
     }
   }
 
+  /**
+   * Methode onRegister qui est appelée lors de l'inscription
+   */
   async onRegister() {
     if (this.identificationForm.valid) {
       const email = this.identificationForm.get('email')?.value;
@@ -333,8 +447,10 @@ export class CreationReservationComponent implements OnInit {
   }
 
 
-
-    async onSubmit() {
+  /**
+   * Methode onSubmit qui est appelée lors de la soumission du formulaire
+   */
+  async onSubmit() {
     const repToken = (await this.authService.me());
     const userTokenCo = repToken;
     console.log("Token : ", userTokenCo);

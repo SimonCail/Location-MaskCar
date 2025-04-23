@@ -8,9 +8,20 @@ import {firstValueFrom} from 'rxjs';
   providedIn: 'root'
 })
 export class CategorieService {
-
+  /**
+   * URL de l'API
+   * @private
+   */
   private url = 'http://127.0.0.1:8000/api/categories';
+  /**
+   * Service HttpClient pour faire des requêtes HTTP
+   * @private
+   */
   private httpClient = inject(HttpClient);
+  /**
+   * Attribut httpOptions pour les requêtes HTTP
+   * @private
+   */
   private httpOptions = {
     headers: new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'}),
     params: new HttpParams()
@@ -18,6 +29,10 @@ export class CategorieService {
 
   constructor() { }
 
+  /**
+   * Methode getCategories pour récupérer la liste des catégories
+   * @param filters
+   */
   async getCategories(filters: any = {}): Promise<GetResponseCategorie> {
     this.httpOptions.params = new HttpParams();
 

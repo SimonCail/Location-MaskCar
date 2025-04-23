@@ -10,10 +10,25 @@ import {Facturation} from '../models/Facturation';
   providedIn: 'root'
 })
 export class ClientService {
-
+  /**
+   * URL de l'API
+   * @private
+   */
   private url = 'http://localhost:8000/api/clients';
+  /**
+   * Service HttpClient pour faire des requêtes HTTP
+   * @private
+   */
   private httpClient = inject(HttpClient);
+  /**
+   * Service AuthService pour gérer l'authentification
+   * @private
+   */
   private authService = inject(AuthService);
+  /**
+   * Attribut httpOptions pour les requêtes HTTP
+   * @private
+   */
   private httpOptions = {
     headers: new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'}),
     params: new HttpParams()
@@ -21,6 +36,10 @@ export class ClientService {
 
   constructor() { }
 
+  /**
+   * Methode getClients pour récupérer la liste des clients
+   * @param filters
+   */
   async getClients(filters: any = {}): Promise<GetResponseClient> {
     this.httpOptions.params = new HttpParams();
 
@@ -60,30 +79,51 @@ export class ClientService {
     return response;
   }
 
+  /**
+   * Methode getCLientById pour récupérer un client par son id
+   * @param id
+   */
   async getClientById(id: number): Promise<GetResponseClientById> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.get<GetResponseClientById>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
+  /**
+   * Méthode getClientByUserId pour récupérer un client par son id utilisateur
+   * @param id
+   */
   async getClientByUserId(id: number): Promise<GetResponseClientById> {
     const url = `${this.url}/user/${id}`;
     const response$ = this.httpClient.get<GetResponseClientById>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
+  /**
+   * Methode updateClient pour mettre à jour un client
+   * @param id
+   * @param clientData
+   */
   async updateClient(id: number, clientData: Partial<GetResponseClientById>): Promise<void> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<void>(url, clientData, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
+  /**
+   * Methode getPermisByClientId pour récupérer le permis d'un client par son id
+   * @param clientId
+   */
   async getPermisByClientId(clientId: number): Promise<{ data: { permis: Permis } }> {
     const url = `${this.url}/${clientId}/permis`;
     const response$ = this.httpClient.get<{ data: { permis: Permis } }>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
+  /**
+   * Methode getFacturationByClientId pour récupérer la facturation d'un client par son id
+   * @param clientId
+   */
   async getFacturationByClientId(clientId: number): Promise<{ data: { facture: Facturation } }> {
     const url = `${this.url}/${clientId}/facturation`;
     const response$ = this.httpClient.get<{ data: { facture: Facturation } }>(url, this.httpOptions);

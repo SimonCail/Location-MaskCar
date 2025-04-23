@@ -15,16 +15,53 @@ import {Client} from '../../../models/Client';
   styleUrl: './update-clients.component.css'
 })
 export class UpdateClientsComponent implements OnInit {
+  /**
+   * Service de gestion des clients qui permet de récupérer les données des clients
+   * @private
+   */
   private clientService = inject(ClientService);
+  /**
+   * Route qui permet de récupérer les paramètres de la route
+   * @private
+   */
   private route = inject(ActivatedRoute);
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   private fb = inject(FormBuilder);
+  /**
+   * Service d'authentification qui permet de récupérer les données de l'utilisateur connecté
+   * @private
+   */
   private authService = inject(AuthService);
+  /**
+   * Service de gestion des routes qui permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   private router = inject(Router);
 
+  /**
+   * Formulaire de mise à jour du client
+   */
   form!: FormGroup;
+
+  /**
+   * ID du client
+   */
   clientId!: number;
+
+  /**
+   * Données du client
+   */
   clientData!: Client;
 
+  /**
+   * methode ngOnInit qui est appelée lors de l'initialisation du composant
+   * @returns void
+   * Cette methode permet de récupérer les données du client à partir de l'ID du client
+   * et de les afficher dans le formulaire
+   */
   async ngOnInit() {
     console.log("onInit");
     this.clientId = Number(this.route.snapshot.paramMap.get('id'));
@@ -58,6 +95,10 @@ export class UpdateClientsComponent implements OnInit {
     }
   }
 
+  /**
+   * Methode onSubmit qui est appelée lors de la soumission du formulaire
+   * @returns Promise<void>
+   */
   async onSubmit() {
     if (this.form.invalid) return;
 
