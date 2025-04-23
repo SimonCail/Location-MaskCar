@@ -102,8 +102,8 @@
                 <p><strong>Véhicule :</strong> {{ voitureSelectionnee ? (voitureSelectionnee.modele + ' ' + voitureSelectionnee.marque) : 'Pas encore sélectionné' }}</p>
                 <strong>Options :</strong>
                 <ul class="list-disc list-inside ml-4 text-[#771020]">
-                    @for (option of reservation.data.reservation.liste_location; track option) {
-                        <li>{{ option.designation }}</li>
+                    @for (option of this.options; track option.id) {
+                        <li>{{ option.id }} - {{ option.nom_option }}</li>
                     }
                 </ul>
             </div>
