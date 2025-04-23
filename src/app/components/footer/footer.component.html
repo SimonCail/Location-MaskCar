@@ -9,12 +9,31 @@
     <div>
       <h3 class="mb-2 text-lg font-semibold">Navigation</h3>
       <ul class="space-y-1 text-sm">
-        <li><a href="#" class="hover:underline">Accueil</a></li>
-        <li><a routerLink="/listeVoituresAgence/1" class="hover:underline">Nos voitures</a></li>
-        <li><a routerLink="/listeReservation" class="hover:underline">Réservations</a></li>
-        <li><a routerLink="/contact" class="hover:underline">Contact</a></li>
+        @if (isLoggedIn()) {
+          @if (isAdmin()) {
+            <li><a href="#" class="hover:underline">Accueil</a></li>
+            <li><a routerLink="/profil" class="hover:underline">Profil</a></li>
+            <li><a routerLink="/listeClient" class="hover:underline">Clients</a></li>
+            <li><a routerLink="/listeReservation" class="hover:underline">Réservations</a></li>
+            <li><a routerLink="/listeAgence" class="hover:underline">Voitures</a></li>
+            <li><a routerLink="/contact" class="hover:underline">Contact</a></li>
+          } @else if (isClient()) {
+            <li><a href="#" class="hover:underline">Accueil</a></li>
+            <li><a routerLink="/profil" class="hover:underline">Profil</a></li>
+            <li><a routerLink="/contact" class="hover:underline">Contact</a></li>
+          }
+        } @else {
+          <li><a href="#" class="hover:underline">Accueil</a></li>
+          <li><a routerLink="/login" class="hover:underline">Connexion</a></li>
+          <li><a routerLink="/register" class="hover:underline">Inscription</a></li>
+        }
       </ul>
     </div>
+
+
+
+
+
 
     <div>
       <h3 class="mb-2 text-lg font-semibold">Contact</h3>
