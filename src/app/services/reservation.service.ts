@@ -12,9 +12,20 @@ import {firstValueFrom} from 'rxjs';
   providedIn: 'root'
 })
 export class ReservationService {
-
+  /**
+   * URL de l'API
+   * @private
+   */
   private url = 'http://localhost:8000/api/reservations';
+  /**
+   * Service HttpClient pour faire des requêtes HTTP
+   * @private
+   */
   private httpClient = inject(HttpClient);
+  /**
+   * Attribut httpOptions pour les requêtes HTTP
+   * @private
+   */
   private httpOptions = {
     headers: new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'}),
     params: new HttpParams()
@@ -22,6 +33,10 @@ export class ReservationService {
 
   constructor() { }
 
+  /**
+   * Methode getReservations pour récupérer la liste des réservations
+   * @param filters
+   */
   async getReservations (filters: any = {}): Promise<GetResponseReservation> {
     this.httpOptions.params = new HttpParams();
 
@@ -45,6 +60,10 @@ export class ReservationService {
       return response;
   }
 
+  /**
+   * Methode getReservationById pour récupérer une réservation par son id
+   * @param id
+   */
   async getReservationById(id: number): Promise<GetResponseReservationById> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.get<GetResponseReservationById>(url, this.httpOptions);
@@ -52,16 +71,30 @@ export class ReservationService {
     return await firstValueFrom(response$);
   }
 
+  /**
+   * Methode updateReservation pour mettre à jour une réservation
+   * @param id
+   * @param data
+   */
   async updateReservation(id: number, data: Reservation): Promise<GetResponseReservationById> {
     const url = `${this.url}/${id}`;
     const response$ = this.httpClient.put<GetResponseReservationById>(url, data, this.httpOptions);
     return await firstValueFrom(response$);
   }
 
+  /**
+   * methode createReservation pour créer une réservation
+   * @param data
+   */
   async createReservation(data: CreateReservation): Promise<CreateReservation> {
     const response$ = this.httpClient.post<CreateReservation>(this.url, data.data.reservation, this.httpOptions);
     return await firstValueFrom(response$);
   }
+
+  /**
+   * Méthode getReservationsByClientId pour récupérer les réservations par client id
+   * @param clientId
+   */
   async getReservationsByClientId(clientId: number): Promise<{ data: { reservations: any[] } }> {
     const url = `http://localhost:8000/api/reservations/client/${clientId}`;
     const response$ = this.httpClient.get<{ data: { reservations: any[] } }>(url, this.httpOptions);
