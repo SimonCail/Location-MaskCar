@@ -62,7 +62,7 @@
             </td>
 
             <td class="px-6 py-4">
-              @if(reservation.etat_location === 'En cours' || reservation.etat_location === 'Terminée') {
+              @if(reservation.etat_location === 'En cours' || reservation.etat_location === 'terminée') {
                 <a [href]="'http://127.0.0.1:8000/api/reservations/telecharger-document-retrait/' + reservation.id" download>
                   <mat-icon class="mr-2 text-[#771020]">picture_as_pdf</mat-icon>
                   Télécharger
@@ -73,8 +73,8 @@
             </td>
 
             <td class="px-6 py-4">
-              @if(reservation.etat_location === 'Terminée') {
-                <a [href]="'http://127.0.0.1:8000/api/reservations/telecharger-document-retour/' + reservation.id" download>
+              @if(reservation.etat_location === 'terminée') {
+                <a [href]="'http://127.0.0.1:8000/api/reservations/telecharger-facture-retour/' + reservation.id" download>
                   <mat-icon class="mr-2 text-[#771020]">picture_as_pdf</mat-icon>
                   Télécharger
                 </a>
