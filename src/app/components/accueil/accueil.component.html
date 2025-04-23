@@ -12,44 +12,64 @@
     <img src="./assets/images/v5-removebg-preview.png" alt="Voiture rouge" class="w-200 h-auto" />
   </div>
 </section>
-<section class="bg-[#FEF8E9] px-10 py-16">
-  <div class="mx-auto mb-12 max-w-2xl text-center">
+
+<section class="bg-[#FEF8E9] px-10 py-16 w-full">
+  <div class="mx-auto mb-12 text-center">
     <h1 class="mb-4 text-3xl font-bold text-[#771020]">Nos voitures</h1>
-    <p class="text-lg text-[#771020]">Découvrez notre sélection de véhicules disponibles à la location. Confort, style et performance vous attendent.</p>
+    <p class="text-lg text-[#771020]">
+      Découvrez notre sélection de véhicules disponibles à la location. Confort, style et performance vous attendent.
+    </p>
   </div>
 
-
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/voiture_compact2.png" alt="Voiture 1" class="w-full h-90 object-contain" />
-      <div class="p-6">
-        <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Compacte</h2>
-        <p class="mb-4 text-[#771020]">Parfaite pour la ville avec un excellent rendement énergétique.</p>
-        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
+  <div class="relative w-full overflow-hidden">
+    <div class="flex justify-center transition-transform duration-500 ease-in-out space-x-6">
+      <!-- Boucle sur les catégories -->
+      <div *ngFor="let category of visibleCategories; let i = index"
+           class="flex-shrink-0 w-[30%]">
+        <div class="overflow-hidden rounded-xl bg-white shadow-md flex flex-col h-full">
+          <img [src]="visibleImages[i]" alt="Voiture"
+               class="w-full h-48 object-contain" />
+          <div class="p-4 flex flex-col justify-between flex-grow">
+            <div>
+              <h2 class="mb-2 text-xl font-semibold text-[#771020]">
+                {{ category.type_categorie }}
+              </h2>
+              <p class="mb-4 text-[#771020]">
+                {{ category.description }}
+              </p>
+            </div>
+            <div class="mt-auto">
+              <button [routerLink]="'/createReservation'"
+                      class="inline-block rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                Réserver
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-
-    <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/suv_confort.png" alt="Voiture 2" class="w-full h-90 object-contain" />
-      <div class="p-6">
-        <h2 class="mb-2 text-xl font-semibold text-[#771020]">SUV Confort</h2>
-        <p class="mb-4 text-[#771020]">Parfait pour les longs trajets et les escapades en famille.</p>
-        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
-      </div>
+    <!-- Bouton précédent -->
+    <div class="absolute top-1/2 left-4 transform -translate-y-1/2">
+      <button (click)="prev()" class="bg-[#f1b939] text-[#771020] p-2 rounded-full hover:bg-[#fff0c2] border-2 border-[#771020]">
+        ◀
+      </button>
     </div>
 
-
-    <div class="overflow-hidden rounded-xl bg-white shadow-md">
-      <img src="./assets/images/voiture_sport.png" alt="Voiture 3" class="w-full h-90 object-contain" />
-      <div class="p-6">
-        <h2 class="mb-2 text-xl font-semibold text-[#771020]">Voiture Sport</h2>
-        <p class="mb-4 text-[#771020]">Pour une conduite dynamique et une touche de style.</p>
-        <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Réserver</button>
-      </div>
+    <!-- Bouton suivant -->
+    <div class="absolute top-1/2 right-4 transform -translate-y-1/2">
+      <button (click)="next()" class="bg-[#f1b939] text-[#771020] p-2 rounded-full hover:bg-[#fff0c2] border-2 border-[#771020]">
+        ▶
+      </button>
     </div>
   </div>
 </section>
+
+
+
+
+
+
 
 <section class="bg-[#ede6ce] px-10 py-16">
   <div class="mx-auto mb-12 max-w-2xl text-center">
