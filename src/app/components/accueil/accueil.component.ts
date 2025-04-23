@@ -17,28 +17,13 @@ export class AccueilComponent implements OnInit {
   categories: Categorie[] = [];
   images: string[] = [
     './assets/images/voiture_compact2.png',
+    './assets/images/v5-removebg-preview.png',
     './assets/images/suv_confort.png',
-    './assets/images/voiture_sport.png',
-    './assets/images/402368-2021-chevrolet-corvette-removebg-preview.png',
-    './assets/images/20240604_110451-scaled-removebg-preview.png',
+    './assets/images/monospace-removebg-preview.png',
     './assets/images/fourgon-compact-153839-removebg-preview.png',
-    './assets/images/break.png',
-    './assets/images/monospace-removebg-preview.png',
-    './assets/images/pick-up-removebg-preview.png',
-    './assets/images/voiture_compact2.png',
-    './assets/images/suv_confort.png',
-    './assets/images/voiture_sport.png',
-    './assets/images/402368-2021-chevrolet-corvette-removebg-preview.png',
     './assets/images/20240604_110451-scaled-removebg-preview.png',
-    './assets/images/fourgon-compact-153839-removebg-preview.png',
-    './assets/images/break.png',
-    './assets/images/monospace-removebg-preview.png',
-    './assets/images/pick-up-removebg-preview.png',
-    './assets/images/voiture_compact2.png',
-    './assets/images/suv_confort.png',
     './assets/images/voiture_sport.png',
     './assets/images/break.png',
-    './assets/images/monospace-removebg-preview.png',
     './assets/images/pick-up-removebg-preview.png',
   ];
 
@@ -81,7 +66,7 @@ export class AccueilComponent implements OnInit {
   startAutoSlide(): void {
     this.intervalId = setInterval(() => {
       this.next();
-    }, 3000); // Défilement toutes les 3 secondes
+    }, 10000); // Défilement toutes les 3 secondes
   }
 
   // Arrêter l'auto-défilement si nécessaire (par exemple lors d'un changement de page ou une autre interaction)
