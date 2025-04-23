@@ -56,4 +56,20 @@ export class ListeAgenceComponent implements OnInit {
       console.error('Erreur lors du chargement des agences :', error);
     }
   }
+
+  getStarHtml(note: number): string {
+    const fullStars = Math.floor(note);
+    const hasHalfStar = note % 1 >= 0.25 && note % 1 < 0.75;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+    let stars = '★'.repeat(fullStars);
+    if (hasHalfStar) {
+      stars += '⯨';
+    }
+    stars += '☆'.repeat(emptyStars);
+
+    return stars;
+  }
+
+
 }

@@ -1,41 +1,41 @@
-<section class="bg-[#ede6ce] px-10 py-16">
-  <div class="mx-auto mb-12 max-w-2xl text-center ">
-    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Liste des clients</h1>
+<section class="bg-[#ede6ce] px-6 py-16">
+  <div class="mx-auto mb-12 max-w-3xl text-center">
+    <h1 class="mb-4 text-4xl font-bold text-[#771020]">Liste des clients</h1>
     <p class="text-lg text-[#771020]">Voici les informations des clients enregistrés sur la plateforme MaskCar.</p>
   </div>
 
-  <div class="overflow-x-auto rounded-xl bg-white shadow-md border border-[#771020]">
-    <table class="min-w-full divide-y divide-[#771020]">
+  <div class="overflow-x-auto rounded-2xl bg-white shadow-lg border border-[#771020] max-w-7xl mx-auto">
+    <table class="min-w-full table-fixed text-sm">
       <thead class="bg-[#f1b939] text-[#771020]">
       <tr>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Nom</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Prénom</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Email</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Téléphone</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Adresse</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Ville</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Code postal</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Pays</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Modifier</th>
-        <th class="px-6 py-4 text-left text-sm font-bold uppercase">Details</th>
+        <th class="w-[8%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Nom</th>
+        <th class="w-[8%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Prénom</th>
+        <th class="w-[10%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Email</th>
+        <th class="w-[10%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Téléphone</th>
+        <th class="w-[15%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Adresse</th>
+        <th class="w-[8%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Ville</th>
+        <th class="w-[8%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Code postal</th>
+        <th class="w-[8%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Pays</th>
+        <th class="w-[15%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Modifier</th>
+        <th class="w-[15%] px-4 py-4 text-center font-semibold uppercase tracking-wide">Détails</th>
       </tr>
       </thead>
-      <tbody class="divide-y divide-[#ede6ce] text-[#771020]">
-        @for (client of clients(); track client.id){
-          <tr class="hover:bg-[#fff0c2] transition">
-            <td class="px-6 py-4">{{ client.nom_client }}</td>
-            <td class="px-6 py-4">{{ client.prenom_client }}</td>
-            <td class="px-6 py-4">{{ client.email_client }}</td>
-            <td class="px-6 py-4">{{ client.tel_client }}</td>
-            <td class="px-6 py-4">{{ client.nom_rue_client }}</td>
-            <td class="px-6 py-4">{{ client.ville_client }}</td>
-            <td class="px-6 py-4">{{ client.code_postal_client }}</td>
-            <td class="px-6 py-4">{{ client.pays_client }}</td>
-            <td class="px-6 py-4">
-              <a [routerLink]="['/update-client', client.id]" class="px-3 py-1 bg-[#f1b939] text-[#771020] rounded-md hover:bg-[#771020] hover:text-[#f1b939] transition-colors duration-300 font-medium shadow-sm">Modifier</a>
+      <tbody class="divide-y divide-[#ede6ce] text-[#771020] bg-white">
+        @for (client of clients(); track client.id) {
+          <tr class="hover:bg-[#fff0c2] transition-colors duration-200">
+            <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.nom_client }}</td>
+            <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.prenom_client }}</td>
+            <td class="w-[10%] px-4 py-4 h-16 text-center">{{ client.email_client }}</td>
+            <td class="w-[10%] px-4 py-4 h-16 text-center">{{ client.tel_client }}</td>
+            <td class="w-[20%] px-4 py-4 h-16 text-center">{{ client.num_rue_client }} {{ client.nom_rue_client }}</td>
+            <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.ville_client }}</td>
+            <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.code_postal_client }}</td>
+            <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.pays_client }}</td>
+            <td class="w-[10%] px-4 py-4 h-16 text-center">
+              <a [routerLink]="['/update-client', client.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Modifier</a>
             </td>
-            <td class="px-6 py-4">
-              <a [routerLink]="['/detail-client', client.id]" class="px-3 py-1 bg-[#f1b939] text-[#771020] rounded-md hover:bg-[#771020] hover:text-[#f1b939] transition-colors duration-300 font-medium shadow-sm">Détails</a>
+            <td class="w-[10%] px-4 py-4 h-16 text-center">
+              <a [routerLink]="['/detail-client', client.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Détails</a>
             </td>
           </tr>
         }

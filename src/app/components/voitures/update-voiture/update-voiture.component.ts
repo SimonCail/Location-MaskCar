@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {VoitureService} from '../../../services/voiture.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Voiture} from '../../../models/Voiture';
 
 @Component({
@@ -20,8 +20,8 @@ export class UpdateVoitureComponent implements OnInit {
    */
   constructor() {
     this.form = this.fb.group({
-      etat: [''],
-      kilometrage: [''],
+      etat: ['', Validators.required],
+      kilometrage: ['', Validators.required],
     });
   }
 
@@ -102,7 +102,24 @@ export class UpdateVoitureComponent implements OnInit {
       console.error('Erreur lors de la mise à jour de la voiture', error);
     }
   }
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
 
+  /**
+   * Méthode pour passer à l'étape suivante du formulaire
+   * @param formGroup
+   */
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
+    }
+  }
 
 }
 

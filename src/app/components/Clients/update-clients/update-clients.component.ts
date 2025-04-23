@@ -1,9 +1,18 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {Component, ElementRef, inject, OnInit, ViewChild} from '@angular/core';
+import {
+  AbstractControl,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import {ClientService} from '../../../services/client.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthService} from '../../../services/auth.service';
 import {Client} from '../../../models/Client';
+import * as frLocale from 'i18n-iso-countries/langs/fr.json';
+import * as countries from 'i18n-iso-countries';
 
 @Component({
   selector: 'app-update-clients',
@@ -56,6 +65,9 @@ export class UpdateClientsComponent implements OnInit {
    */
   clientData!: Client;
 
+  @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
+  protected readonly countries = countries;
+
   /**
    * methode ngOnInit qui est appelée lors de l'initialisation du composant
    * @returns void
@@ -81,18 +93,19 @@ export class UpdateClientsComponent implements OnInit {
       this.form = this.fb.group({
         nom_client: [this.clientData.nom_client, Validators.required],
         prenom_client: [this.clientData.prenom_client, Validators.required],
-        email_client: [this.clientData.email_client, [Validators.required, Validators.email]],
-        tel_client: [this.clientData.tel_client],
-        nom_rue_client: [this.clientData.nom_rue_client],
-        num_rue_client: [this.clientData.num_rue_client],
-        code_postal_client: [this.clientData.code_postal_client],
-        pays_client: [this.clientData.pays_client],
+        email_client: [this.clientData.email_client, [Validators.required, Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]],
+        tel_client: [this.clientData.tel_client, [Validators.required, Validators.pattern(/^\d{10}$/)]],
+        nom_rue_client: [this.clientData.nom_rue_client, Validators.required],
+        num_rue_client: [this.clientData.num_rue_client, Validators.required],
+        code_postal_client: [this.clientData.code_postal_client, Validators.required],
+        pays_client: [this.clientData.pays_client, [Validators.required, this.validCountry]],
       });
       console.log("Form initialisé avec :", this.form.value);
 
     } catch (error) {
       console.error('Erreur lors du chargement du client', error);
     }
+    countries.registerLocale(frLocale);
   }
 
   /**
@@ -104,10 +117,44 @@ export class UpdateClientsComponent implements OnInit {
 
     try {
       await this.clientService.updateClient(this.clientId, this.form.value);
-      alert('Client mis à jour avec succès');
       this.router.navigate(['/listeClient']);
     } catch (error) {
       console.error('Erreur lors de la mise à jour', error);
     }
+  }
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
+    }
+  }
+
+  ngAfterViewInit(): void {
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+
+    if (this.paysListRef) {
+      for (const name of Object.values(countryNamesFr)) {
+        const option = document.createElement('option');
+        option.value = name;
+        this.paysListRef.nativeElement.appendChild(option);
+      }
+    }
+  }
+
+  validCountry(control: AbstractControl): ValidationErrors | null {
+    const selectedCountry = control.value;
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+    if (selectedCountry && !Object.values(countryNamesFr).includes(selectedCountry)) {
+      return { invalidCountry: true };
+    }
+    return null;
   }
 }
