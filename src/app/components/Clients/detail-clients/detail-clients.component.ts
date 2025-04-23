@@ -94,11 +94,18 @@ export class DetailClientsComponent implements OnInit{
       const res = await this.clientService.getClientById(this.clientId);
       this.clientData = res.data.client;
 
-      const permisRes = await this.clientService.getPermisByClientId(this.clientId);
-      this.permis = permisRes.data.permis;
+      try {
+        const permisRes = await this.clientService.getPermisByClientId(this.clientId);
+        this.permis = permisRes.data.permis;
+      }
+      catch (error) {
+        console.error('Erreur lors de la récupération du permis');
+      }
 
       const facturationRes = await this.clientService.getFacturationByClientId(this.clientId);
       this.facturation = facturationRes.data.facture;
+
+      console.log(this.facturation)
 
       const reservationsRes = await this.reservationService.getReservationsByClientId(this.clientId);
       this.reservations = reservationsRes.data.reservations;
