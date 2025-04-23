@@ -81,8 +81,13 @@ export class ProfilComponent implements OnInit {
         const clientId = this.client?.id;
 
         // Récupère les informations du client (permis, facturation, etc.)
-        const permisRes = await this.clientService.getPermisByClientId(clientId);
-        this.permis = permisRes.data.permis;
+        try {
+          const permisRes = await this.clientService.getPermisByClientId(clientId);
+          this.permis = permisRes.data.permis;
+        }
+        catch (error) {
+          console.error('Erreur lors de la récupération des informations du client');
+        }
 
         const facturationRes = await this.clientService.getFacturationByClientId(clientId);
         this.facturation = facturationRes.data.facture;
