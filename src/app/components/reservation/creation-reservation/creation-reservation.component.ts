@@ -1,10 +1,17 @@
-import {Component, inject, OnInit, signal, ViewChild} from '@angular/core';
+import {Component, ElementRef, inject, OnInit, signal, ViewChild} from '@angular/core';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder, FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import {MatOption, provideNativeDateAdapter} from '@angular/material/core';
 import {MatHint, MatLabel} from '@angular/material/form-field';
 import {MatSelect} from '@angular/material/select';
-import {MatFormField, MatInput} from '@angular/material/input';
+import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {AgenceService} from '../../../services/agence.service';
 import {Agence, GetResponseAgence} from '../../../models/Agence';
 import {MatButton} from '@angular/material/button';
@@ -29,6 +36,11 @@ import {Categorie} from '../../../models/Categorie';
 import {Router} from '@angular/router';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {ClientService} from '../../../services/client.service';
+import * as countries from 'i18n-iso-countries';
+import * as frLocale from 'i18n-iso-countries/langs/fr.json';
+import {MatIcon} from '@angular/material/icon';
+
+
 
 @Component({
   selector: 'app-creation-reservation',
@@ -41,17 +53,9 @@ import {ClientService} from '../../../services/client.service';
     MatLabel,
     MatOption,
     MatStepperNext,
-    MatButton,
-    MatDatepickerToggle,
-    MatDatepicker,
-    MatDatepickerInput,
-    MatInput,
     MatStepperPrevious,
-    MatHint,
-    MatDateRangePicker,
-    MatStartDate,
-    MatEndDate,
-    MatDateRangeInput,
+    MatError,
+    MatIcon,
   ],
   providers: [
     provideNativeDateAdapter()
@@ -116,11 +120,14 @@ export class CreationReservationComponent implements OnInit {
    * @private
    */
   private snackBar = inject(MatSnackBar);
+  isPasswordVisible: boolean = false;
   /**
    * Service de gestion des clients qui permet de récupérer les données des clients
    * @private
    */
   protected clientService = inject(ClientService);
+  @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
+  @ViewChild('paysFactureList', { static: true }) paysFactureListRef!: ElementRef<HTMLDataListElement>;
 
   /**
    * Formulaire de réservation pour l'agence
@@ -150,13 +157,6 @@ export class CreationReservationComponent implements OnInit {
    * Formulaire de réservation pour la facturation
    */
   facturationForm!: FormGroup;
-  /**
-   * Liste des pays
-   */
-  countries = ['France', 'Belgique', 'Suisse', 'Canada', 'Espagne' , 'Allemagne', 'Italie', 'Portugal', 'Royaume-Uni' , 'Autriche', 'Pays-Bas', 'Danemark', 'Suède', 'Norvège', 'Finlande', 'Irlande', 'Grèce', 'Pologne', 'République tchèque', 'Hongrie', 'Roumanie', 'Bulgarie', 'Slovénie', 'Slovaquie', 'Croatie', 'Estonie', 'Lettonie', 'Lituanie'];
-  /**
-   * Attribut pour savoir si l'utilisateur est identifié
-   */
   isIdentified = false;
 
   /**
@@ -179,6 +179,7 @@ export class CreationReservationComponent implements OnInit {
    * Attribut pour savoir si la facturation est nouvelle ou non
    */
   isNewFacturation = true;
+
 
   /**
    * methode ngOnInit qui est appelée lors de l'initialisation du composant avec les methodes pour charger les agences, les garanties, les options, la facturation, les catégories et l'identification
@@ -213,29 +214,70 @@ export class CreationReservationComponent implements OnInit {
       options: [null],
     });
 
-    this.identificationForm = this.fb.group({
-      nom: [null],
-      prenom: [null],
-      tel: [null],
-      code_postal: [null],
-      ville: [null],
-      pays: [null],
-      nom_rue: [null],
-      numero_rue: [null],
-      date_naissance: [null],
-      email: [null],
-      password: [null],
-    });
+    if(this.authService.isLoggedIn()) {
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+      });
+    }else{
+      this.identificationForm = new FormGroup({
+        nom: new FormControl('', Validators.required),
+        prenom: new FormControl('', Validators.required),
+        tel: new FormControl('', [Validators.required, Validators.pattern(/^\d{10}$/)]),
+        code_postal: new FormControl('', Validators.required),
+        ville: new FormControl('', Validators.required),
+        pays: new FormControl('', [Validators.required, this.validCountry]),
+        nom_rue: new FormControl('', Validators.required),
+        numero_rue: new FormControl('', Validators.required),
+        date_naissance: new FormControl('', Validators.required),
+        email: new FormControl('', [Validators.required,  Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]),
+        password: new FormControl('', [Validators.required, this.securePasswordValidator]),
+      });
+    }
 
-    this.facturationForm = this.fb.group({
-      nom: [null],
-      prenom: [null],
-      numero_rue: [null],
-      nom_rue: [null],
-      code_postal: [null],
-      ville: [null],
-      pays: [null],
+    this.facturationForm = new FormGroup({
+      numero_rue: new FormControl('', Validators.required),
+      nom_rue: new FormControl('', Validators.required),
+      code_postal: new FormControl('', Validators.required),
+      ville: new FormControl('', Validators.required),
+      pays: new FormControl('', [Validators.required, this.validCountry]),
     });
+    countries.registerLocale(frLocale);
+  }
+  ngAfterViewInit(): void {
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+
+    if (this.paysListRef) {
+      for (const name of Object.values(countryNamesFr)) {
+        const option = document.createElement('option');
+        option.value = name;
+        this.paysListRef.nativeElement.appendChild(option);
+      }
+    }
+
+    if (this.paysFactureListRef) {
+      for (const name of Object.values(countryNamesFr)) {
+        const option = document.createElement('option');
+        option.value = name;
+        this.paysFactureListRef.nativeElement.appendChild(option);
+      }
+    }
+  }
+  validCountry(control: AbstractControl): ValidationErrors | null {
+    const selectedCountry = control.value;
+    const countryNamesFr = countries.getNames('fr', { select: 'official' });
+    if (selectedCountry && !Object.values(countryNamesFr).includes(selectedCountry)) {
+      return { invalidCountry: true };
+    }
+    return null;
   }
 
   /**
@@ -295,7 +337,7 @@ export class CreationReservationComponent implements OnInit {
           this.identificationForm.patchValue({
             nom: client.data.client.nom_client,
             prenom: client.data.client.prenom_client,
-            telephone: client.data.client.tel_client,
+            tel: client.data.client.tel_client,
             code_postal: client.data.client.code_postal_client,
             ville: client.data.client.ville_client,
             pays: client.data.client.pays_client,
@@ -433,7 +475,6 @@ export class CreationReservationComponent implements OnInit {
             horizontalPosition: 'center',
             verticalPosition: 'top',
           });
-          this.stepper.next();
         }
       } catch (error) {
         console.error('Erreur lors de la connexion ou de l\'inscription :', error);
@@ -450,19 +491,20 @@ export class CreationReservationComponent implements OnInit {
   /**
    * Methode onSubmit qui est appelée lors de la soumission du formulaire
    */
-  async onSubmit() {
-    const repToken = (await this.authService.me());
-    const userTokenCo = repToken;
-    console.log("Token : ", userTokenCo);
-    console.log(await this.authService.me());
+    async onSubmit() {
+      const repToken = (await this.authService.me());
+      const userTokenCo = repToken;
+      console.log("Token : ", userTokenCo);
+      console.log(await this.authService.me());
 
-    const userCo = this.authService.getCurrentUserId();
-    console.log("USerid : ", userCo);
-    const rep = await this.authService.getClientByUserID(userCo);
-    const clientCo = rep;
+      const userCo = this.authService.getCurrentUserId();
+      console.log("USerid : ", userCo);
+      const rep = await this.authService.getClientByUserID(userCo);
+      const clientCo = rep;
+      console.log("Client : ", clientCo);
 
-    console.log('Formulaire de dates :', this.datesForm.value);
-    console.log('Options sélectionnées :', this.optionsForm.value.options);
+      console.log('Formulaire de dates :', this.datesForm.value);
+      console.log('Options sélectionnées :', this.optionsForm.value.options);
 
     // Find id
 
@@ -511,5 +553,42 @@ export class CreationReservationComponent implements OnInit {
       console.error('Erreur lors de la création de la réservation :', error);
     }
   }
+  togglePasswordVisibility(): void {
+    this.isPasswordVisible = !this.isPasswordVisible;
+  }
 
+
+
+  securePasswordValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.value;
+    if (!password) {
+      return null;
+    }
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasLowerCase = /[a-z]/.test(password);
+    const hasNumber = /[0-9]/.test(password);
+    const hasSymbol = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    const isValidLength = password.length >= 8;
+    const typesCount = [hasUpperCase, hasLowerCase, hasNumber, hasSymbol].filter(Boolean).length;
+    if (!isValidLength || typesCount < 3) {
+      return { insecurePassword: true };
+    }
+    return null;
+  }
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
+    }
+  }
+
+  protected readonly countries = countries;
 }
