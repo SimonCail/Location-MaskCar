@@ -7,8 +7,8 @@
 
   <div class="flex items-center space-x-4">
     <!-- Non connecté -->
-    <a [routerLink]="'/login'" class="font-semibold text-[#771020]" [hidden]="isLoggedIn">Connexion</a>
-    <a [routerLink]="'/register'" class="font-semibold text-[#771020]" [hidden]="isLoggedIn">Inscription</a>
+    <a [routerLink]="'/login'" class="font-semibold text-[#771020] cursor-pointer px-2 text-lg" [hidden]="isLoggedIn">Connexion</a>
+    <a [routerLink]="'/register'" class="font-semibold text-[#771020] cursor-pointer px-2 text-lg" [hidden]="isLoggedIn">Inscription</a>
 
     <!-- Connecté : menu nom + prénom -->
     <button [matMenuTriggerFor]="userMenu"
