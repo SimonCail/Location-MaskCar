@@ -11,15 +11,29 @@ import emailjs from 'emailjs-com'; // 👈 ajoute ça
   imports: [ReactiveFormsModule]
 })
 export class ContactComponent {
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   fb = inject(FormBuilder);
+
+  /**
+   * snackBar qui permet d'afficher des messages de notification
+   */
   snackBar = inject(MatSnackBar);
 
+  /**
+   * Formulaire de contact
+   */
   form: FormGroup = this.fb.group({
     name: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
     message: new FormControl('', [Validators.required]),
   });
 
+  /**
+   * Methode submit qui est appelée lors de l'envoi du formulaire
+   */
   submit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
