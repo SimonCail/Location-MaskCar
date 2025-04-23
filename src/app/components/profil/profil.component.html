@@ -1,7 +1,7 @@
 <section class="bg-[#ede6ce] px-10 py-16">
   <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
     <div class="mx-auto mb-12 max-w-2xl text-center">
-      <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Mon Profil</h1>
+      <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Votre Profil</h1>
       <p class="text-lg text-[#771020]/80 font-medium">Consultez vos informations personnelles et vos réservations.</p>
     </div>
 
@@ -54,24 +54,23 @@
             </div>
             <div class="space-x-2">
               <button [routerLink]="['/listeReservation/', r.id]"
-                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 mt-5 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
                 Détails
               </button>
               <button [routerLink]="['/update-reservation/', r.id]"
-                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-                Modifier
+                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 mt-5 ml-3 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                Modifier la réservation
               </button>
             </div>
           </li>
         }
       </ul>
+      <div [hidden]="!isClient" class="text-center mt-12">
+        <button [routerLink]="['/update-client', client?.id]"
+                class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+          Modifier les informations
+        </button>
+      </div>
     </div>
-  </div>
-
-  <div [hidden]="!isClient" class="text-center mt-12">
-    <button [routerLink]="['/update-client', client?.id]"
-            class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-      Modifier les informations
-    </button>
   </div>
 </section>
