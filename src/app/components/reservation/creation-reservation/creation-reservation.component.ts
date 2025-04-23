@@ -14,7 +14,7 @@ import {MatSelect} from '@angular/material/select';
 import {MatError, MatFormField, MatInput} from '@angular/material/input';
 import {AgenceService} from '../../../services/agence.service';
 import {Agence, GetResponseAgence} from '../../../models/Agence';
-import {MatButton} from '@angular/material/button';
+import {MatButton, MatIconButton} from '@angular/material/button';
 import {
   MatDatepicker,
   MatDatepickerInput,
@@ -39,6 +39,7 @@ import {ClientService} from '../../../services/client.service';
 import * as countries from 'i18n-iso-countries';
 import * as frLocale from 'i18n-iso-countries/langs/fr.json';
 import {MatIcon} from '@angular/material/icon';
+import {NgIf} from '@angular/common';
 
 
 
@@ -227,7 +228,7 @@ export class CreationReservationComponent implements OnInit {
           this.identificationForm.patchValue({
             nom: client.data.client.nom_client,
             prenom: client.data.client.prenom_client,
-            telephone: client.data.client.tel_client,
+            tel: client.data.client.tel_client,
             code_postal: client.data.client.code_postal_client,
             ville: client.data.client.ville_client,
             pays: client.data.client.pays_client,
@@ -235,6 +236,7 @@ export class CreationReservationComponent implements OnInit {
             numero_rue: client.data.client.num_rue_client,
             date_naissance: client.data.client.date_naissance_client,
             email: client.data.client.email_client,
+            password: '',
           });
         }
       } catch (error) {
@@ -405,6 +407,22 @@ export class CreationReservationComponent implements OnInit {
       message: 'Réservation créée avec succès',
     };
 
+      this.markFormGroupTouched(this.identificationForm);
+      console.log('Valeur du mot de passe :', this.identificationForm.get('password')?.value);
+      if (this.identificationForm.invalid) {
+        console.error('Formulaire d\'identification invalide');
+        Object.keys(this.identificationForm.controls).forEach(key => {
+          const control = this.identificationForm.get(key);
+          if (control && control.invalid) {
+            console.log(`Champ invalide : ${key}`, control.errors);
+          }
+        });
+        return;
+      }
+
+      // Logique de soumission si le formulaire est valide
+      console.log('Formulaire valide, soumission en cours...');
+
     if (this.agenceForm.invalid || this.datesForm.invalid || this.categorieForm.invalid || this.garantieForm.invalid || this.optionsForm.invalid || this.identificationForm.invalid || this.facturationForm.invalid) {
       return;
     }
@@ -417,7 +435,7 @@ export class CreationReservationComponent implements OnInit {
       console.log('Réservation créée avec succès :', response)
       this.router.navigate(['/accueil']).then(() => {
         this.snackBar.open('Réservation créée avec succès', 'Fermer', {
-          duration: 5000,
+          duration: 3000,
           horizontalPosition: 'center',
           verticalPosition: 'top',
         });
