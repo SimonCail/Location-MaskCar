@@ -1,16 +1,16 @@
 <section class="bg-[#ede6ce] px-10 py-16">
-  <div class="mx-auto mb-12 max-w-2xl text-center">
-    <h2 class="text-3xl font-bold text-[#771020] mb-6">Détails de la voiture</h2>
-  </div>
-  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-xl mx-auto">
-    <p class="mb-4"><strong>Id :</strong> {{ voitureData?.id }}</p>
-    <p class="mb-4"><strong>Marque :</strong> {{ voitureData?.marque }}</p>
-    <p class="mb-4"><strong>Modèle :</strong> {{ voitureData?.modele }}</p>
-    <p class="mb-4"><strong>Kilomètrage :</strong> {{ voitureData?.kilometrage }}</p>
-    <p class="mb-4"><strong>Etat :</strong> {{ voitureData?.etat }}</p>
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-xl mx-auto text-base text-[#771020]">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h2 class="text-3xl font-bold text-[#771020] mb-6">Détails de la voiture</h2>
+    </div>
+    <p class="mb-4"><span class="font-medium">Id :</span> {{ voitureData?.id }}</p>
+    <p class="mb-4"><span class="font-medium">Marque :</span> {{ voitureData?.marque }}</p>
+    <p class="mb-4"><span class="font-medium">Modèle :</span> {{ voitureData?.modele }}</p>
+    <p class="mb-4"><span class="font-medium">Kilométrage :</span> {{ voitureData?.kilometrage }}</p>
+    <p class="mb-4"><span class="font-medium">État :</span> {{ voitureData?.etat }}</p>
     <img [src]="voitureData?.image" alt="Image de la voiture" class="w-full h-auto mb-4 rounded-lg border border-[#771020]" />
-    <p class="mb-4"><strong>Prix jour :</strong> {{ voitureData?.prix_jour }}</p>
-    <p class="mb-4"><strong>Agence :</strong> {{ voitureData?.agence?.nom_agence }}</p>
-    <p class="mb-4"><strong>Categorie :</strong> {{ voitureData?.categorie?.type_categorie }}</p>
+    <p class="mb-4"><span class="font-medium">Prix jour :</span> {{ voitureData?.prix_jour }}</p>
+    <p class="mb-4"><span class="font-medium">Agence :</span> {{ voitureData?.agence?.nom_agence }}</p>
+    <p class="mb-4"><span class="font-medium">Catégorie :</span> {{ voitureData?.categorie?.type_categorie }}</p>
   </div>
 </section>

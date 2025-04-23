@@ -1,62 +1,77 @@
 <section class="bg-[#ede6ce] px-10 py-16">
-  <div class="mx-auto mb-12 max-w-2xl text-center">
-    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Mon Profil</h1>
-    <p class="text-lg text-[#771020]">Consultez vos informations personnelles et vos réservations.</p>
-  </div>
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Mon Profil</h1>
+      <p class="text-lg text-[#771020]/80 font-medium">Consultez vos informations personnelles et vos réservations.</p>
+    </div>
 
-  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">
-    <h2 class="text-2xl font-bold text-[#771020] mb-6">Informations Utilisateur</h2>
-    <p class="mb-4"><strong>Nom :</strong> {{ user?.nom || 'Non disponible' }}</p>
-    <p class="mb-4"><strong>Prénom :</strong> {{ user?.prenom || 'Non disponible' }}</p>
-    <p class="mb-4"><strong>Email :</strong> {{ user?.email || 'Non disponible' }}</p>
+    <h2 class="text-2xl font-bold text-[#771020] mb-6 border-b pb-2 border-[#771020]/30">Informations Utilisateur</h2>
+    <div class="space-y-3 text-[#771020]/90">
+      <p><span class="font-semibold">Nom :</span> {{ user?.nom || 'Non disponible' }}</p>
+      <p><span class="font-semibold">Prénom :</span> {{ user?.prenom || 'Non disponible' }}</p>
+      <p><span class="font-semibold">Email :</span> {{ user?.email || 'Non disponible' }}</p>
+    </div>
 
     <div [class.hidden]="!isClient">
-      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Informations Client</h2>
-      <p class="mb-4"><strong>Nom :</strong> {{ client?.nom_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Prénom :</strong> {{ client?.prenom_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Email :</strong> {{ client?.email_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Téléphone :</strong> {{ client?.tel_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Adresse :</strong> {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
-        {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
-        {{ client?.pays_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Date de naissance :</strong> {{ client?.date_naissance_client || 'Non disponible' }}</p>
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Client</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Nom :</span> {{ client?.nom_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Prénom :</span> {{ client?.prenom_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Email :</span> {{ client?.email_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Téléphone :</span> {{ client?.tel_client || 'Non disponible' }}</p>
+        <p>
+          <span class="font-semibold">Adresse :</span>
+          {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
+          {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
+          {{ client?.pays_client || 'Non disponible' }}
+        </p>
+        <p><span class="font-semibold">Date de naissance :</span> {{ client?.date_naissance_client || 'Non disponible' }}</p>
+      </div>
 
-      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Informations Permis</h2>
-      <p class="mb-4"><strong>Numéro :</strong> {{ permis?.num_permis_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Date :</strong> {{ permis?.date_permis_client || 'Non disponible' }}</p>
-      <p class="mb-4"><strong>Pays :</strong> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Permis</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Numéro :</span> {{ permis?.num_permis_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Pays :</span> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
+      </div>
 
-      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Facturation</h2>
-      <p class="mb-4"><strong>Adresse :</strong> {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
-      <p class="mb-4"><strong>Ville : </strong>{{ facturation?.ville_facturations || '' }} {{ facturation?.code_postal_facturations || '' }} </p>
-      <p class="mb-4"><strong>Pays : </strong>{{ facturation?.pays_facturations || 'Non disponible' }}</p>
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Facturation</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Adresse :</span> {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
+        <p><span class="font-semibold">Ville :</span> {{ facturation?.ville_facturations || '' }} {{ facturation?.code_postal_facturations || '' }}</p>
+        <p><span class="font-semibold">Pays :</span> {{ facturation?.pays_facturations || 'Non disponible' }}</p>
+      </div>
 
-      <h2 class="text-2xl font-bold text-[#771020] mt-8 mb-6">Mes Réservations</h2>
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Mes Réservations</h2>
       @if (reservations.length === 0) {
-        <p class="mb-2">Aucune réservation trouvée.</p>
+        <p class="text-[#771020]/90">Aucune réservation trouvée.</p>
       }
-      <ul class="list-disc pl-6">
+      <ul class="list-disc pl-6 text-[#771020]/90 space-y-3">
         @for (r of reservations; track r.id) {
-          <li class="mb-2">
-            Réservation n°{{ r.id }} - {{ r.debut_location | date:'dd-MM-yyyy'}} - {{ r.fin_location | date:'dd-MM-yyyy'}}
-            <button [routerLink]="['/listeReservation/', r.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-              Détails
-            </button>
-            <button [routerLink]="['/update-reservation/', r.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-              Modifier
-            </button>
+          <li>
+            <div class="mb-2">
+              Réservation n°{{ r.id }} - {{ r.debut_location | date:'dd-MM-yyyy'}} - {{ r.fin_location | date:'dd-MM-yyyy'}}
+            </div>
+            <div class="space-x-2">
+              <button [routerLink]="['/listeReservation/', r.id]"
+                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                Détails
+              </button>
+              <button [routerLink]="['/update-reservation/', r.id]"
+                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                Modifier
+              </button>
+            </div>
           </li>
         }
       </ul>
     </div>
   </div>
+
   <div [hidden]="!isClient" class="text-center mt-12">
-    <div class="text-center mt-12">
-      <button
-        [routerLink]="['/update-client', client?.id]"
-        class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-        Modifier les informations
-      </button>
-    </div>
+    <button [routerLink]="['/update-client', client?.id]"
+            class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+      Modifier les informations
+    </button>
   </div>
 </section>
