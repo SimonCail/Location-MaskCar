@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {GetResponseVoiture, GetResponseVoitureById, GetResponseVoitureById2, Voiture} from '../models/Voiture';
 import {firstValueFrom} from 'rxjs';
 import {GetResponseReservationById, Reservation} from '../models/Reservation';
