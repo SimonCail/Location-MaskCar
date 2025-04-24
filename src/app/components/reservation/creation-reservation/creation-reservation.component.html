@@ -83,9 +83,10 @@
     <div class="mt-6 flex justify-end">
       <button
         matStepperNext
-        (click)="onNextStep(agenceForm)"
-        class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-        Suivant
+        (click)="onNextStep(optionsForm)"
+        class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+      >
+        Suivant ➡️
       </button>
     </div>
   </mat-step>
@@ -127,11 +128,11 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ◀️ Retour
+          ⬅️ Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(datesForm)"
+          (click)="onNextStep(optionsForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
           Suivant ➡️
@@ -176,11 +177,11 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ◀️ Retour
+          ⬅️ Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(categorieForm)"
+          (click)="onNextStep(optionsForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
           Suivant ➡️
@@ -228,11 +229,11 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ◀️ Retour
+          ⬅️ Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(garantieForm)"
+          (click)="onNextStep(optionsForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
           Suivant ➡️
@@ -241,18 +242,29 @@
     </form>
   </mat-step>
 
-
   <!-- Options -->
   <mat-step [stepControl]="optionsForm">
-    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">Options</h2>
+    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">⚙️ Options</h2>
+
     <form [formGroup]="optionsForm">
-      <mat-form-field class="w-full">
-        <mat-label>Choisissez des options</mat-label>
+      <mat-form-field
+        appearance="fill"
+        class="w-full"
+        [ngStyle]="{
+        'background': 'linear-gradient(135deg, rgba(241,185,57,0.15), rgba(255,255,255,0.9))',
+        'border-radius': '16px',
+        'box-shadow': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'padding': '1rem',
+        'overflow': 'hidden'
+      }"
+      >
+        <mat-label class="options-label">🔧 Choisissez des options</mat-label>
+
         <mat-select formControlName="options" multiple required>
-          @if(!options()?.length) {
+          @if (!options()?.length) {
             <mat-option disabled>Chargement des options...</mat-option>
           } @else {
-            @for(o of options(); track o.id) {
+            @for (o of options(); track o.id) {
               <mat-option [value]="o">
                 {{ o.nom_option }} - {{ o.montant_option }} €
               </mat-option>
@@ -260,16 +272,28 @@
           }
         </mat-select>
         <mat-error [hidden]="!optionsForm.get('options')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          Le choix de l'option est requis.
+          ❗ Le choix des options est requis.
         </mat-error>
       </mat-form-field>
 
       <div class="mt-6 flex justify-between">
-        <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
-        <button matStepperNext (click)="onNextStep(optionsForm)" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Suivant</button>
+        <button
+          matStepperPrevious
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          ⬅️ Retour
+        </button>
+        <button
+          matStepperNext
+          (click)="onNextStep(optionsForm)"
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          Suivant ➡️
+        </button>
       </div>
     </form>
   </mat-step>
+
 
   <!-- Identification -->
 
@@ -392,7 +416,7 @@
         <div class="flex justify-between mt-6">
           <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
           <button matStepperNext (click)="onNextStep(identificationForm); onRegister()" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-            Continuer
+            Continuer ➡️
           </button>
         </div>
       </form>
@@ -462,14 +486,14 @@
 
       <div class="flex justify-between mt-6">
         <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Retour
+          Retour ⬅️
         </button>
         <button
           matStepperNext
           [disabled]="facturationForm.invalid"
           (click)="onSubmitFacturation(); onNextStep(facturationForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Suivant
+          Suivant ➡️
         </button>
       </div>
     </form>
