@@ -509,7 +509,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <p class="text-gray-600 text-sm">Agence</p>
-            <p class="font-medium">{{ agenceForm.value?.nom_rue_agence }} ({{ agenceForm.value?.code_postal_agence }})</p>
+            <p class="font-medium">
+              {{ agenceForm.value?.agence?.nom_rue_agence }} - {{ agenceForm.value?.agence?.code_postal_agence }}
+            </p>
           </div>
 
           <div>
@@ -519,12 +521,12 @@
 
           <div>
             <p class="text-gray-600 text-sm">Catégorie de véhicule</p>
-            <p class="font-medium">{{ categorieForm.value?.type_categorie }}</p>
+            <p class="font-medium">{{ categorieForm.value?.categorie?.type_categorie }}</p>
           </div>
 
           <div>
             <p class="text-gray-600 text-sm">Garantie</p>
-            <p class="font-medium">{{ garantieForm.value?.montant_garantie }} €</p>
+            <p class="font-medium">{{ garantieForm.value?.garantie?.montant_garantie }} €</p>
           </div>
 
           <div class="md:col-span-2">
