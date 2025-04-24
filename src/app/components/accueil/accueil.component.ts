@@ -1,17 +1,17 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategorieService } from '../../services/categorie.service';
 import { Categorie } from '../../models/Categorie';
-import {NgForOf} from '@angular/common';
+import { NgForOf } from '@angular/common';
 
 @Component({
   selector: 'app-accueil',
   imports: [RouterLink, NgForOf],
   templateUrl: './accueil.component.html',
-  styleUrl: './accueil.component.css',
+  styleUrls: ['./accueil.component.css'],
   standalone: true,
 })
-export class AccueilComponent implements OnInit {
+export class AccueilComponent implements OnInit, OnDestroy {
   private categorieService = inject(CategorieService);
 
   categories: Categorie[] = [];
@@ -28,55 +28,60 @@ export class AccueilComponent implements OnInit {
   ];
 
   currentIndex = 0;
-  intervalId: any;
+  autoSlideInterval: any;
 
   ngOnInit(): void {
     this.loadCategories();
     this.startAutoSlide();
   }
 
-  // Charger les catégories depuis le service
+  ngOnDestroy(): void {
+    if (this.autoSlideInterval) {
+      clearInterval(this.autoSlideInterval);
+    }
+  }
+
   async loadCategories(): Promise<void> {
     const response = await this.categorieService.getCategories();
     this.categories = response.data;
   }
 
-  // Obtenir les catégories visibles en fonction de l'index actuel
   get visibleCategories(): Categorie[] {
     return this.categories.slice(this.currentIndex, this.currentIndex + 3);
   }
 
-  // Obtenir les images visibles en fonction de l'index actuel
   get visibleImages(): string[] {
     return this.images.slice(this.currentIndex, this.currentIndex + 3);
   }
 
-  // Fonction pour passer à la catégorie suivante
   next(): void {
-    this.currentIndex = (this.currentIndex + 3) % this.categories.length;
-  }
-
-  // Fonction pour passer à la catégorie précédente
-  prev(): void {
-    this.currentIndex =
-      (this.currentIndex - 3 + this.categories.length) % this.categories.length;
-  }
-
-  // Démarrer le défilement automatique toutes les 3 secondes
-  startAutoSlide(): void {
-    this.intervalId = setInterval(() => {
-      this.next();
-    }, 5000); // Défilement toutes les 5 secondes
-  }
-
-  // Arrêter l'auto-défilement si nécessaire (par exemple lors d'un changement de page ou une autre interaction)
-  stopAutoSlide(): void {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
+    if (this.currentIndex + 3 >= this.categories.length) {
+      this.currentIndex = 0;
+    } else {
+      this.currentIndex += 3;
     }
   }
 
-  ngOnDestroy(): void {
-    this.stopAutoSlide(); // Nettoyer l'intervalle à la destruction du composant
+  prev(): void {
+    if (this.currentIndex === 0) {
+      this.currentIndex = this.categories.length - 3;
+    } else {
+      this.currentIndex -= 3;
+    }
+  }
+
+  goTo(index: number): void {
+    this.currentIndex = index;
+  }
+
+  get totalPages(): number[] {
+    const pages = Math.ceil(this.categories.length / 3);
+    return Array.from({ length: pages }, (_, i) => i);
+  }
+
+  startAutoSlide(): void {
+    this.autoSlideInterval = setInterval(() => {
+      this.next();
+    }, 5000);
   }
 }
