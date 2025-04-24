@@ -143,10 +143,11 @@ export class RetourComponent implements OnInit {
 
     this.avenantForm = this.fb.group({
       creerAvenant: [false],
-      detail_penalite_avenant: ['', Validators.required],
-      montant_a_payer_avenant: ['', Validators.required]
+      detail_penalite_avenant: [''],
+      montant_a_payer_avenant: ['']
     });
   }
+
 
 
   reservation!: GetResponseReservationById;
@@ -163,6 +164,8 @@ export class RetourComponent implements OnInit {
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
       this.reservation = res;
+
+      this.avenantForm.get('creerAvenant')?.setValue(false);
 
       this.loadVoiture();
       this.loadOptions();
@@ -248,4 +251,23 @@ export class RetourComponent implements OnInit {
       this.options.push(response.data);
     }
   }
+
+  toggleAvenant(): void {
+    const detailCtrl = this.avenantForm.get('detail_penalite_avenant');
+    const montantCtrl = this.avenantForm.get('montant_a_payer_avenant');
+
+    if (this.avenantForm.get('creerAvenant')?.value) {
+      detailCtrl?.setValidators([Validators.required]);
+      montantCtrl?.setValidators([Validators.required]);
+    } else {
+      detailCtrl?.clearValidators();
+      montantCtrl?.clearValidators();
+    }
+
+    detailCtrl?.updateValueAndValidity();
+    montantCtrl?.updateValueAndValidity();
+  }
+
+
+
 }
