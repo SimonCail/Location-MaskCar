@@ -67,14 +67,9 @@
 
         <mat-error
           [hidden]="!agenceForm.get('agence')?.hasError('required')"
-          [ngStyle]="{
-      'margin-top': '0.5rem',
-      'color': '#dc2626',
-      'font-style': 'italic',
-      'font-size': '0.9rem'
-    }"
+          class="text-sm text-red-600 mt-1"
         >
-          ❗ Le choix de l'agence est requis.
+          Le choix de l'agence est requis.
         </mat-error>
       </mat-form-field>
 
@@ -83,10 +78,10 @@
     <div class="mt-6 flex justify-end">
       <button
         matStepperNext
-        (click)="onNextStep(optionsForm)"
+        (click)="onNextStep(agenceForm)"
         class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
       >
-        Suivant ➡️
+        Suivant
       </button>
     </div>
   </mat-step>
@@ -106,7 +101,7 @@
           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]"
         />
         <p [hidden]="!datesForm.get('date_debut')?.errors?.['required'] || !datesForm.get('date_debut')?.touched" class="text-sm text-red-600 mt-1">
-          ❗ La date de début est requise.
+          La date de début est requise.
         </p>
       </div>
 
@@ -119,7 +114,7 @@
           class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]"
         />
         <p [hidden]="!datesForm.get('date_fin')?.errors?.['required'] || !datesForm.get('date_fin')?.touched" class="text-sm text-red-600 mt-1">
-          ❗ La date de fin est requise.
+          La date de fin est requise.
         </p>
       </div>
 
@@ -128,14 +123,14 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ⬅️ Retour
+          Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(optionsForm)"
+          (click)="onNextStep(datesForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          Suivant ➡️
+          Suivant
         </button>
       </div>
     </form>
@@ -168,7 +163,7 @@
           }
         </mat-select>
         <mat-error [hidden]="!categorieForm.get('categorie')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          ❗ Le choix de la catégorie est requis.
+          Le choix de la catégorie est requis.
         </mat-error>
       </mat-form-field>
 
@@ -177,14 +172,14 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ⬅️ Retour
+          Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(optionsForm)"
+          (click)="onNextStep(categorieForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          Suivant ➡️
+          Suivant
         </button>
       </div>
     </form>
@@ -220,7 +215,7 @@
           }
         </mat-select>
         <mat-error [hidden]="!garantieForm.get('garantie')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          ❗ Le choix de la garantie est requis.
+          Le choix de la garantie est requis.
         </mat-error>
       </mat-form-field>
 
@@ -229,14 +224,14 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ⬅️ Retour
+          Retour
         </button>
         <button
           matStepperNext
-          (click)="onNextStep(optionsForm)"
+          (click)="onNextStep(garantieForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          Suivant ➡️
+          Suivant
         </button>
       </div>
     </form>
@@ -272,7 +267,7 @@
           }
         </mat-select>
         <mat-error [hidden]="!optionsForm.get('options')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          ❗ Le choix des options est requis.
+          Le choix des options est requis.
         </mat-error>
       </mat-form-field>
 
@@ -281,14 +276,14 @@
           matStepperPrevious
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          ⬅️ Retour
+          Retour
         </button>
         <button
           matStepperNext
           (click)="onNextStep(optionsForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
         >
-          Suivant ➡️
+          Suivant
         </button>
       </div>
     </form>
@@ -416,7 +411,7 @@
         <div class="flex justify-between mt-6">
           <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
           <button matStepperNext (click)="onNextStep(identificationForm); onRegister()" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-            Continuer ➡️
+            Continuer
           </button>
         </div>
       </form>
@@ -486,14 +481,14 @@
 
       <div class="flex justify-between mt-6">
         <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Retour ⬅️
+          Retour
         </button>
         <button
           matStepperNext
           [disabled]="facturationForm.invalid"
           (click)="onSubmitFacturation(); onNextStep(facturationForm)"
           class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Suivant ➡️
+          Suivant
         </button>
       </div>
     </form>
