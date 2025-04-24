@@ -100,4 +100,10 @@ export class ReservationService {
     const response$ = this.httpClient.get<{ data: { reservations: any[] } }>(url, this.httpOptions);
     return await firstValueFrom(response$);
   }
+
+  async deleteReservation(id: number): Promise<void> {
+    const url = `${this.url}/${id}`;
+    const response$ = this.httpClient.delete<void>(url, this.httpOptions);
+    return await firstValueFrom(response$);
+  }
 }

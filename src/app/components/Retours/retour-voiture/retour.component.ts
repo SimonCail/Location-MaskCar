@@ -5,7 +5,7 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import {RetourService} from '../../../services/retour.service';
 import {GetResponseReservationById} from '../../../models/Reservation';
 import {MatStep, MatStepper, MatStepperNext, MatStepperPrevious} from '@angular/material/stepper';
-import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
+import {MatError, MatFormField, MatInput, MatLabel} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
@@ -39,6 +39,7 @@ import {OptionService} from '../../../services/option.service';
     MatOption,
     MatSelect,
     MatSlideToggle,
+    MatError
   ],
   templateUrl: './retour.component.html',
   standalone: true,
@@ -130,12 +131,12 @@ export class RetourComponent implements OnInit {
     });
 
     this.retourForm = this.fb.group({
-      kilometrage: [''],
-      niveau_essence: [''],
-      etat_interieur: [''],
-      etat_exterieur: [''],
+      kilometrage: ['', Validators.required],
+      niveau_essence: ['', Validators.required],
+      etat_interieur: ['', Validators.required],
+      etat_exterieur: ['', Validators.required],
       commentaire: [''],
-      date_retour: [new Date().toISOString().split('T')[0]]
+      date_retour: [new Date().toISOString().split('T')[0], Validators.required]
     });
 
     this.avenantForm = this.fb.group({

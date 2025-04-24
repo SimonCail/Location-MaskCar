@@ -116,5 +116,12 @@ export class ListeReservationsComponent implements OnInit{
     this.filteredReservations.set(this.reservations());
   }
 
+  deleteReservation(id: number): void {
+    this.reservationService.deleteReservation(id).then(() => {
+      this.loadReservations();
+    }).catch(error => {
+      console.error('Erreur lors de la suppression de la réservation :', error);
+    });
+  }
 
 }

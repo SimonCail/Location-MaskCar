@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { Client } from '../../models/Client';
 import { Permis } from '../../models/Permis';
 import { Facturation } from '../../models/Facturation';
@@ -7,7 +7,7 @@ import { ClientService } from '../../services/client.service';
 import { ReservationService } from '../../services/reservation.service';
 import {DatePipe, NgForOf, NgIf} from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {Reservation} from '../../models/Reservation';
 
 @Component({
@@ -47,16 +47,17 @@ export class ProfilComponent implements OnInit {
    */
   isClient: boolean = false;
 
+  reservationService = inject(ReservationService);
+  private router = inject(Router);
+
   /**
    * Constructeur du composant Profil
    * @param authService
    * @param clientService
-   * @param reservationService
    */
   constructor(
     private authService: AuthService,
     private clientService: ClientService,
-    private reservationService: ReservationService
   ) {}
 
   /**
@@ -100,6 +101,13 @@ export class ProfilComponent implements OnInit {
       }
     } catch (error) {
       console.error('Erreur lors du chargement du profil :', error);
+    }
+  }
+
+  deleteReservation(reservationId: number) {
+    if (confirm('Êtes-vous sûr de vouloir annuler cette réservation ?')) {
+      this.reservationService.deleteReservation(reservationId)
+      this.router.navigate(['/accueil']);
     }
   }
 
