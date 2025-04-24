@@ -13,13 +13,13 @@
         <p><span class="font-semibold">Email :</span> {{ clientData?.email_client || 'Non disponible' }}</p>
         <p><span class="font-semibold">Téléphone :</span> {{ clientData?.tel_client || 'Non disponible' }}</p>
         <p><span class="font-semibold">Adresse :</span> {{ clientData?.num_rue_client || '' }} {{ clientData?.nom_rue_client || '' }}, {{ clientData?.code_postal_client || '' }} {{ clientData?.ville_client || '' }}, {{ clientData?.pays_client || 'Non disponible' }}</p>
-        <p><span class="font-semibold">Date de naissance :</span> {{ clientData?.date_naissance_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date de naissance :</span> {{ clientData?.date_naissance_client | date: 'dd-MM-yyyy'}}</p>
       </div>
 
       <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Permis</h2>
       <div class="space-y-3 text-[#771020]/90">
         <p><span class="font-semibold">Numéro :</span> {{ permis?.num_permis_client || 'Non disponible' }}</p>
-        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client | date: 'dd-MM-yyyy' }}</p>
         <p><span class="font-semibold">Pays :</span> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
       </div>
 
@@ -48,6 +48,10 @@
               <button [routerLink]="['/update-reservation/', r.id]"
                       class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
                 Modifier
+              </button>
+              <button (click)="deleteReservation(r.id)"
+                      class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+                Supprimer
               </button>
             </div>
           </li>
