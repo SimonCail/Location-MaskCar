@@ -14,15 +14,21 @@
                 </mat-option>
               }
             </mat-select>
+            <mat-error [hidden]="!vehiculeEtat.get('etat_vehicule')?.hasError('required') || !vehiculeEtat.get('etat_vehicule')?.touched" class="text-sm text-red-600 mt-1">
+              L'état du véhicule est requis.
+            </mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="fill" class="w-full">
             <mat-label>Remarques supplémentaires</mat-label>
             <textarea matInput formControlName="remarques" rows="3"></textarea>
+            <mat-error [hidden]="!vehiculeEtat.get('remarques')?.hasError('required') || !vehiculeEtat.get('remarques')?.touched" class="text-sm text-red-600 mt-1">
+              Les remarques sont requises.
+            </mat-error>
           </mat-form-field>
 
           <div class="flex justify-end mt-4">
-            <button matStepperNext class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+            <button matStepperNext [disabled]="vehiculeEtat.invalid" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
               Suivant
             </button>
           </div>
@@ -35,6 +41,9 @@
             <mat-form-field appearance="fill" class="w-full">
               <mat-label>Kilométrage</mat-label>
               <input matInput formControlName="kilometrage" />
+              <mat-error [hidden]="!retourForm.get('kilometrage')?.hasError('required') || !retourForm.get('kilometrage')?.touched" class="text-sm text-red-600 mt-1">
+                Le kilométrage est requis.
+              </mat-error>
             </mat-form-field>
 
             <mat-form-field>
@@ -46,6 +55,9 @@
                   </mat-option>
                 }
               </mat-select>
+              <mat-error [hidden]="!retourForm.get('niveau_essence')?.hasError('required') || !retourForm.get('niveau_essence')?.touched" class="text-sm text-red-600 mt-1">
+                Le niveau d'essence est requis.
+              </mat-error>
             </mat-form-field>
 
             <mat-form-field>
@@ -57,6 +69,9 @@
                   </mat-option>
                 }
               </mat-select>
+              <mat-error [hidden]="!retourForm.get('etat_interieur')?.hasError('required') || !retourForm.get('etat_interieur')?.touched" class="text-sm text-red-600 mt-1">
+                L'état intérieur est requis.
+              </mat-error>
             </mat-form-field>
 
             <mat-form-field>
@@ -68,24 +83,33 @@
                   </mat-option>
                 }
               </mat-select>
+              <mat-error [hidden]="!retourForm.get('etat_exterieur')?.hasError('required') || !retourForm.get('etat_exterieur')?.touched" class="text-sm text-red-600 mt-1">
+                L'état extérieur est requis.
+              </mat-error>
             </mat-form-field>
           </div>
 
           <mat-form-field appearance="fill" class="w-full">
             <mat-label>Commentaire</mat-label>
             <textarea matInput formControlName="commentaire" rows="3"></textarea>
+            <mat-error [hidden]="!retourForm.get('commentaire')?.hasError('required') || !retourForm.get('commentaire')?.touched" class="text-sm text-red-600 mt-1">
+              Le commentaire est requis.
+            </mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="fill" class="w-full">
             <mat-label>Date du retour</mat-label>
             <input matInput type="date" formControlName="date_retour" />
+            <mat-error [hidden]="!retourForm.get('date_retour')?.hasError('required') || !retourForm.get('date_retour')?.touched" class="text-sm text-red-600 mt-1">
+              La date de retour est requise.
+            </mat-error>
           </mat-form-field>
 
           <div class="flex justify-between pt-4">
             <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" matStepperPrevious>
               Précédent
             </button>
-            <button matStepperNext class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+            <button matStepperNext [disabled]="retourForm.invalid" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
               Suivant
             </button>
           </div>
@@ -105,11 +129,17 @@
               <mat-form-field class="w-full">
                 <mat-label>Détail de la pénalité</mat-label>
                 <input matInput formControlName="detail_penalite_avenant" required />
+                <mat-error [hidden]="!avenantForm.get('detail_penalite_avenant')?.hasError('required') || !avenantForm.get('detail_penalite_avenant')?.touched" class="text-sm text-red-600 mt-1">
+                  Le détail de la pénalité est requis.
+                </mat-error>
               </mat-form-field>
 
               <mat-form-field class="w-full">
                 <mat-label>Montant à payer</mat-label>
                 <input matInput type="number" formControlName="montant_a_payer_avenant" required />
+                <mat-error [hidden]="!avenantForm.get('montant_a_payer_avenant')?.hasError('required') || !avenantForm.get('montant_a_payer_avenant')?.touched" class="text-sm text-red-600 mt-1">
+                  Le montant à payer est requis.
+                </mat-error>
               </mat-form-field>
             </div>
           }
@@ -118,8 +148,9 @@
             <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" matStepperPrevious>
               Précédent
             </button>
-            <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" (click)="soumettreAvenant()"
-                    matStepperNext>
+            <button matStepperNext
+                    [disabled]="avenantForm.get('creerAvenant')?.value && avenantForm.invalid"
+                    class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
               Suivant
             </button>
           </div>
