@@ -5,7 +5,7 @@
     </div>
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <div class="mb-4">
-        <label for="etat" class="block text-[#771020] font-medium mb-2">État</label>
+        <label for="etat" class="block text-[#771020] font-medium mb-2">État*</label>
         <select
           id="etat"
           formControlName="etat"
@@ -22,7 +22,7 @@
         </p>
       </div>
       <div class="mb-4">
-        <label for="kilometrage" class="block text-[#771020] font-medium mb-2">Kilométrage</label>
+        <label for="kilometrage" class="block text-[#771020] font-medium mb-2">Kilométrage*</label>
         <input
           id="kilometrage"
           type="number"
