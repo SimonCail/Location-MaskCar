@@ -131,7 +131,7 @@
           <div class="space-y-4 text-[#771020] min-h-[400px]">
             <p><strong>Client :</strong> {{ reservation.data.reservation.client.nom_client }} {{ reservation.data.reservation.client.prenom_client }}</p>
             <p><strong>Numéro de réservation :</strong> {{ reservation.data.reservation.id }}</p>
-            <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location }} → {{ reservation.data.reservation.fin_location }}</p>
+            <p><strong>Dates :</strong> {{ reservation.data.reservation.debut_location | date:'dd-MM-yyyy' }} → {{ reservation.data.reservation.fin_location | date:'dd-MM-yyyy' }}</p>
             <p><strong>Véhicule :</strong> {{ reservation.data.reservation.voiture?.marque }} {{ reservation.data.reservation.voiture?.modele }}</p>
             <strong>Options :</strong>
             <ul class="list-disc list-inside ml-4 text-[#771020]">

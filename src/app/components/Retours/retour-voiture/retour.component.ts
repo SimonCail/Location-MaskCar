@@ -15,6 +15,7 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {AvenantService} from '../../../services/avenant.service';
 import {Options} from '../../../models/Options';
 import {OptionService} from '../../../services/option.service';
+import {DatePipe} from '@angular/common';
 
 @Component({
   selector: 'app-retour-voiture',
@@ -39,7 +40,8 @@ import {OptionService} from '../../../services/option.service';
     MatOption,
     MatSelect,
     MatSlideToggle,
-    MatError
+    MatError,
+    DatePipe
   ],
   templateUrl: './retour.component.html',
   standalone: true,
