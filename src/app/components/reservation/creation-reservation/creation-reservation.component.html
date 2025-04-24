@@ -5,104 +5,213 @@
 
   <!-- Agence -->
   <mat-step [stepControl]="agenceForm">
-    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">Choix de l'agence</h2>
+    <h2
+      [ngStyle]="{
+      'font-size': '1.75rem',
+      'color': '#771020',
+      'margin-bottom': '1rem',
+      'font-weight': '700',
+      'text-shadow': '0px 1px 1px rgba(0,0,0,0.1)'
+    }"
+    >
+      ✨ Choix de l'agence
+    </h2>
+
     <form [formGroup]="agenceForm">
-      <mat-form-field class="w-full">
-        <mat-label>Choisissez une agence</mat-label>
-        <mat-select formControlName="agence" required>
-          @if(!agence()?.length) {
-            <mat-option disabled>Chargement des agences...</mat-option>
+      <mat-form-field
+        appearance="fill"
+        class="w-full"
+        [ngStyle]="{
+    'background': 'linear-gradient(135deg, rgba(241,185,57,0.15), rgba(255,255,255,0.9))',
+    'border-radius': '16px',
+    'box-shadow': '0 4px 12px rgba(0, 0, 0, 0.05)',
+    'padding': '1rem',
+    'overflow': 'hidden'
+  }"
+      >
+        <mat-label class="agence-label">🏢 Choisissez une agence</mat-label>
+
+        <mat-select
+          formControlName="agence"
+          required
+          panelClass="ultra-panel"
+          [ngStyle]="{
+      'background-color': '#fff',
+      'border-radius': '8px',
+      'color': '#771020',
+      'font-weight': '600',
+      'padding': '0.6rem',
+      'box-shadow': 'inset 0 0 5px rgba(0,0,0,0.05)',
+      'transition': 'all 0.3s ease'
+    }"
+        >
+          @if (!agence()?.length) {
+            <mat-option disabled>
+              <em style="color: #aaa;">Chargement des agences...</em>
+            </mat-option>
           } @else {
-            @for(ag of agence(); track ag.id) {
-              <mat-option [value]="ag">
-                {{ ag.nom_rue_agence }} ({{ ag.code_postal_agence }})
+            @for (ag of agence(); track ag.id) {
+              <mat-option
+                [value]="ag"
+                [ngStyle]="{
+            'padding': '0.75rem 1rem',
+            'font-weight': '500',
+            'color': '#333'
+          }"
+              >
+                🏠 {{ ag.nom_rue_agence }} ({{ ag.code_postal_agence }})
               </mat-option>
             }
           }
         </mat-select>
-        <mat-error [hidden]="!agenceForm.get('agence')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          Le choix de l'agence est requis.
+
+        <mat-error
+          [hidden]="!agenceForm.get('agence')?.hasError('required')"
+          [ngStyle]="{
+      'margin-top': '0.5rem',
+      'color': '#dc2626',
+      'font-style': 'italic',
+      'font-size': '0.9rem'
+    }"
+        >
+          ❗ Le choix de l'agence est requis.
         </mat-error>
       </mat-form-field>
 
-      <div class="mt-6 flex justify-end">
-        <button
-          matStepperNext (click)="onNextStep(agenceForm)"
-          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Suivant
-        </button>
-      </div>
     </form>
+
+    <div class="mt-6 flex justify-end">
+      <button
+        matStepperNext
+        (click)="onNextStep(agenceForm)"
+        class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+        Suivant
+      </button>
+    </div>
   </mat-step>
+
 
   <!-- Dates -->
   <mat-step [stepControl]="datesForm">
-    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">Dates de location</h2>
+    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">📅 Dates de location</h2>
+
     <form [formGroup]="datesForm">
       <div>
-        <label class="block mb-1 font-medium text-[#771020]">Date de début</label>
-        <input type="date" formControlName="date_debut" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" />
+        <label class="date-label block mb-1 font-medium text-[#771020]">🗓️ Date de début</label>
+        <input
+          type="date"
+          formControlName="date_debut"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]"
+        />
         <p [hidden]="!datesForm.get('date_debut')?.errors?.['required'] || !datesForm.get('date_debut')?.touched" class="text-sm text-red-600 mt-1">
-          La date de début est requise.
+          ❗ La date de début est requise.
         </p>
       </div>
 
       <div class="mt-4">
-        <label class="block mb-1 font-medium text-[#771020]">Date de fin</label>
-        <input type="date" formControlName="date_fin" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]" />
+        <label class="date-label block mb-1 font-medium text-[#771020]">📅 Date de fin</label>
+        <input
+          type="date"
+          formControlName="date_fin"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939]"
+        />
         <p [hidden]="!datesForm.get('date_fin')?.errors?.['required'] || !datesForm.get('date_fin')?.touched" class="text-sm text-red-600 mt-1">
-          La date de fin est requise.
+          ❗ La date de fin est requise.
         </p>
       </div>
 
       <div class="mt-6 flex justify-between">
-        <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
+        <button
+          matStepperPrevious
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          ◀️ Retour
+        </button>
         <button
           matStepperNext
           (click)="onNextStep(datesForm)"
-          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-          Suivant
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          Suivant ➡️
         </button>
       </div>
     </form>
   </mat-step>
 
-  <!-- Categorie -->
+
+  <!-- Catégorie -->
   <mat-step [stepControl]="categorieForm">
-    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">Catégorie de voiture</h2>
+    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">🚗 Catégorie de voiture</h2>
+
     <form [formGroup]="categorieForm">
-      <mat-form-field class="w-full">
-        <mat-label>Choisissez une catégorie</mat-label>
+      <mat-form-field
+        appearance="fill"
+        class="w-full"
+        [ngStyle]="{
+        'background': 'linear-gradient(135deg, rgba(241,185,57,0.15), rgba(255,255,255,0.9))',
+        'border-radius': '16px',
+        'box-shadow': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'padding': '1rem',
+        'overflow': 'hidden'
+      }"
+      >
+        <mat-label class="categorie-label">🛣️ Choisissez une catégorie</mat-label>
+
         <mat-select formControlName="categorie" required>
-          @for(c of categorie(); track c.id) {
+          @for (c of categorie(); track c.id) {
             <mat-option [value]="c">
               {{ c.type_categorie }} - {{ c.description }}
             </mat-option>
           }
         </mat-select>
         <mat-error [hidden]="!categorieForm.get('categorie')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          Le choix de la catégorie est requis.
+          ❗ Le choix de la catégorie est requis.
         </mat-error>
       </mat-form-field>
 
       <div class="mt-6 flex justify-between">
-        <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
-        <button matStepperNext (click)="onNextStep(categorieForm)" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Suivant</button>
+        <button
+          matStepperPrevious
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          ◀️ Retour
+        </button>
+        <button
+          matStepperNext
+          (click)="onNextStep(categorieForm)"
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          Suivant ➡️
+        </button>
       </div>
     </form>
   </mat-step>
 
   <!-- Garantie -->
   <mat-step [stepControl]="garantieForm">
-    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">Garantie</h2>
+    <h2 class="text-xl font-semibold mb-6 mt-4 text-[#771020]">🔒 Garantie</h2>
+
     <form [formGroup]="garantieForm">
-      <mat-form-field class="w-full">
-        <mat-label>Choisissez une garantie</mat-label>
+      <mat-form-field
+        appearance="fill"
+        class="w-full"
+        [ngStyle]="{
+        'background': 'linear-gradient(135deg, rgba(241,185,57,0.15), rgba(255,255,255,0.9))',
+        'border-radius': '16px',
+        'box-shadow': '0 4px 12px rgba(0, 0, 0, 0.05)',
+        'padding': '1rem',
+        'overflow': 'hidden'
+      }"
+      >
+        <mat-label class="garantie-label">🛡️ Choisissez une garantie</mat-label>
+
         <mat-select formControlName="garantie" required>
-          @if(!garantie()?.length) {
+          @if (!garantie()?.length) {
             <mat-option disabled>Chargement des garanties...</mat-option>
           } @else {
-            @for(g of garantie(); track g.id) {
+            @for (g of garantie(); track g.id) {
               <mat-option [value]="g">
                 {{ g.montant_garantie }}
               </mat-option>
@@ -110,16 +219,28 @@
           }
         </mat-select>
         <mat-error [hidden]="!garantieForm.get('garantie')?.hasError('required')" class="text-sm text-red-600 mt-1">
-          Le choix de la garantie est requis.
+          ❗ Le choix de la garantie est requis.
         </mat-error>
       </mat-form-field>
 
       <div class="mt-6 flex justify-between">
-        <button matStepperPrevious class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Retour</button>
-        <button matStepperNext (click)="onNextStep(garantieForm)" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Suivant</button>
+        <button
+          matStepperPrevious
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          ◀️ Retour
+        </button>
+        <button
+          matStepperNext
+          (click)="onNextStep(garantieForm)"
+          class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer"
+        >
+          Suivant ➡️
+        </button>
       </div>
     </form>
   </mat-step>
+
 
   <!-- Options -->
   <mat-step [stepControl]="optionsForm">
