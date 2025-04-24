@@ -30,12 +30,15 @@
         📅 Réservations
       </button>
       <button mat-menu-item [routerLink]="'/listeAgence'" [hidden]="!isAgentOrAdmin" class="!text-[#771020]">
-        🚗 Voitures
+        🏢 Agence
       </button>
 
       <!-- Rôle Client -->
       <button mat-menu-item [routerLink]="'/profil'" [hidden]="!isClient" class="!text-[#771020]">
         👤 Profil
+      </button>
+      <button mat-menu-item [routerLink]="'/agence'" [hidden]="!isClient" class="!text-[#771020]">
+        🏢 Agence
       </button>
       <button mat-menu-item [routerLink]="'/contact'" class="!text-[#771020]">
         ✉️ Contact
