@@ -5,8 +5,6 @@
         <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Détails de la réservation</h1>
         <p class="text-lg text-[#771020]/80 font-medium">Consultez les informations détaillées de votre réservation.</p>
       </div>
-
-      @if(isLoaded) {
         <h2 class="text-2xl font-bold text-[#771020] mb-6 border-b pb-2 border-[#771020]/30">Informations générales</h2>
         <div class="space-y-3 text-[#771020]/90">
           <p><span class="font-semibold">Client :</span> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
@@ -29,9 +27,6 @@
             Retour à la liste des réservations
           </button>
         </div>
-      } @else {
-      <p class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">Chargement des informations...</p>
-      }
     }
   </div>
 </section>
