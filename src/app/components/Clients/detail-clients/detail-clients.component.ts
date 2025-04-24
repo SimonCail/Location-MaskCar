@@ -114,4 +114,11 @@ export class DetailClientsComponent implements OnInit{
       console.error('Erreur lors de la récupération des détails client', error);
     }
   }
+
+  deleteReservation(reservationId: number) {
+    if (confirm('Êtes-vous sûr de vouloir annuler cette réservation ?')) {
+      this.reservationService.deleteReservation(reservationId)
+      this.router.navigate(['/accueil']);
+    }
+  }
 }
