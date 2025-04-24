@@ -1,33 +1,37 @@
 <section class="bg-[#ede6ce] px-10 py-16">
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
+    @if (reservation) {
+      <div class="mx-auto mb-12 max-w-2xl text-center">
+        <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Détails de la réservation</h1>
+        <p class="text-lg text-[#771020]/80 font-medium">Consultez les informations détaillées de votre réservation.</p>
+      </div>
 
-  @if(reservation){
-    <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6">
-      <h2 class="text-2xl font-bold text-[#771020] mb-4">Informations générales</h2>
-      <p class="text-[#771020]"><strong>Client :</strong> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
-      <p class="text-[#771020]"><strong>Voiture :</strong> {{ reservation.voiture ? (reservation.voiture.marque + ' ' + reservation.voiture.modele) : 'Aucun véhicule attribué' }}</p>
-      <p class="text-[#771020]"><strong>Date début :</strong> {{ reservation.debut_location | date:'dd-MM-yyyy' }}</p>
-      <p class="text-[#771020]"><strong>Date fin :</strong> {{ reservation.fin_location | date:'dd-MM-yyyy' }}</p>
-      <p class="text-[#771020]"><strong>Statut :</strong> {{ reservation.etat_location }}</p>
-      <p class="text-[#771020]"><strong>Prix total :</strong> {{ reservation.prix_location ? (reservation.prix_location | currency:'EUR') : 'Prix indéterminé' }}</p>
-    </div>
-  }
-  @else{
-    <p class="text-center text-gray-500">Chargement des informations...</p>
-  }
+      @if(isLoaded) {
+        <h2 class="text-2xl font-bold text-[#771020] mb-6 border-b pb-2 border-[#771020]/30">Informations générales</h2>
+        <div class="space-y-3 text-[#771020]/90">
+          <p><span class="font-semibold">Client :</span> {{ reservation.client.nom_client }} {{ reservation.client.prenom_client }}</p>
+          <p><span class="font-semibold">Voiture :</span> {{ reservation.voiture ? (reservation.voiture.marque + ' ' + reservation.voiture.modele) : 'Aucun véhicule attribué' }}</p>
+          <p><span class="font-semibold">Date début :</span> {{ reservation.debut_location | date:'dd-MM-yyyy' }}</p>
+          <p><span class="font-semibold">Date fin :</span> {{ reservation.fin_location | date:'dd-MM-yyyy' }}</p>
+          <p><span class="font-semibold">Statut :</span> {{ reservation.etat_location }}</p>
+          <p><span class="font-semibold">Prix total :</span> {{ reservation.prix_location ? (reservation.prix_location | currency:'EUR') : 'Prix indéterminé' }}</p>
+        </div>
 
+        <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Liste des options</h2>
+        <ul *ngIf="reservation?.liste_location?.length" class="list-disc pl-6 space-y-2 text-[#771020]/90">
+          <li *ngFor="let location of options">
+            {{ location.id }} - {{ location.nom_option }} - {{ location.montant_option | currency:'EUR' }}
+          </li>
+        </ul>
 
-  <div class="mt-8 rounded-xl bg-white shadow-md border border-[#771020] p-6">
-  <h2 class="text-2xl font-bold text-[#771020] mb-4">Liste des locations</h2>
-  <ul *ngIf="reservation?.liste_location?.length" class="list-disc ml-5">
-    <li *ngFor="let location of options">
-      {{ location.id }} - {{ location.nom_option }} - {{ location.montant_option | currency:'EUR' }}
-    </li>
-  </ul>
-</div>
-
-  <div class="mt-8 text-center">
-    <button [routerLink]="'/listeReservations'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-      Retour à la liste des réservations
-    </button>
+        <div class="text-center mt-12">
+          <button [routerLink]="'/listeReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+            Retour à la liste des réservations
+          </button>
+        </div>
+      } @else {
+      <p class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">Chargement des informations...</p>
+      }
+    }
   </div>
 </section>
