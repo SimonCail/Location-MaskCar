@@ -1,7 +1,7 @@
 <section class="min-h-screen bg-[#ede6ce] flex items-center justify-center px-4 py-12">
   <div class="bg-white shadow-lg rounded-lg p-10 w-full max-w-4xl border border-[#771020]">
     <h1 class="text-3xl font-bold text-[#771020] mb-6 text-center">Création du retrait</h1>
-      <mat-horizontal-stepper class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
+      <mat-horizontal-stepper [disableRipple]="true" [linear]="true" class="bg-[#ede6ce] p-6 rounded-lg shadow-md mb-15">
           <mat-step [stepControl]="selectionForm" label="Choix du véhicule">
               @if(selectionForm){
                   <form [formGroup]="selectionForm">
@@ -18,6 +18,9 @@
                           <mat-hint *ngIf="voitureSelectionnee">
                               Kilométrage: {{ voitureSelectionnee.kilometrage }} km | État: {{ voitureSelectionnee.etat }}
                           </mat-hint>
+                        <mat-error [hidden]="!selectionForm.get('voiture')?.hasError('required') || !selectionForm.get('voiture')?.touched" class="text-sm text-red-600 mt-1">
+                          Veuillez sélectionner un véhicule.
+                        </mat-error>
                       </mat-form-field>
 
                       <div class="mt-6 flex justify-end">
@@ -41,6 +44,9 @@
                     <mat-form-field>
                         <mat-label>Kilométrage</mat-label>
                         <input matInput formControlName="kilometrage" required>
+                      <mat-error [hidden]="!retraitForm.get('kilometrage')?.hasError('required') || !retraitForm.get('kilometrage')?.touched" class="text-sm text-red-600 mt-1">
+                        Le kilométrage est requis.
+                      </mat-error>
                     </mat-form-field>
 
                     <mat-form-field>
@@ -52,6 +58,9 @@
                                 </mat-option>
                             }
                         </mat-select>
+                      <mat-error [hidden]="!retraitForm.get('niveau_essence')?.hasError('required') || !retraitForm.get('niveau_essence')?.touched" class="text-sm text-red-600 mt-1">
+                        Le niveau d'essence est requis.
+                      </mat-error>
                     </mat-form-field>
 
                     <mat-form-field>
@@ -63,6 +72,9 @@
                                 </mat-option>
                             }
                         </mat-select>
+                      <mat-error [hidden]="!retraitForm.get('etat_interieur')?.hasError('required') || !retraitForm.get('etat_interieur')?.touched" class="text-sm text-red-600 mt-1">
+                        L'état intérieur est requis.
+                      </mat-error>
                     </mat-form-field>
 
                     <mat-form-field>
@@ -74,23 +86,32 @@
                                 </mat-option>
                             }
                         </mat-select>
+                      <mat-error [hidden]="!retraitForm.get('etat_exterieur')?.hasError('required') || !retraitForm.get('etat_exterieur')?.touched" class="text-sm text-red-600 mt-1">
+                        L'état extérieur est requis.
+                      </mat-error>
                     </mat-form-field>
                 </div>
 
                 <mat-form-field appearance="fill" class="full-width">
                   <mat-label>Commentaire</mat-label>
                   <textarea matInput formControlName="commentaire"></textarea>
+                  <mat-error [hidden]="!retraitForm.get('commentaire')?.hasError('required') || !retraitForm.get('commentaire')?.touched" class="text-sm text-red-600 mt-1">
+                    Le commentaire est requis.
+                  </mat-error>
                 </mat-form-field>
 
                 <mat-form-field appearance="fill" class="full-width">
                   <mat-label>Date du retrait</mat-label>
                   <input matInput type="date" formControlName="date_retrait">
+                  <mat-error [hidden]="!retraitForm.get('date_retrait')?.hasError('required') || !retraitForm.get('date_retrait')?.touched" class="text-sm text-red-600 mt-1">
+                    La date du retrait est requise.
+                  </mat-error>
                 </mat-form-field>
 
 
                 <div class="flex justify-between pt-4">
                     <button mat-button matStepperPrevious>Précédent</button>
-                    <button mat-button matStepperNext class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">Suivant</button>
+                    <button mat-button matStepperNext [disabled]="retraitForm.invalid" class="bg-[#771020] text-white hover:bg-[#5e0e1a] cursor-pointer">Suivant</button>
                 </div>
               </form>
             </mat-step>

@@ -166,7 +166,7 @@ export class RetraitVoitureComponent implements OnInit{
         niveau_essence: ['', Validators.required],
         etat_interieur: ['', Validators.required],
         etat_exterieur: ['', Validators.required],
-        commentaire: [''],
+        commentaire: ['' , Validators.required],
         date_retrait: [new Date().toISOString().split('T')[0], Validators.required]
       });
     });
