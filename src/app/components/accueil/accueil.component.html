@@ -22,31 +22,20 @@
   </div>
 
   <div class="relative w-full">
-    <div class="flex justify-center transition-transform duration-500 ease-in-out space-x-6">
-      <div *ngFor="let category of visibleCategories; let i = index"
-           class="flex-shrink-0 w-[30%] fade-in">
-        <div class="overflow-hidden rounded-xl bg-white shadow-md flex flex-col h-full">
-          <img [src]="visibleImages[i]" alt="Voiture"
-               class="w-full h-48 object-contain" />
-          <div class="p-4 flex flex-col justify-between flex-grow">
-            <div>
-              <h2 class="mb-2 text-xl font-semibold text-[#771020]">
-                {{ category.type_categorie }}
-              </h2>
-              <p class="mb-4 text-[#771020]">
-                {{ category.description }}
-              </p>
-            </div>
-            <div class="mt-auto">
-              <button [routerLink]="'/createReservation'"
-                      class="inline-block rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-                Réserver
-              </button>
-            </div>
-          </div>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div *ngFor="let category of visibleCategories; let i = index" class="overflow-hidden rounded-xl bg-white p-6 shadow-md">
+          <img [src]="visibleImages[i]" alt="Voiture" class="mx-auto w-full h-48 object-contain" />
+          <h2 class="mb-2 text-xl font-semibold text-[#771020]">
+            {{ category.type_categorie }}
+          </h2>
+          <p class="mb-4 text-[#771020]">
+            {{ category.description }}
+          </p>
+          <button [routerLink]="'/createReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+            Réserver
+          </button>
         </div>
       </div>
-    </div>
 
     <!-- Pagination centrée + Flèches à droite, sur la même ligne -->
     <div class="flex items-center justify-between mt-6 w-full px-10">
