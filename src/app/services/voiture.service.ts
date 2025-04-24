@@ -67,4 +67,30 @@ export class VoitureService {
     const response$ = this.httpClient.put<GetResponseVoitureById2>(url, voiture, this.httpOptions);
     return await firstValueFrom(response$);
   }
+
+  async getVoituresByMarque(marque: string): Promise<Voiture[]> {
+    try {
+      const url = `${this.baseUrl}/voitures/marque/${marque}`;
+      const response = await firstValueFrom(this.httpClient.get<{ data: Voiture[] }>(url));
+      return response.data;
+    } catch (error) {
+      console.error('Erreur lors de la récupération des voitures par marque', error);
+      throw new Error('Impossible de récupérer les voitures par marque');
+    }
+  }
+
+  async getAllVoitures(): Promise<Voiture[]> {
+    try {
+      const url = `${this.baseUrl}/voitures`;
+      const response = await firstValueFrom(this.httpClient.get<{ data: Voiture[] }>(url));
+      return response.data;
+    } catch (error) {
+      console.error('Erreur lors de la récupération de toutes les voitures', error);
+      throw new Error('Impossible de récupérer toutes les voitures');
+    }
+  }
+
+
+
+
 }
