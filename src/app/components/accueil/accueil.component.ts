@@ -1,19 +1,31 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {Component, inject, OnInit, OnDestroy, signal} from '@angular/core';
+import {Router, RouterLink} from '@angular/router';
 import { CategorieService } from '../../services/categorie.service';
 import { Categorie } from '../../models/Categorie';
-import { NgForOf } from '@angular/common';
+import {AsyncPipe, NgForOf} from '@angular/common';
+import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {map, Observable, startWith} from 'rxjs';
+import {VoitureService} from '../../services/voiture.service';
+import {MatFormField, MatInput} from '@angular/material/input';
+import {MatAutocomplete, MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
+import {MatLabel} from '@angular/material/form-field';
+import {MatButton} from '@angular/material/button';
 
 @Component({
   selector: 'app-accueil',
-  imports: [RouterLink, NgForOf],
+  imports: [RouterLink, NgForOf, FormsModule, MatFormField, MatLabel, MatInput, ReactiveFormsModule, MatAutocompleteTrigger, MatAutocomplete, MatOption, MatFormField, AsyncPipe, MatButton],
   templateUrl: './accueil.component.html',
   styleUrls: ['./accueil.component.css'],
   standalone: true,
 })
 export class AccueilComponent implements OnInit, OnDestroy {
   private categorieService = inject(CategorieService);
+  voitureService = inject(VoitureService);
+  router = inject(Router);
 
+  marqueControl = new FormControl('');
+  marques: string[] = [];
+  filteredMarques = signal<string[]>([]);
   categories: Categorie[] = [];
   images: string[] = [
     './assets/images/voiture_compact2.png',
@@ -30,9 +42,26 @@ export class AccueilComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   autoSlideInterval: any;
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.loadCategories();
     this.startAutoSlide();
+    const voitures = await this.voitureService.getAllVoitures(); // Remplace l’appel précédent
+    this.marques = [...new Set(voitures.map(v => v.marque))];
+
+    this.marqueControl.valueChanges.pipe(startWith('')).subscribe(val => {
+      const filtre = (val || '').toLowerCase();
+      this.filteredMarques.set(
+        this.marques.filter(marque => marque.toLowerCase().includes(filtre))
+      );
+    });
+
+  }
+
+  rechercher(): void {
+    const marque = this.marqueControl.value;
+    if (marque) {
+      this.router.navigate(['/voitures/marque', marque]);
+    }
   }
 
   ngOnDestroy(): void {

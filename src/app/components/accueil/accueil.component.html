@@ -2,10 +2,24 @@
   <div class="mb-10 max-w-xl md:mb-0">
     <h1 class="mb-6 text-5xl font-bold text-[#771020]">MaskCar</h1>
     <p class="mb-8 text-lg text-[#771020]">Louez une voiture en quelques clics, rapidement et simplement depuis notre plateforme.</p>
-    <div class="flex items-center space-x-4">
-      <input type="text" placeholder="Recherchez une voiture..." class="h-12 flex-1 rounded-l-md border border-[#771020] px-4 py-2 text-[#771020] focus:ring-2 focus:ring-[#771020] focus:outline-none" />
-      <button class="h-12 rounded-r-md border-2 border-[#771020] bg-[#f1b939] px-6 py-3 font-semibold text-[#771020] transition hover:bg-[#fff0c2]">Rechercher</button>
+    <div class="recherche">
+      <mat-form-field appearance="fill">
+        <mat-label>Rechercher une marque</mat-label>
+        <input type="text"
+               placeholder="Ex: Peugeot"
+               matInput
+               [formControl]="marqueControl"
+               [matAutocomplete]="auto">
+        <mat-autocomplete #auto="matAutocomplete">
+          <mat-option *ngFor="let marque of filteredMarques()" [value]="marque">
+            {{ marque }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="rechercher()">Rechercher</button>
     </div>
+
+
   </div>
 
   <div class="md:w-1/2">

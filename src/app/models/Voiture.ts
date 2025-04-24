@@ -33,3 +33,5 @@ export type GetResponseVoitureById = {
 export type GetResponseVoitureById2 = {
   data: Voiture;
 }
+
+
