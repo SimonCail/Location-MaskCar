@@ -2,10 +2,13 @@ import {Component, inject, OnInit} from '@angular/core';
 import {VoitureService} from '../../../services/voiture.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Voiture} from '../../../models/Voiture';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-detail-voiture',
-  imports: [],
+  imports: [
+    NgIf
+  ],
   templateUrl: './detail-voiture.component.html',
   standalone: true,
   styleUrl: './detail-voiture.component.css'
@@ -35,6 +38,7 @@ export class DetailVoitureComponent implements OnInit {
    * Attribut pour les données de la voiture
    */
   voitureData?: Voiture;
+  isLoaded = false;
 
   /**
    * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
@@ -58,6 +62,8 @@ export class DetailVoitureComponent implements OnInit {
       console.log('Détails de la voiture:', this.voitureData);
     } catch (error) {
       console.error('Erreur lors de la récupération des détails de la voiture', error);
+    }finally {
+      this.isLoaded = true;
     }
   }
 }

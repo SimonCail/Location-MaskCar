@@ -13,11 +13,13 @@ import {AuthService} from '../../../services/auth.service';
 import {Client} from '../../../models/Client';
 import * as frLocale from 'i18n-iso-countries/langs/fr.json';
 import * as countries from 'i18n-iso-countries';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-update-clients',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgIf
   ],
   templateUrl: './update-clients.component.html',
   standalone: true,
@@ -64,7 +66,7 @@ export class UpdateClientsComponent implements OnInit {
    * Données du client
    */
   clientData!: Client;
-
+  isLoaded = false;
   @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
   protected readonly countries = countries;
 
@@ -104,6 +106,8 @@ export class UpdateClientsComponent implements OnInit {
 
     } catch (error) {
       console.error('Erreur lors du chargement du client', error);
+    }finally {
+      this.isLoaded = true;
     }
     countries.registerLocale(frLocale);
   }

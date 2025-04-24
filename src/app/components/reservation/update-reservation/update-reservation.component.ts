@@ -23,7 +23,6 @@ import {NgIf} from '@angular/common';
     MatOption,
     MatSelect,
     MatFormField,
-    MatLabel,
     NgIf
   ],
   templateUrl: './update-reservation.component.html',

@@ -7,13 +7,14 @@ import {Permis} from '../../../models/Permis';
 import {Facturation} from '../../../models/Facturation';
 import {ReservationService} from '../../../services/reservation.service';
 import {Reservation} from '../../../models/Reservation';
-import {DatePipe} from '@angular/common';
+import {DatePipe, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-detail-clients',
   imports: [
     RouterLink,
-    DatePipe
+    DatePipe,
+    NgIf
   ],
   templateUrl: './detail-clients.component.html',
   standalone: true,
@@ -67,6 +68,7 @@ export class DetailClientsComponent implements OnInit{
    * Liste des réservations du client
    */
   reservations: Reservation[] = [];
+  isLoaded = false;
 
   /**
    * methode ngOnInit qui est appelée lors de l'initialisation du composant
@@ -112,6 +114,8 @@ export class DetailClientsComponent implements OnInit{
 
     } catch (error) {
       console.error('Erreur lors de la récupération des détails client', error);
+    }finally {
+      this.isLoaded = true;
     }
   }
 

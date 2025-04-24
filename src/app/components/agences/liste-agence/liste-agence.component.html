@@ -1,3 +1,8 @@
+<div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
+  <div class="text-[#771020] text-2xl font-bold animate-pulse">Chargement...</div>
+</div>
+
+<div *ngIf="isLoaded">
 <section class="bg-[#ede6ce] px-6 py-16">
   <div class="mx-auto mb-12 max-w-3xl text-center">
     <h1 class="mb-4 text-4xl font-bold text-[#771020]">Liste des agences</h1>
@@ -59,9 +64,13 @@
             Ville <i class='bx bx-filter-alt'></i>
           </div>
         </th>
-        <th class="w-[15%] px-4 py-4 text-center font-semibold uppercase tracking-wide">
-          Code Postal
+        <th class="w-[15%] px-4 py-4 text-center font-semibold uppercase tracking-wide cursor-pointer"
+            (click)="sortBy('code_postal_agence')">
+          <div class="flex items-center justify-center gap-1">
+            Code Postal <i class='bx bx-filter-alt'></i>
+          </div>
         </th>
+
         <th class="w-[10%] px-4 py-4 text-center font-semibold uppercase tracking-wide cursor-pointer"
             (click)="sortBy('note')">
           <div class="flex items-center justify-center gap-1">
@@ -90,3 +99,4 @@
     </table>
   </div>
 </section>
+</div>

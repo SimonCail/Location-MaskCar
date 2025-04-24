@@ -16,7 +16,8 @@ import {Reservation} from '../../models/Reservation';
   imports: [
     FormsModule,
     RouterLink,
-    DatePipe
+    DatePipe,
+    NgIf
   ],
   templateUrl: './profil.component.html',
   styleUrls: ['./profil.component.css']
@@ -49,6 +50,7 @@ export class ProfilComponent implements OnInit {
 
   reservationService = inject(ReservationService);
   private router = inject(Router);
+  isLoaded = false;
 
   /**
    * Constructeur du composant Profil
@@ -101,6 +103,8 @@ export class ProfilComponent implements OnInit {
       }
     } catch (error) {
       console.error('Erreur lors du chargement du profil :', error);
+    }finally {
+      this.isLoaded = true;
     }
   }
 

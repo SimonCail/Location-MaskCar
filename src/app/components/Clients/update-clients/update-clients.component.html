@@ -1,3 +1,8 @@
+<div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
+  <div class="text-[#771020] text-2xl font-bold animate-pulse">Chargement...</div>
+</div>
+
+<div *ngIf="isLoaded">
 <section class="bg-[#ede6ce] px-10 py-16">
 
   <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
@@ -79,3 +84,4 @@
     </form>
   </div>
 </section>
+</div>

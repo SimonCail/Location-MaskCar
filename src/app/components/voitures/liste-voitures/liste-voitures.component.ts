@@ -3,19 +3,19 @@ import { Voiture } from '../../../models/Voiture';
 import { VoitureService } from '../../../services/voiture.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-liste-voitures',
   standalone: true,
-  imports: [RouterLink, FormsModule, NgForOf],
+  imports: [RouterLink, FormsModule, NgForOf, NgIf],
   templateUrl: './liste-voitures.component.html',
   styleUrls: ['./liste-voitures.component.css']
 })
 export class ListeVoituresComponent implements OnInit {
   voitures = signal<Voiture[]>([]);
   private voitureService = inject(VoitureService);
-
+  isLoaded = false;
   filters = {
     categorie: '',
     etat: ''
@@ -64,6 +64,8 @@ export class ListeVoituresComponent implements OnInit {
       this.voitures.set(sorted);
     } catch (error) {
       console.error('Erreur lors du chargement des voitures :', error);
+    }finally {
+      this.isLoaded = true; // Indique que le chargement est terminé
     }
   }
 
@@ -80,7 +82,6 @@ export class ListeVoituresComponent implements OnInit {
         let valA: any = a[column];
         let valB: any = b[column];
 
-        // Gestion spécifique pour la colonne "categorie"
         if (column === 'categorie') {
           valA = a.categorie?.type_categorie.toLowerCase() || '';
           valB = b.categorie?.type_categorie.toLowerCase() || '';

@@ -21,7 +21,7 @@ import {ContactComponent} from './components/contact/contact.component';
 import {DetailVoitureComponent} from './components/voitures/detail-voiture/detail-voiture.component';
 import {UpdateVoitureComponent} from './components/voitures/update-voiture/update-voiture.component';
 import {AProposComponent} from './components/aPropos/a-propos/a-propos.component';
-import {SearchComponent} from './search/search.component';
+import {SearchComponent} from './components/search/search.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
