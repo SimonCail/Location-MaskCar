@@ -39,6 +39,7 @@ import {ClientService} from '../../../services/client.service';
 import * as countries from 'i18n-iso-countries';
 import * as frLocale from 'i18n-iso-countries/langs/fr.json';
 import {MatIcon} from '@angular/material/icon';
+import {NgStyle} from '@angular/common';
 
 
 
@@ -56,6 +57,7 @@ import {MatIcon} from '@angular/material/icon';
     MatStepperPrevious,
     MatError,
     MatIcon,
+    NgStyle,
   ],
   providers: [
     provideNativeDateAdapter()
