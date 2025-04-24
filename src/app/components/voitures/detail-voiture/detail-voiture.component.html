@@ -1,4 +1,9 @@
-<section class="bg-[#ede6ce] px-10 py-16">
+<div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
+  <div class="text-[#771020] text-2xl font-bold animate-pulse">Chargement...</div>
+</div>
+
+<div *ngIf="isLoaded">
+  <section class="bg-[#ede6ce] px-10 py-16">
   <div class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto text-base text-[#771020]">
     <div class="text-center mb-8">
       <h2 class="text-3xl font-bold text-[#771020]">Détails de la voiture</h2>
@@ -20,3 +25,4 @@
     </div>
   </div>
 </section>
+</div>

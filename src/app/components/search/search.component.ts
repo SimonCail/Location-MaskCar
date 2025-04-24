@@ -1,7 +1,7 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
-import { VoitureService } from '../services/voiture.service';
-import { Voiture } from '../models/Voiture';
+import { VoitureService } from '../../services/voiture.service';
+import { Voiture } from '../../models/Voiture';
 import {
   MatCell,
   MatCellDef,
@@ -11,19 +11,20 @@ import {
   MatHeaderRow, MatHeaderRowDef, MatRow, MatRowDef,
   MatTable
 } from '@angular/material/table';
-import {NgForOf} from '@angular/common';
+import {NgForOf, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-search',
   templateUrl: './search.component.html',
   imports: [
-    RouterLink
+    RouterLink,
+    NgIf
   ],
   styleUrls: ['./search.component.css']
 })
 export class SearchComponent implements OnInit {
   voitures = signal<Voiture[]>([]);
-
+  isLoaded = false;
   private voitureService = inject(VoitureService);
   private route = inject(ActivatedRoute);
 
@@ -40,6 +41,8 @@ export class SearchComponent implements OnInit {
       this.voitures.set(result)
     } catch (error) {
       console.error('Erreur lors du chargement des voitures par marque:', error);
+    } finally {
+      this.isLoaded = true;
     }
   }
 }

@@ -1,4 +1,9 @@
-<section class="bg-[#ede6ce] px-10 py-16">
+<div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
+  <div class="text-[#771020] text-2xl font-bold animate-pulse">Chargement...</div>
+</div>
+
+<div *ngIf="isLoaded">
+  <section class="bg-[#ede6ce] px-10 py-16">
   <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
     <div class="mx-auto mb-12 max-w-2xl text-center">
       <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Votre Profil</h1>
@@ -25,13 +30,13 @@
           {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
           {{ client?.pays_client || 'Non disponible' }}
         </p>
-        <p><span class="font-semibold">Date de naissance :</span> {{ client?.date_naissance_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date de naissance :</span> {{ client?.date_naissance_client | date: 'dd-MM-yyyy' }}</p>
       </div>
 
       <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Permis</h2>
       <div class="space-y-3 text-[#771020]/90">
         <p><span class="font-semibold">Numéro :</span> {{ permis?.num_permis_client || 'Non disponible' }}</p>
-        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client ? (permis?.date_permis_client | date: 'dd-MM-yyyy') : 'Non disponible' }}</p>
         <p><span class="font-semibold">Pays :</span> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
       </div>
 
@@ -78,3 +83,4 @@
     </div>
   </div>
 </section>
+  </div>

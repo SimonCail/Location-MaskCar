@@ -3,18 +3,19 @@ import {VoitureService} from '../../../services/voiture.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Voiture} from '../../../models/Voiture';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-update-voiture',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgIf
   ],
   templateUrl: './update-voiture.component.html',
   standalone: true,
   styleUrl: './update-voiture.component.css'
 })
 export class UpdateVoitureComponent implements OnInit {
-
   /**
    * Constructeur de la classe UpdateVoitureComponent
    */

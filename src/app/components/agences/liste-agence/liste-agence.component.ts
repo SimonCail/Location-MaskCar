@@ -3,17 +3,19 @@ import { Agence } from '../../../models/Agence';
 import { AgenceService } from '../../../services/agence.service';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-liste-agence',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, NgIf],
   templateUrl: './liste-agence.component.html',
   styleUrl: './liste-agence.component.css'
 })
 export class ListeAgenceComponent implements OnInit {
   agences = signal<Agence[]>([]);
   private agenceService = inject(AgenceService);
+  isLoaded = false;
 
   filters = {
     nom_agence: '',
@@ -56,17 +58,36 @@ export class ListeAgenceComponent implements OnInit {
       this.agences.set(sorted);
     } catch (error) {
       console.error('Erreur lors du chargement des agences :', error);
+    }finally {
+      this.isLoaded = true;
     }
   }
 
-  sortBy(column: keyof Agence) {
+  sortBy(column: keyof Agence): void {
     if (this.sortColumn === column) {
       this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
     } else {
       this.sortColumn = column;
       this.sortDirection = 'asc';
     }
-    this.loadAgences();
+
+    const sorted = [...this.agences()].sort((a, b) => {
+      let valA: any = a[column];
+      let valB: any = b[column];
+
+      if (column === 'ville_agence' || column === 'nom_agence') {
+        valA = valA?.toLowerCase() || '';
+        valB = valB?.toLowerCase() || '';
+      }
+
+      if (typeof valA === 'number' && typeof valB === 'number') {
+        return this.sortDirection === 'asc' ? valA - valB : valB - valA;
+      }
+
+      return this.sortDirection === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+    });
+
+    this.agences.set(sorted);
   }
   resetFilters() {
     this.filters = {

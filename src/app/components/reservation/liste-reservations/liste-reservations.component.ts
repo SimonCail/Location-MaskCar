@@ -1,7 +1,7 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {Reservation} from '../../../models/Reservation';
 import {ReservationService} from '../../../services/reservation.service';
-import {DatePipe} from '@angular/common';
+import {DatePipe, NgIf} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {AuthService} from '../../../services/auth.service';
 import {FormsModule} from "@angular/forms";
@@ -13,7 +13,8 @@ import {MatIcon} from '@angular/material/icon';
     DatePipe,
     RouterLink,
     FormsModule,
-    MatIcon
+    MatIcon,
+    NgIf
 
   ],
   templateUrl: './liste-reservations.component.html',
@@ -56,7 +57,7 @@ export class ListeReservationsComponent implements OnInit{
      sort: 'debut_location',
      order: 'asc',
   };
-
+  isLoaded = false;
   constructor() { }
 
   /**
@@ -77,6 +78,8 @@ export class ListeReservationsComponent implements OnInit{
       this.filteredReservations.set(response.data.reservations);
     } catch (error) {
       console.error('Erreur lors du chargement des réservations :', error);
+    } finally {
+      this.isLoaded = true;
     }
   }
 

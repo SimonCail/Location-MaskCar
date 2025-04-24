@@ -101,10 +101,10 @@ export class DetailReservationComponent implements OnInit{
         let response = await this.optionService.getOptionById(this.reservation.liste_location[i].id);
         this.options.push(response.data);
       }
-
-      this.isLoaded = true;
     } catch (error) {
       console.error('Erreur lors de la récupération des détails de la réservation', error);
+    }finally {
+      this.isLoaded = true;
     }
   }
 
