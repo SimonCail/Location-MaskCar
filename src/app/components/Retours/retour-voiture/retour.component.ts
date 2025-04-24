@@ -129,7 +129,7 @@ export class RetourComponent implements OnInit {
   constructor() {
     this.vehiculeEtat = this.fb.group({
       etat_vehicule: ['', Validators.required],
-      remarques: ['']
+      remarques: ['' , Validators.required]
     });
 
     this.retourForm = this.fb.group({
@@ -137,7 +137,7 @@ export class RetourComponent implements OnInit {
       niveau_essence: ['', Validators.required],
       etat_interieur: ['', Validators.required],
       etat_exterieur: ['', Validators.required],
-      commentaire: [''],
+      commentaire: ['' , Validators.required],
       date_retour: [new Date().toISOString().split('T')[0], Validators.required]
     });
 

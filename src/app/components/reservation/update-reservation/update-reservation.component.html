@@ -1,7 +1,5 @@
 <section class="bg-[#ede6ce] px-10 py-16">
   <div class="mx-auto mb-12 max-w-2xl text-center">
-    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Modifier les informations de la réservation</h1>
-    <p class="text-lg text-[#771020]">Veuillez remplir les champs ci-dessous pour mettre à jour les informations de la réservation.</p>
   </div>
 
   <div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
@@ -10,6 +8,10 @@
 
 
   <div *ngIf="isLoaded" class="rounded-xl bg-white shadow-md border border-[#771020] p-6 max-w-4xl mx-auto">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+    <h1 class="mb-4 text-3xl font-bold text-[#771020]">Modifier les informations de la réservation</h1>
+    <p class="text-lg text-[#771020]">Veuillez remplir les champs ci-dessous pour mettre à jour les informations de la réservation.</p>
+    </div>
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-6">
       <div>
         <label for="debut_location" class="block text-[#771020] font-semibold mb-2">Date de début</label>
