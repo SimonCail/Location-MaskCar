@@ -58,8 +58,6 @@ export type ReservationCreate = {
   liste_location: Array<OptionReservation>;
   debut_location: string;
   fin_location: string;
-  etat_location: string;
-  prix_location: number;
   client_id: number;
   voiture_id: number | null;
   retrait_id: number | null;

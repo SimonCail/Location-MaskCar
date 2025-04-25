@@ -85,18 +85,44 @@ export type GetResponseRegister = {
   providedIn: 'root',
 })
 export class AuthService {
+  /**
+   * http permet de faire des requêtes HTTP
+   */
   http = inject(HttpClient);
+  /**
+   * Router qui permet de naviguer entre les différentes pages de l'application
+   */
   router = inject(Router);
+  /**
+   * url de l'API
+   */
   readonly url = `${environment.apiUrl}`;
 
+  /**
+   * Options HTTP pour les requêtes
+   * @private
+   */
   private httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json', Accept: 'application/json'}),
   };
-
+  /**
+   * Signal pour gérer l'état de l'utilisateur
+   * @private
+   */
   readonly #userSignal = signal(ANONYMOUS_USER);
+  /**
+   * user est un signal qui contient les informations de l'utilisateur
+   */
   user = this.#userSignal.asReadonly();
+  /**
+   * isLoggedIn est une propriété calculée qui indique si l'utilisateur est connecté
+   */
   isLoggedIn = computed(() => this.user().id !== 0);
 
+  /**
+   * Constructeur de la classe AuthService
+   * @param snackBar
+   */
   constructor(private snackBar: MatSnackBar) {
     const token = localStorage.getItem('token');
     const userRaw = localStorage.getItem('user');
@@ -107,6 +133,11 @@ export class AuthService {
     }
   }
 
+  /**
+   * Methode login qui permet de connecter un utilisateur
+   * Cette méthode envoie une requête POST à l'API pour authentifier l'utilisateur
+   * @param credential
+   */
   async login(credential: Identite): Promise<User> {
     const response$ = this.http.post<getResponseLogin>(`${this.url}/login`, credential, this.httpOptions);
     const response = await firstValueFrom(response$);
@@ -118,6 +149,11 @@ export class AuthService {
     return user;
   }
 
+  /**
+   * Méthode register qui permet d'enregistrer un nouvel utilisateur
+   * Cette méthode envoie une requête POST à l'API pour créer un nouvel utilisateur
+   * @param request
+   */
   async register(request: RegisterRequest): Promise<{ user: User, clientId: number }> {
     console.log('register', request);
     const response$ = this.http.post<GetResponseRegister>(`${this.url}/register`, request, this.httpOptions);
@@ -133,6 +169,10 @@ export class AuthService {
     return {user, clientId: response.data.client.id};
   }
 
+  /**
+   * Méthode logout qui permet de déconnecter l'utilisateur
+   * Cette méthode supprime le token de l'utilisateur et redirige vers la page d'accueil
+   */
   async logout(): Promise<void> {
     try {
       this.#userSignal.set(ANONYMOUS_USER);
@@ -148,7 +188,10 @@ export class AuthService {
     }
   }
 
-
+  /**
+   * Méthode me qui permet de récupérer les informations de l'utilisateur connecté
+   * Cette méthode envoie une requête GET à l'API pour récupérer les informations de l'utilisateur
+   */
   async me(): Promise<any> {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -160,10 +203,13 @@ export class AuthService {
 
     console.log('Réponse complète de /me:', response);
 
-    return response.data.user; // On retourne juste l'utilisateur
+    return response.data.user;
   }
 
-
+  /**
+   * Méthode refresh qui permet de rafraîchir le token de l'utilisateur
+   * Cette méthode envoie une requête POST à l'API pour rafraîchir le token
+   */
   async refresh(): Promise<User> {
     try {
       const oldToken = this.user()?.token;
@@ -190,7 +236,11 @@ export class AuthService {
       throw error;
     }
   }
-
+  /**
+   * Méthode createPermisClient qui permet de créer un permis pour un client
+   * @param idClient
+   * @param permisData
+   */
   async createPermisClient(idClient: number, permisData: any): Promise<GetResponsePermis> {
     console.log('createPermisClient', idClient, permisData);
     const response$ = this.http.post<GetResponsePermis>(`${this.url}/clients/${idClient}/conducteur`, permisData, this.httpOptions);
@@ -198,30 +248,58 @@ export class AuthService {
     return response;
   }
 
-
+  /**
+   * Methode getCurrentUserId qui permet de récupérer l'id de l'utilisateur connecté
+   */
   getCurrentUserId(): number {
     return this.#userSignal().id;
   }
-
+  /**
+   * Methode getCurrentUserName qui permet de récupérer le nom de l'utilisateur connecté
+   */
   getCurrentUserNameAndFirstName() : string {
     const user = this.#userSignal();
     return `${user.prenom} ${user.nom}`;
   }
 
+  /**
+   * Methode getCurrentUserRoles qui permet de récupérer les rôles de l'utilisateur connecté
+   */
   getCurrentUserRoles(): string[] {
     const user = this.#userSignal();
     return [user.role];
   }
 
+  /**
+   * Méthode getConnectUserRole qui permet de récupérer le rôle de l'utilisateur connecté
+   */
   getConnectUserRole() : string {
     const user = this.#userSignal();
     return user.role;
   }
 
+  /**
+   * Méthode getClientByUserID qui permet de récupérer le client par son id
+   * @param userId
+   */
   async getClientByUserID(userId : number) : Promise<GetResponseClientById> {
     const response$ = this.http.get<GetResponseClientById>(`${this.url}/clients/user/${userId}`, this.httpOptions);
     const response = await firstValueFrom(response$);
     return response;
   }
+
+  /**
+   * Methode checkEmailExists qui permet de vérifier si un email existe déjà
+   * @param email
+   */
+  async checkEmailExists(email: string): Promise<boolean> {
+    const response$ = this.http.get<{ success: boolean, data: { exists: boolean }, message: string }>(
+      `${this.url}/check-email/${email}`,
+      this.httpOptions
+    );
+    const response = await firstValueFrom(response$);
+    return response.data.exists;
+  }
+
 
 }

@@ -16,42 +16,28 @@ import {VoitureService} from "../../../services/voiture.service";
 import {GetResponseVoiture, Voiture} from "../../../models/Voiture";
 import {MatCard, MatCardContent, MatCardHeader, MatCardModule} from "@angular/material/card";
 import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/progress-spinner";
+import {Options} from '../../../models/Options';
+import {OptionService} from '../../../services/option.service';
 
 @Component({
   selector: 'app-retrait-voiture',
   imports: [
     MatStepper,
     MatStep,
-    MatButton,
     MatStepperNext,
     MatFormField,
     MatLabel,
     MatInput,
     MatFormField,
     FormsModule,
-    MatButton,
     MatStepperPrevious,
-    MatButton,
-    MatButton,
-    MatButton,
-    MatButton,
     ReactiveFormsModule,
-    MatButton,
-    MatButton,
-    MatButton,
     NgIf,
     MatSelect,
     MatOption,
     MatOption,
-    NgClass,
-    MatCard,
-    MatCardHeader,
-    MatCardContent,
-    MatProgressSpinner,
-    MatCard,
     CommonModule,
     FormsModule,
-    ReactiveFormsModule,
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
@@ -65,7 +51,10 @@ import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/pr
   styleUrl: './retrait-voiture.component.css'
 })
 export class RetraitVoitureComponent implements OnInit{
-
+  /**
+   * Attribut niveau_essence_values qui contient les valeurs possibles pour le niveau d'essence
+   * @protected
+   */
   protected readonly niveau_essence_values = [
     { value: 'Vide', viewValue: 'Vide' },
     { value: '1/4 plein', viewValue: '1/4 plein' },
@@ -73,20 +62,29 @@ export class RetraitVoitureComponent implements OnInit{
     { value: '3/4 plein', viewValue: '3/4 plein' },
     { value: 'Plein', viewValue: 'Plein' }
   ];
-
+  /**
+   * Attribut etat_interieur_values qui contient les valeurs possibles pour l'état intérieur
+   * @protected
+   */
   protected readonly etat_interieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
-
+  /**
+   * Attribut etat_exterieur_values qui contient les valeurs possibles pour l'état extérieur
+   * @protected
+   */
   protected readonly etat_exterieur_values = [
     { value: 'Propre', viewValue: 'Propre' },
     { value: 'Sale', viewValue: 'Sale' },
     { value: 'Abimé', viewValue: 'Abimé' }
   ];
 
-
+  /**
+   * Constructeur de la classe RetraitVoitureComponent
+   * @constructor
+   */
   constructor() {
     this.retraitForm = this.fb.group({
       kilometrage: ['', Validators.required],
@@ -105,6 +103,7 @@ export class RetraitVoitureComponent implements OnInit{
   private retraitService = inject(RetraitService);
   private router = inject(Router);
   private voitureService = inject(VoitureService);
+  private optionService = inject(OptionService);
 
 
 
@@ -113,13 +112,20 @@ export class RetraitVoitureComponent implements OnInit{
   selectionForm!: FormGroup;
   voituresDisponibles!: GetResponseVoiture;
   voitureSelectionnee?: Voiture;
+  options: Options[] = [];
 
-
+  /**
+   * Méthode ngOnInit qui est appelée lors de l'initialisation du composant
+   * Cette methode fait appel au service de réservation pour récupérer la réservation
+   */
   ngOnInit() {
+
     const id = this.route.snapshot.params['id'];
     this.reservationService.getReservationById(id).then(res => {
       console.log('Réservation récupérée :', res);
       this.reservation = res;
+
+      this.loadOptions();
 
       const agenceId = this.reservation.data.reservation.agence.id;
 
@@ -144,25 +150,61 @@ export class RetraitVoitureComponent implements OnInit{
         niveau_essence: ['', Validators.required],
         etat_interieur: ['', Validators.required],
         etat_exterieur: ['', Validators.required],
-        commentaire: [''],
+        commentaire: ['' , Validators.required],
         date_retrait: [new Date().toISOString().split('T')[0], Validators.required]
       });
     });
+
+
   }
 
-
+  /**
+   * Methode soumettant le formulaire de retrait
+   */
   async soumettreRetrait() {
     const data = this.retraitForm.value;
     data.voiture_id = this.voitureSelectionnee?.id;
 
 
+
     await this.retraitService.createRetrait(this.reservation.data.reservation.id, data);
-    alert("Retrait enregistré !");
+    //alert("Retrait enregistré !");
     this.router.navigate(['/listeReservation']);
   }
 
+  /**
+   * Methode pour selectionner une voiture
+   * @param voiture
+   */
   selectionnerVoiture(voiture: Voiture) {
     this.voitureSelectionnee = voiture;
     console.log("Voiture sélectionnée :", this.voitureSelectionnee);
+  }
+
+
+  async loadOptions() {
+    for (let i = 0; i < this.reservation.data.reservation.liste_location.length; i++) {
+      let response = await this.optionService.getOptionById(this.reservation.data.reservation.liste_location[i].id);
+      this.options.push(response.data);
+    }
+  }
+
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  /**
+   * Méthode pour passer à l'étape suivante du formulaire
+   * @param formGroup
+   */
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
+    }
   }
 }

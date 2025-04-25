@@ -29,3 +29,9 @@ export type GetResponseVoitureById = {
   };
   message: string;
 }
+
+export type GetResponseVoitureById2 = {
+  data: Voiture;
+}
+
+

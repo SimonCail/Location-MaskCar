@@ -18,6 +18,10 @@ import {
   CreationReservationComponent
 } from './components/reservation/creation-reservation/creation-reservation.component';
 import {ContactComponent} from './components/contact/contact.component';
+import {DetailVoitureComponent} from './components/voitures/detail-voiture/detail-voiture.component';
+import {UpdateVoitureComponent} from './components/voitures/update-voiture/update-voiture.component';
+import {AProposComponent} from './components/aPropos/a-propos/a-propos.component';
+import {SearchComponent} from './components/search/search.component';
 
 export const routes: Routes = [
   {path: '', redirectTo: '/accueil', pathMatch: 'full' },
@@ -35,9 +39,13 @@ export const routes: Routes = [
   {path: 'retour-voiture/:id', component: RetourComponent},
   {path: 'update-reservation/:id', component: UpdateReservationComponent},
   {path: 'listeAgence' , component: ListeAgenceComponent},
-  {path: 'listeVoituresAgence/:id', component: ListeVoituresComponent},
+  {path: 'listeVoituresAgence/:id', component: ListeVoituresComponent },
+  {path: 'voitures/marque/:marque', component: SearchComponent },
   {path: 'createReservation', component: CreationReservationComponent},
+  {path: 'detail-voiture/:id', component: DetailVoitureComponent},
   {path: 'unauthorized', component: UnauthorizedComponent },
+  {path: 'update-voiture/:id', component: UpdateVoitureComponent},
+  {path: 'a-propos' , component: AProposComponent},
   {path: 'contact', component: ContactComponent },
   {path: '**', redirectTo: '/unauthorized'},
 ];

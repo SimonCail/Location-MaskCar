@@ -1,34 +1,85 @@
-<h2>Mon Profil</h2>
-
-<h3>Informations Utilisateur</h3>
-<p *ngIf="user">Nom : {{ user.nom }}</p>
-<p *ngIf="user">Prénom : {{ user.prenom }}</p>
-<p *ngIf="user">Email : {{ user.email }}</p>
-
-<div *ngIf="isClient">
-  <h3>Informations Client</h3>
-  <p *ngIf="client">Nom : {{ client.nom_client }}</p>
-  <p *ngIf="client">Prénom : {{ client.prenom_client }}</p>
-  <p *ngIf="client">Email : {{ client.email_client }}</p>
-  <p *ngIf="client">Téléphone : {{ client.tel_client }}</p>
-  <p *ngIf="client">Adresse : {{ client.num_rue_client }} {{ client.nom_rue_client }}, {{ client.code_postal_client }} {{ client.ville_client }}, {{ client.pays_client }}</p>
-  <p *ngIf="client">Date de naissance : {{ client.date_naissance_client }}</p>
-
-  <h3>Informations Permis</h3>
-  <p *ngIf="permis">Numéro : {{ permis.num_permis_client }}</p>
-  <p *ngIf="permis">Date : {{ permis.date_permis_client }}</p>
-  <p *ngIf="permis">Pays : {{ permis.pays_permis_client }}</p>
-
-  <h3>Facturation</h3>
-  <p *ngIf="facturation">Adresse : {{ facturation.num_rue_facturations }} {{ facturation.nom_rue_facturations }}</p>
-  <p *ngIf="facturation">{{ facturation.code_postal_facturations }} {{ facturation.ville_facturations }}</p>
-  <p *ngIf="facturation">{{ facturation.pays_facturations }}</p>
-
-
-  <h3>Mes Réservations</h3>
-  <ul>
-    <li *ngFor="let r of reservations">
-      Réservation n°{{ r.id }} - {{ r.date }} - {{ r.detail }}
-    </li>
-  </ul>
+<div *ngIf="!isLoaded" class="flex justify-center items-center h-64">
+  <div class="text-[#771020] text-2xl font-bold animate-pulse">Chargement...</div>
 </div>
+
+<div *ngIf="isLoaded">
+  <section class="bg-[#ede6ce] px-10 py-16">
+  <div class="rounded-xl bg-white shadow-md border border-[#771020] p-10 max-w-4xl mx-auto">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h1 class="mb-4 text-4xl font-extrabold text-[#771020] tracking-tight">Votre Profil</h1>
+      <p class="text-lg text-[#771020]/80 font-medium">Consultez vos informations personnelles et vos réservations.</p>
+    </div>
+
+    <h2 class="text-2xl font-bold text-[#771020] mb-6 border-b pb-2 border-[#771020]/30">Informations Utilisateur</h2>
+    <div class="space-y-3 text-[#771020]/90">
+      <p><span class="font-semibold">Nom :</span> {{ user?.nom || 'Non disponible' }}</p>
+      <p><span class="font-semibold">Prénom :</span> {{ user?.prenom || 'Non disponible' }}</p>
+      <p><span class="font-semibold">Email :</span> {{ user?.email || 'Non disponible' }}</p>
+    </div>
+
+    <div [class.hidden]="!isClient">
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Client</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Nom :</span> {{ client?.nom_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Prénom :</span> {{ client?.prenom_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Email :</span> {{ client?.email_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Téléphone :</span> {{ client?.tel_client || 'Non disponible' }}</p>
+        <p>
+          <span class="font-semibold">Adresse :</span>
+          {{ client?.num_rue_client || '' }} {{ client?.nom_rue_client || '' }},
+          {{ client?.code_postal_client || '' }} {{ client?.ville_client || '' }},
+          {{ client?.pays_client || 'Non disponible' }}
+        </p>
+        <p><span class="font-semibold">Date de naissance :</span> {{ client?.date_naissance_client | date: 'dd-MM-yyyy' }}</p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Informations Permis</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Numéro :</span> {{ permis?.num_permis_client || 'Non disponible' }}</p>
+        <p><span class="font-semibold">Date :</span> {{ permis?.date_permis_client ? (permis?.date_permis_client | date: 'dd-MM-yyyy') : 'Non disponible' }}</p>
+        <p><span class="font-semibold">Pays :</span> {{ permis?.pays_permis_client || 'Non disponible' }}</p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Facturation</h2>
+      <div class="space-y-3 text-[#771020]/90">
+        <p><span class="font-semibold">Adresse :</span> {{ facturation?.num_rue_facturations || '' }} {{ facturation?.nom_rue_facturations || '' }}</p>
+        <p><span class="font-semibold">Ville :</span> {{ facturation?.ville_facturations || '' }} {{ facturation?.code_postal_facturations || '' }}</p>
+        <p><span class="font-semibold">Pays :</span> {{ facturation?.pays_facturations || 'Non disponible' }}</p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-[#771020] mt-10 mb-6 border-b pb-2 border-[#771020]/30">Mes Réservations</h2>
+      @if (reservations.length === 0) {
+        <p class="text-[#771020]/90">Aucune réservation trouvée.</p>
+      }
+      <ul class="list-disc pl-6 text-[#771020]/90 space-y-3">
+        @for (r of reservations; track r.id) {
+          <li>
+            <div class="flex justify-between items-center">
+              <div>
+                Réservation n°{{ r.id }} - {{ r.debut_location | date:'dd-MM-yyyy'}} - {{ r.fin_location | date:'dd-MM-yyyy'}}
+              </div>
+              <div class="space-x-2">
+                <button [routerLink]="['/listeReservation/', r.id]" class="cursor-pointer">
+                  <i class='bx bx-search text-3xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+                </button>
+                <button [routerLink]="['/update-reservation/', r.id]" class="cursor-pointer">
+                  <i class='bx bx-edit-alt text-3xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+                </button>
+                <button (click)="deleteReservation(r.id)" class="cursor-pointer">
+                  <i class='bx bx-x text-4xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+                </button>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+      <div [hidden]="!isClient" class="text-center mt-12">
+        <button [routerLink]="['/update-client', client?.id]"
+                class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+          Modifier les informations
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>

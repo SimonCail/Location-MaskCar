@@ -30,10 +30,29 @@ import {MatIcon} from '@angular/material/icon';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   fb = inject(FormBuilder);
+  /**
+   * Service d'authentification qui permet de récupérer les données de l'utilisateur connecté
+   * @private
+   */
   authService = inject(AuthService);
+  /**
+   * Service de gestion des routes qui permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   router = inject(Router);
+  /**
+   * SnackBar qui permet d'afficher des messages de notification
+   */
   snackBar = inject(MatSnackBar);
+
+  /**
+   * Formulaire de connexion
+   */
   form: FormGroup = this.fb.group({
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, this.securePasswordValidator]),
@@ -45,14 +64,25 @@ export class LoginComponent {
   constructor() {
   }
 
+  /**
+   * Methode qui permet de savoir l'email de l'utilisateur
+   * @returns boolean
+   */
   get email() {
     return this.form.get('email');
   }
 
+  /**
+   * Methode qui permet de savoir le mot de passe de l'utilisateur
+   * @returns boolean
+   */
   get password() {
     return this.form.get('password');
   }
 
+  /**
+   * Methode login qui est appelée lors de la soumission du formulaire
+   */
   async login() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -76,6 +106,11 @@ export class LoginComponent {
   togglePasswordVisibility(): void {
     this.isPasswordVisible = !this.isPasswordVisible;
   }
+
+  /**
+   * Methode securePasswordValidator qui permet de valider le mot de passe
+   * @param control
+   */
   securePasswordValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.value;
     if (!password) {

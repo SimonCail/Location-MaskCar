@@ -36,20 +36,56 @@ import {MatSnackBar} from '@angular/material/snack-bar';
   styleUrls: ['./register.component.css']
 })
 export class RegisterComponent implements OnInit {
+  /**
+   * FormBuilder qui permet de créer des formulaires réactifs
+   * @private
+   */
   fb = inject(FormBuilder);
+  /**
+   * Service d'authentification qui permet de récupérer les données de l'utilisateur connecté
+   * @private
+   */
   authService = inject(AuthService);
+  /**
+   * Service de gestion des routes qui permet de naviguer entre les différentes pages de l'application
+   * @private
+   */
   router = inject(Router);
+  /**
+   * Attribut pour savoir si le mot de passe est visible ou non
+   */
   isPasswordVisible: boolean = false;
+  /**
+   * Service de gestion des factures qui permet de récupérer les données des factures
+   */
   factureService = inject(FactureService);
+  /**
+   * SnackBar qui permet d'afficher des messages de notification
+   */
   snackBar = inject(MatSnackBar);
+  /**
+   * Attribut pour le champ de saisie du pays
+   */
   @ViewChild('paysList', { static: true }) paysListRef!: ElementRef<HTMLDataListElement>;
+  /**
+   * Attribut pour le champ de saisie du pays du permis
+   */
   @ViewChild('paysPermisList', { static: true }) paysPermisListRef!: ElementRef<HTMLDataListElement>;
+  /**
+   * Attribut pour le champ de saisie du pays de la facture
+   */
   @ViewChild('paysFactureList', { static: true }) paysFactureListRef!: ElementRef<HTMLDataListElement>;
 
+  /**
+   * Methode ngOnInit qui est appelée lors de l'initialisation du composant
+   */
   ngOnInit(): void {
     countries.registerLocale(frLocale);
   }
 
+  /**
+   * Methode ngAfterViewInit qui est appelée après la vue du composant
+   */
   ngAfterViewInit(): void {
     const countryNamesFr = countries.getNames('fr', { select: 'official' });
 
@@ -69,6 +105,11 @@ export class RegisterComponent implements OnInit {
       this.paysFactureListRef.nativeElement.appendChild(option);
     }
   }
+
+  /**
+   * Méthode de validation personnalisée pour le pays
+   * @param control
+   */
   validCountry(control: AbstractControl): ValidationErrors | null {
     const selectedCountry = control.value;
     const countryNamesFr = countries.getNames('fr', { select: 'official' });
@@ -109,6 +150,9 @@ export class RegisterComponent implements OnInit {
 
   message: string = '';
 
+  /**
+   * Méthode d'inscription qui est appelée lors de la soumission du formulaire
+   */
   async register() {
     if (this.firstFormGroup.valid && this.secondFormGroup.valid && this.thirdFormGroup.valid) {
       try {
@@ -158,14 +202,18 @@ export class RegisterComponent implements OnInit {
   }
 
 
-
-
+  /**
+   * Méthode pour afficher ou masquer le mot de passe
+   */
   togglePasswordVisibility(): void {
     this.isPasswordVisible = !this.isPasswordVisible;
   }
 
 
-
+  /**
+   * Méthode de validation du mot de passe
+   * @param control
+   */
   securePasswordValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.value;
     if (!password) {
@@ -182,6 +230,11 @@ export class RegisterComponent implements OnInit {
     }
     return null;
   }
+
+  /**
+   * Méthode pour marquer tous les champs d'un FormGroup comme touchés
+   * @param formGroup
+   */
   markFormGroupTouched(formGroup: FormGroup) {
     Object.keys(formGroup.controls).forEach((key) => {
       const control = formGroup.get(key);
@@ -191,6 +244,10 @@ export class RegisterComponent implements OnInit {
     });
   }
 
+  /**
+   * Méthode pour passer à l'étape suivante du formulaire
+   * @param formGroup
+   */
   onNextStep(formGroup: FormGroup): void {
     if (!formGroup.valid) {
       this.markFormGroupTouched(formGroup);
