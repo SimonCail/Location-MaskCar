@@ -24,36 +24,20 @@ import {OptionService} from '../../../services/option.service';
   imports: [
     MatStepper,
     MatStep,
-    MatButton,
     MatStepperNext,
     MatFormField,
     MatLabel,
     MatInput,
     MatFormField,
     FormsModule,
-    MatButton,
     MatStepperPrevious,
-    MatButton,
-    MatButton,
-    MatButton,
-    MatButton,
     ReactiveFormsModule,
-    MatButton,
-    MatButton,
-    MatButton,
     NgIf,
     MatSelect,
     MatOption,
     MatOption,
-    NgClass,
-    MatCard,
-    MatCardHeader,
-    MatCardContent,
-    MatProgressSpinner,
-    MatCard,
     CommonModule,
     FormsModule,
-    ReactiveFormsModule,
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
@@ -202,6 +186,25 @@ export class RetraitVoitureComponent implements OnInit{
     for (let i = 0; i < this.reservation.data.reservation.liste_location.length; i++) {
       let response = await this.optionService.getOptionById(this.reservation.data.reservation.liste_location[i].id);
       this.options.push(response.data);
+    }
+  }
+
+  markFormGroupTouched(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach((key) => {
+      const control = formGroup.get(key);
+      if (control) {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  /**
+   * Méthode pour passer à l'étape suivante du formulaire
+   * @param formGroup
+   */
+  onNextStep(formGroup: FormGroup): void {
+    if (!formGroup.valid) {
+      this.markFormGroupTouched(formGroup);
     }
   }
 }

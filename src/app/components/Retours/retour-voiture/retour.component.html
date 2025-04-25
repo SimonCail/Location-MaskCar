@@ -107,7 +107,7 @@
 
           <div class="flex justify-between pt-4">
             <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" matStepperPrevious>
-              Précédent
+              Retour
             </button>
             <button matStepperNext [disabled]="retourForm.invalid" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
               Suivant
@@ -146,7 +146,7 @@
 
           <div class="flex justify-between pt-4">
             <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" matStepperPrevious>
-              Précédent
+              Retour
             </button>
             <button matStepperNext class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
               Suivant
@@ -170,7 +170,9 @@
             </ul>
             <p><strong>Garantie :</strong> {{ reservation.data.reservation.garantie.montant_garantie }}</p>
           </div>
-
+          <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" matStepperPrevious>
+            Retour
+          </button>
           <div class="flex justify-end mt-4">
             <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" (click)="soumettreRetour()">
               Valider le retour
