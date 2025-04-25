@@ -58,7 +58,7 @@ docker run -p 8000:8000 -p 8025:8025 laravel-dev
 ### Vous pouvez également lancer l'application avec docker en mode production
 ```bash
 docker build -t laravel-prod --target=prod .
-docker run -p 8082:80 laravel-prod
+docker run -p 8000:80 laravel-prod
 ```
 
 ### 2. Lancer le serveur de l'application front-end
@@ -84,8 +84,10 @@ docker run -p 4200:4200 angular-dev
 ### Vous pouvez également lancer l'application avec docker en mode production
 ```bash
 docker build -t angular-prod --target=nginx-prod .
-docker run -d -p 8081:80 angular-prod
+docker run -d -p 8001:80 angular-prod
 ```
+
+Vous pouvez maintenant accéder à l'application via l'adresse IP de la machine : 8001
 
 ## Comment tester notre application
 
