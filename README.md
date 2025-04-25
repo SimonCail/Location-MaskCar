@@ -77,13 +77,13 @@ ng s
 
 ### Vous pouvez lancer l'application avec docker en mode développement
 ```bash
-docker build -t angular-dev --target dev .
+docker build -t angular-dev --target=dev .
 docker run -p 4200:4200 angular-dev
 ```
 
 ### Vous pouvez également lancer l'application avec docker en mode production
 ```bash
-docker build -t angular-prod --target nginx-prod .
+docker build -t angular-prod --target=nginx-prod .
 docker run -d -p 8081:80 angular-prod
 ```
 
@@ -212,3 +212,4 @@ Nous avons mis en place des filtres et des recherches sur différentes pages pou
 
 ## Diagramme de classe
 
+![Image du diagramme de classe](database.png)
