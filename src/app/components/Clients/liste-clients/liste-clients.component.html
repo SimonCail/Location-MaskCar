@@ -76,10 +76,14 @@
             <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.code_postal_client }}</td>
             <td class="w-[8%] px-4 py-4 h-16 text-center">{{ client.pays_client }}</td>
             <td class="w-[10%] px-4 py-4 h-16 text-center">
-              <a [routerLink]="['/update-client', client.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Modifier</a>
+              <a [routerLink]="['/update-client', client.id]" class="cursor-pointer">
+                <i class='bx bx-edit-alt text-3xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+              </a>
             </td>
             <td class="w-[10%] px-4 py-4 h-16 text-center">
-              <a [routerLink]="['/detail-client', client.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">Détails</a>
+              <a [routerLink]="['/detail-client', client.id]" class="cursor-pointer">
+                <i class='bx bx-search text-3xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+              </a>
             </td>
           </tr>
         }
