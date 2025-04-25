@@ -115,7 +115,7 @@ export class UpdateClientsComponent implements OnInit {
 
     try {
       await this.clientService.updateClient(this.clientId, this.form.value);
-      this.router.navigate(['/listeClient']);
+      this.router.navigate(['/accueil']);
     } catch (error) {
       console.error('Erreur lors de la mise à jour', error);
     }
