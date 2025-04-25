@@ -2,7 +2,7 @@ import {Component, inject, OnInit, OnDestroy, signal} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import { CategorieService } from '../../services/categorie.service';
 import { Categorie } from '../../models/Categorie';
-import {AsyncPipe, NgForOf} from '@angular/common';
+import {AsyncPipe, NgForOf, NgIf} from '@angular/common';
 import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {map, Observable, startWith} from 'rxjs';
 import {VoitureService} from '../../services/voiture.service';
@@ -13,7 +13,7 @@ import {MatButton} from '@angular/material/button';
 
 @Component({
   selector: 'app-accueil',
-  imports: [RouterLink, NgForOf, FormsModule, MatFormField, MatLabel, MatInput, ReactiveFormsModule, MatAutocompleteTrigger, MatAutocomplete, MatOption, MatFormField, AsyncPipe, MatButton],
+  imports: [RouterLink, NgForOf, FormsModule, MatFormField, MatLabel, MatInput, ReactiveFormsModule, MatAutocompleteTrigger, MatAutocomplete, MatOption, MatFormField, AsyncPipe, MatButton, NgIf],
   templateUrl: './accueil.component.html',
   styleUrls: ['./accueil.component.css'],
   standalone: true,
@@ -25,7 +25,6 @@ export class AccueilComponent implements OnInit, OnDestroy {
 
   marqueControl = new FormControl('');
   marques: string[] = [];
-  filteredMarques = signal<string[]>([]);
   categories: Categorie[] = [];
   images: string[] = [
     './assets/images/voiture_compact2.png',
@@ -41,6 +40,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   autoSlideInterval: any;
+  showSuggestions = false;
 
   async ngOnInit() {
     this.loadCategories();
@@ -48,13 +48,16 @@ export class AccueilComponent implements OnInit, OnDestroy {
     const voitures = await this.voitureService.getAllVoitures(); // Remplace l’appel précédent
     this.marques = [...new Set(voitures.map(v => v.marque))];
 
-    this.marqueControl.valueChanges.pipe(startWith('')).subscribe(val => {
-      const filtre = (val || '').toLowerCase();
-      this.filteredMarques.set(
-        this.marques.filter(marque => marque.toLowerCase().includes(filtre))
-      );
+
+    this.voitureService.getAllVoitures().then(voitures => {
+      const allMarques = voitures.map(v => v.marque);
+      this.marques = [...new Set(allMarques)]; // Supprime les doublons
     });
 
+    // Affiche les suggestions dès qu'on tape
+    this.marqueControl.valueChanges.subscribe(() => {
+      this.showSuggestions = true;
+    });
   }
 
   rechercher(): void {
@@ -113,4 +116,22 @@ export class AccueilComponent implements OnInit, OnDestroy {
       this.next();
     }, 5000);
   }
+
+  filteredMarques(): string[] {
+    const input = this.marqueControl.value?.toLowerCase() || '';
+    return this.marques.filter(marque =>
+      marque.toLowerCase().includes(input)
+    );
+  }
+
+  selectMarque(marque: string): void {
+    this.marqueControl.setValue(marque);
+    this.showSuggestions = false;
+  }
+
+  // Petite astuce pour éviter que le clic sur une suggestion ferme trop tôt
+  hideSuggestions(): void {
+    setTimeout(() => (this.showSuggestions = false), 200);
+  }
+
 }
