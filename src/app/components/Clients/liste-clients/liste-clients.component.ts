@@ -4,12 +4,14 @@ import {ClientService} from '../../../services/client.service';
 import {RouterLink} from '@angular/router';
 import {Agence} from '../../../models/Agence';
 import {FormsModule} from '@angular/forms';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-liste-clients',
   imports: [
     RouterLink,
-    FormsModule
+    FormsModule,
+    NgIf
   ],
   templateUrl: './liste-clients.component.html',
   standalone: true,
@@ -47,7 +49,7 @@ export class ListeClientsComponent implements OnInit {
   };
   sortColumn: keyof Client | '' = '';
   sortDirection: 'asc' | 'desc' = 'asc';
-
+  isLoaded = false;
   constructor() {}
 
   /**
@@ -90,6 +92,8 @@ export class ListeClientsComponent implements OnInit {
       this.clients.set(sorted);
     } catch (error) {
       console.error('Erreur lors du chargement des clients :', error);
+    } finally {
+      this.isLoaded = true;
     }
   }
 
