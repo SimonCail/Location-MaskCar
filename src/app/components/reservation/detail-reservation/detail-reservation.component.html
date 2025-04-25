@@ -26,12 +26,12 @@
             {{ location.id }} - {{ location.nom_option }} - {{ location.montant_option | currency:'EUR' }}
           </li>
         </ul>
-
-        <div class="text-center mt-12">
-          <button [routerLink]="'/listeReservation'" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-            Retour à la liste des réservations
-          </button>
-        </div>
+      <div class="text-center mt-12">
+        <button [routerLink]="returnButton?.link"
+                class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
+          {{ returnButton?.text }}
+        </button>
+      </div>
     }
   </div>
 </section>
