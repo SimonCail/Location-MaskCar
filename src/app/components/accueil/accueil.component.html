@@ -3,18 +3,26 @@
     <h1 class="mb-6 text-5xl font-bold text-[#771020]">MaskCar</h1>
     <p class="mb-8 text-lg text-[#771020]">Louez une voiture en quelques clics, rapidement et simplement depuis notre plateforme.</p>
     <div class="recherche flex items-center space-x-8">
-      <mat-form-field appearance="fill" class="w-64 h-16 mt-4 cursor-pointer">
-        <input type="text"
-               placeholder="Recherchez une marque..."
-               matInput
-               [formControl]="marqueControl"
-               [matAutocomplete]="auto" class="cursor-pointer">
-        <mat-autocomplete #auto="matAutocomplete">
-          <mat-option *ngFor="let marque of filteredMarques()" [value]="marque">
+      <div class="relative w-64">
+        <input
+          type="text"
+          class="w-full h-12 px-4 py-2 rounded border border-[#771020] focus:outline-none focus:ring-2 focus:ring-[#f1b939] text-[#771020] placeholder-[#771020]"
+          placeholder="Recherchez une marque..."
+          [formControl]="marqueControl"
+          (focus)="showSuggestions = true"
+          (blur)="hideSuggestions()"
+        />
+        <ul
+          *ngIf="showSuggestions && filteredMarques().length > 0"
+          class="absolute z-10 w-full mt-1 bg-white border border-[#771020] rounded shadow-md max-h-60 overflow-auto">
+          <li
+            *ngFor="let marque of filteredMarques()"
+            (mousedown)="selectMarque(marque)"
+            class="px-4 py-2 hover:bg-[#f1b939] cursor-pointer text-[#771020]">
             {{ marque }}
-          </mat-option>
-        </mat-autocomplete>
-      </mat-form-field>
+          </li>
+        </ul>
+      </div>
       <button class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer" (click)="rechercher()">Rechercher</button>
     </div>
 
