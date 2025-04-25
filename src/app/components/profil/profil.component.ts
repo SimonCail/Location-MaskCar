@@ -77,7 +77,6 @@ export class ProfilComponent implements OnInit {
         console.log('C\'est un client !');
         this.isClient = true;
 
-        // Tu peux maintenant récupérer les données spécifiques au client
         const clientRes = await this.clientService.getClientByUserId(this.user.id);
         this.client = clientRes.data?.client;
 
@@ -97,7 +96,7 @@ export class ProfilComponent implements OnInit {
 
         const reservationsRes = await this.reservationService.getReservationsByClientId(clientId);
         this.reservations = reservationsRes.data.reservations;
-      
+
 
       } else if (this.user?.role === 'admin') {
         console.log('C\'est un admin !');

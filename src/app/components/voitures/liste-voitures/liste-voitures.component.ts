@@ -65,7 +65,7 @@ export class ListeVoituresComponent implements OnInit {
     } catch (error) {
       console.error('Erreur lors du chargement des voitures :', error);
     }finally {
-      this.isLoaded = true; // Indique que le chargement est terminé
+      this.isLoaded = true;
     }
   }
 

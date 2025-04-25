@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import emailjs from 'emailjs-com'; // 👈 ajoute ça
+import emailjs from 'emailjs-com';
 
 @Component({
   standalone: true,

@@ -508,7 +508,7 @@ export class CreationReservationComponent implements OnInit {
       console.log('Formulaire de dates :', this.datesForm.value);
       console.log('Options sélectionnées :', this.optionsForm.value.options);
 
-    // Find id
+
 
 
     const reservation = {

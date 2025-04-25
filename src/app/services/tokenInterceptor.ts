@@ -28,7 +28,7 @@ export function jwtInterceptor(request: HttpRequest<any>, next: HttpHandlerFn) {
         const oldToken = user?.token;
         if (!oldToken) {
           console.error('Token manquant pour le rafraîchissement');
-          authService.logout(); // Déconnecte l'utilisateur si le token est manquant
+          authService.logout();
           return throwError(() => new Error('Token manquant pour le rafraîchissement'));
         }
 

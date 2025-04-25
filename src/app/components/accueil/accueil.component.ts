@@ -45,13 +45,13 @@ export class AccueilComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     this.loadCategories();
     this.startAutoSlide();
-    const voitures = await this.voitureService.getAllVoitures(); // Remplace l’appel précédent
+    const voitures = await this.voitureService.getAllVoitures();
     this.marques = [...new Set(voitures.map(v => v.marque))];
 
 
     this.voitureService.getAllVoitures().then(voitures => {
       const allMarques = voitures.map(v => v.marque);
-      this.marques = [...new Set(allMarques)]; // Supprime les doublons
+      this.marques = [...new Set(allMarques)];
     });
 
     // Affiche les suggestions dès qu'on tape
@@ -129,7 +129,6 @@ export class AccueilComponent implements OnInit, OnDestroy {
     this.showSuggestions = false;
   }
 
-  // Petite astuce pour éviter que le clic sur une suggestion ferme trop tôt
   hideSuggestions(): void {
     setTimeout(() => (this.showSuggestions = false), 200);
   }
