@@ -132,6 +132,8 @@ export class RegisterComponent implements OnInit {
     num_rue_client: new FormControl('', [Validators.required]),
     date_naissance_client: new FormControl('', [Validators.required]),
     password: new FormControl('', [Validators.required, this.securePasswordValidator]),
+    confirm_password: new FormControl('', [Validators.required]),
+  }, { validators: this.passwordsMatchValidator
   });
 
   secondFormGroup: FormGroup = this.fb.group({
@@ -252,5 +254,14 @@ export class RegisterComponent implements OnInit {
     if (!formGroup.valid) {
       this.markFormGroupTouched(formGroup);
     }
+  }
+
+  /**
+   * Validation personnalisée pour vérifier que les mots de passe correspondent
+   */
+  passwordsMatchValidator(group: AbstractControl): ValidationErrors | null {
+    const password = group.get('password')?.value;
+    const confirmPassword = group.get('confirm_password')?.value;
+    return password === confirmPassword ? null : { passwordsMismatch: true };
   }
 }
