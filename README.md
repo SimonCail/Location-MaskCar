@@ -66,6 +66,9 @@ docker run -p 8000:80 laravel-prod
 1. Installer les dépendances avec `npm install`
 ```bash
 npm install
+npm install i18n-iso-countries
+npm install countries-list
+npm install emaijs-com
 ```
 
 2. Lancer le serveur
