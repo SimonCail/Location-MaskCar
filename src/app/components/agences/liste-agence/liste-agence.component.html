@@ -89,9 +89,9 @@
             <td class="w-[15%] px-4 py-4 h-16 text-center">{{ agence.code_postal_agence }}</td>
             <td class="w-[10%] px-4 py-4 h-16 text-center text-lg" [innerHTML]="getStarHtml(agence.note)"></td>
             <td class="w-[20%] px-4 py-4 h-16 text-center">
-              <button [routerLink]="['/listeVoituresAgence', agence.id]" class="rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
-                Voitures
-              </button>
+              <a [routerLink]="['/listeVoituresAgence', agence.id]" class="cursor-pointer">
+                <i class='bx bx-car text-3xl text-[#771020] hover:text-[#f1b939] transition-colors duration-100'></i>
+              </a>
             </td>
           </tr>
         }
