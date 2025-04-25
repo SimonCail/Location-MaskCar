@@ -99,7 +99,7 @@
                 </mat-form-field>
 
                 <mat-form-field appearance="fill" class="w-full">
-                  <mat-label>Date du retour</mat-label>
+                  <mat-label>Date de retrait</mat-label>
                   <input matInput type="date" formControlName="date_retrait" />
                   <mat-error [hidden]="!retraitForm.get('date_retrait')?.hasError('required') || !retraitForm.get('date_retrait')?.touched" class="text-sm text-red-600 mt-1">
                     La date de retrait est requise.

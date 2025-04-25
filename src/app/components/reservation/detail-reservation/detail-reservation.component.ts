@@ -72,6 +72,11 @@ export class DetailReservationComponent implements OnInit{
 
   isLoaded = false;
 
+  /**
+   * Propriété pour stocker les informations du bouton de retour
+   */
+  returnButton: { link: string; text: string } = { link: '', text: '' };
+
   constructor() { }
 
   /**
@@ -80,13 +85,8 @@ export class DetailReservationComponent implements OnInit{
    */
   ngOnInit(): void {
     this.reservationId = Number(this.route.snapshot.paramMap.get('id'));
-
-    //const roles = this.authService.getCurrentUserRoles();
-    //const currentUserId = this.authService.getCurrentUserId();
-
-    // Règle d'accès (à ajouter)
-
     this.loadReservation();
+    this.setReturnButton();
   }
 
   /**
@@ -105,6 +105,21 @@ export class DetailReservationComponent implements OnInit{
       console.error('Erreur lors de la récupération des détails de la réservation', error);
     }finally {
       this.isLoaded = true;
+    }
+  }
+
+  setReturnButton(): void {
+    const userRole = this.authService.getConnectUserRole();
+    if (userRole === 'admin') {
+      this.returnButton = {
+        link: '/listeReservation',
+        text: 'Retour à la liste des réservations'
+      };
+    } else if (userRole === 'client') {
+      this.returnButton = {
+        link: '/accueil',
+        text: 'Retour à l\'accueil'
+      };
     }
   }
 

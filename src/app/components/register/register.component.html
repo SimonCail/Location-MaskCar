@@ -92,26 +92,44 @@
                     L'adresse e-mail doit être valide (ex : nom&#64;exemple.com).
                   </p>
               </div>
+            <div class="relative">
+              <label class="block mb-1 font-medium text-[#771020]">Mot de passe*</label>
               <div class="relative">
-                  <label class="block mb-1 font-medium text-[#771020]">Mot de passe*</label>
-                  <div class="relative">
-                      <input [type]="isPasswordVisible ? 'text' : 'password'" formControlName="password" required
-                             class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939] pr-10"
-                             placeholder="••••••••" />
-                      <button type="button" (click)="togglePasswordVisibility()"
-                              class="absolute top-1/2 right-3 -translate-y-1/2 flex items-center text-[#771020] focus:outline-none cursor-pointer">
-                          <mat-icon class="material-icons pointer-events-none">
-                              {{ isPasswordVisible ? 'visibility_off' : 'visibility' }}
-                          </mat-icon>
-                      </button>
-                  </div>
-                  <p [hidden]="!firstFormGroup.get('password')?.errors?.['required'] || !firstFormGroup.get('password')?.touched" class="text-sm text-red-600 mt-1">
-                      Le mot de passe est requis.
-                  </p>
-                  <p [hidden]="!firstFormGroup.get('password')?.errors?.['insecurePassword'] || !firstFormGroup.get('password')?.touched" class="text-sm text-red-600 mt-1">
-                      Le mot de passe doit contenir au moins 8 caractères et inclure 3 des types suivants : majuscules, minuscules, chiffres, symboles.
-                  </p>
+                <input [type]="isPasswordVisible ? 'text' : 'password'" formControlName="password" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939] pr-10"
+                       placeholder="••••••••" />
+                <button type="button" (click)="togglePasswordVisibility()"
+                        class="absolute top-1/2 right-3 -translate-y-1/2 flex items-center text-[#771020] focus:outline-none cursor-pointer">
+                  <mat-icon class="material-icons pointer-events-none">
+                    {{ isPasswordVisible ? 'visibility_off' : 'visibility' }}
+                  </mat-icon>
+                </button>
               </div>
+              <p [hidden]="!firstFormGroup.get('password')?.errors?.['required'] || !firstFormGroup.get('password')?.touched" class="text-sm text-red-600 mt-1">
+                Le mot de passe est requis.
+              </p>
+            </div>
+
+            <div class="relative">
+              <label class="block mb-1 font-medium text-[#771020]">Confirmer le mot de passe*</label>
+              <div class="relative">
+                <input [type]="isPasswordVisible ? 'text' : 'password'" formControlName="confirm_password" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#f1b939] pr-10"
+                       placeholder="••••••••" />
+                <button type="button" (click)="togglePasswordVisibility()"
+                        class="absolute top-1/2 right-3 -translate-y-1/2 flex items-center text-[#771020] focus:outline-none cursor-pointer">
+                  <mat-icon class="material-icons pointer-events-none">
+                    {{ isPasswordVisible ? 'visibility_off' : 'visibility' }}
+                  </mat-icon>
+                </button>
+              </div>
+              <p [hidden]="!firstFormGroup.get('confirm_password')?.errors?.['required'] || !firstFormGroup.get('confirm_password')?.touched" class="text-sm text-red-600 mt-1">
+                La confirmation du mot de passe est requise.
+              </p>
+              <p [hidden]="!firstFormGroup.errors?.['passwordsMismatch']" class="text-sm text-red-600 mt-1">
+                Les mots de passe ne correspondent pas.
+              </p>
+            </div>
           </div>
           <div class="mt-5">
             <button  matStepperNext (click)="onNextStep(firstFormGroup)" class="w-full rounded border-2 border-[#771020] bg-[#f1b939] px-4 py-2 font-semibold text-[#771020] transition hover:bg-[#fff0c2] cursor-pointer">
